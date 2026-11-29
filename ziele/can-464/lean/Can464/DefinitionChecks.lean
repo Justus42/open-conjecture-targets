@@ -3,7 +3,7 @@ Sanity checks for the definition `Can464.IsCoveringArray` (round 4, item e).
 
 Positive control: a known `CA(5; 2, 4, 2)` satisfies the definition.
 Negative control: the same array with one row removed does not.
-Both are decided by the kernel (`decide`), without `native_decide`.
+Both are decided by the kernel (`decide +kernel`); no native code evaluation is used.
 -/
 module
 
