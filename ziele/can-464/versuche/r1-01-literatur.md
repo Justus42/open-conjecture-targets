@@ -144,7 +144,7 @@ veröffentlichen (mindestens Preprint mit DOI oder arXiv-Nummer), dann Issue. Ei
 | Bush 1952 | nur Abstract oder Review gelesen (laut CA-Projekt) | — |
 | Kampel, Hiess, Kotsireas, Simos 2023 (balca) | Suchspur, ungelesen | — |
 | Chateauneuf, Colbourn, Kreher 1999 | Suchspur, ungelesen | — |
-| Hiess, Kampel, arXiv `2510.17596` | nur Abstract oder Review gelesen (Suchmaschinen-Auszug) | — |
+| Hiess, Kampel, arXiv `2510.17596` | Suchspur, ungelesen (nur Suchmaschinen-Auszug; korrigiert im Nachtrag Abschnitt 9) | — |
 | „Two-Block Covering Arrays From Elliptic Curves …“ (alphaXiv `2611…`) | nur Abstract oder Review gelesen | — |
 | arXiv `0904.1479`, `2411.09445`, `2606.29385` (Vertex-Turán im Würfel) | Suchspur, ungelesen | — |
 | `cozuya/covering-array-86-3-40-3` | README-Kopf und Dateiliste gelesen | — |
@@ -192,7 +192,7 @@ Tabelle 7 mit Satz 8.1 (S. 22–24) sowie die Tabellenzeilen `q = 4`, `(n, s) = 
 `(n, s) = (7, 5)` (S. 30). Die übrigen Seiten sind ungelesen.
 
 **Ergebnis: Das Zählargument steht dort nicht. Für `(4, 6, 4)` und `(5, 7, 5)` gibt CKRS nur `+1`.**
-Die Antworten auf Frage 1 („nicht gefunden“) und Frage 2 bleiben, jetzt ohne den Vorbehalt zu CKRS.
+Die Antworten auf Frage 1 („nicht gefunden“) und Frage 2 bleiben. Der Vorbehalt zu CKRS entfällt; die übrigen Vorbehalte gelten weiter (Abschnitt 9).
 
 - **§5.1** ist eine Klassifikation per Rechnersuche (binär `s <= 4`, ternär `s = 2`). Johnson–Entringer
   erscheint nur als Zitat. Wörtlich: „Johnson and Entringer [24] establish that CAN(n − 2, n, 2) =
@@ -218,3 +218,35 @@ Die Antworten auf Frage 1 („nicht gefunden“) und Frage 2 bleiben, jetzt ohne
 8.1 ist der nächste Verwandte des Zählarguments in der Literatur. Er ist eine Vorlage für Stufe 2, kein
 Vorgänger. Die Empfehlung ändert sich: **Stufe 1 ohne weitere Vorbedingung.** Der offene Punkt
 „CKRS 2010“ ist erledigt.
+
+## 9. Zweiter Nachtrag 29.11.2026 (nach Gegenprüfung durch Justus)
+
+### 9.1 Worauf sich „counting arguments“ in CKRS bezieht
+
+Der Satz steht auf S. 23, direkt nach Liste (17) und unmittelbar vor Satz 8.1: „The lower bounds implied
+by (17) can be improved upon in certain cases by counting arguments.“
+
+Gelesen sind dazu §8 nach Satz 8.1 (S. 24), Tabelle 7 (S. 25) und die Tabellen auf S. 26–28. Nach Satz
+8.1 folgen auf S. 24 nur die Ungleichungen (19)–(22) für Überdeckungscodes und Radius-Überdeckungs-Arrays
+(Satz 8.2, zitiert aus [42]). Wörtlich: „The following two inequalities that proved to be useful for
+setting lower bounds on the size of covering codes were published in [2] and [26], respectively.“ Ein
+weiteres Zählargument für `r = 0` steht dort nicht. Tabelle 7 (S. 25) führt als Schlüssel „p (17)“ und
+„v (18)“, wobei (18) die Formel von Satz 8.1 ist. Das Kürzel „v“ kommt in den Tabellenspalten `r = 0`
+nur dreimal vor, immer bei `s = 3`, `n = q + 2`: S. 28 „5,3 v 33 d“ (`q = 3`), S. 30 „7,3 v 135−180 s“
+(`q = 5`), S. 32 „9,3 v 354−472 s“ (`q = 7`). Die Seitenzahlen sind die gedruckten Zahlen, sie stimmen
+im Preprint mit den PDF-Seiten überein.
+
+**Antwort:** Der Satz bezieht sich nur auf Satz 8.1. Weitere Fälle folgen in §8 nicht. Die Tabellen
+S. 29–36 habe ich nur nach dem Kürzel „v“ durchsucht, nicht im Ganzen gelesen.
+
+### 9.2 Vorbehalte, die weiter gelten
+
+Die Formulierung „ohne den Vorbehalt“ in Abschnitt 8 war zu weit; sie ist oben ersetzt. „Nicht
+gefunden“ (Frage 1) bleibt vorläufig, weil:
+
+1. die Positivkontrolle der Suche in CA-Sprache nicht bestanden ist (Bush 1952 und Kounias–Petros 1975
+   kamen nur über ca-tools, nicht über die Websuche),
+2. Hiess–Kampel `2510.17596` nur als Suchmaschinen-Auszug bekannt ist. Lesestand „Suchspur,
+   ungelesen“, in Abschnitt 5 berichtigt; vorher stand dort „nur Abstract oder Review gelesen“,
+3. nicht unter „surjective codes“ gesucht wurde, obwohl CKRS diesen Namen gleichwertig nennt
+   (Abstract: „covering arrays (equivalently, surjective codes)“).
