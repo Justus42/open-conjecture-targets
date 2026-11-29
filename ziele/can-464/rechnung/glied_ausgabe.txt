@@ -1,0 +1,103 @@
+== CA_5_2_4_2.txt (optimal, CAN(2,4,2)=5)
+  N=5 t=2 k=4 q=2 b=5 C=6 c=1/2 x=1
+  sum|B_i|=25 P=12 |union|=16 q^k=16 bN-q^k=9
+  A=6 c*P=6 C*x(x+1)/2=6
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+== CA_10_3_5_2_fa048d2c.txt (optimal, CAN(3,5,2)=10)
+  N=10 t=3 k=5 q=2 b=6 C=10 c=1/2 x=2
+  sum|B_i|=60 P=40 |union|=32 q^k=32 bN-q^k=28
+  A=20 c*P=20 C*x(x+1)/2=30
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+== CA_21_4_6_2_2c6505cd.txt (optimal, CAN(4,6,2)=21)
+  N=21 t=4 k=6 q=2 b=7 C=15 c=1/2 x=5
+  sum|B_i|=147 P=150 |union|=63 q^k=64 bN-q^k=83
+  A=75 c*P=75 C*x(x+1)/2=225
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+== CA_341_8_10_2.txt (optimal, CAN(8,10,2)=341)
+  N=341 t=8 k=10 q=2 b=11 C=45 c=1/2 x=85
+  sum|B_i|=3751 P=7650 |union|=1024 q^k=1024 bN-q^k=2727
+  A=3825 c*P=3825 C*x(x+1)/2=164475
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+== CA_33_3_6_3.txt (first 5 of 6 columns; optimal, CAN(3,5,3)=33)
+  N=33 t=3 k=5 q=3 b=11 C=10 c=1/2 x=6
+  sum|B_i|=363 P=120 |union|=243 q^k=243 bN-q^k=120
+  A=60 c*P=60 C*x(x+1)/2=210
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+== CA_340_4_6_4.txt (target cell, best known, not known optimal)
+  N=340 t=4 k=6 q=4 b=19 C=15 c=1/2 x=84
+  sum|B_i|=6460 P=2634 |union|=4090 q^k=4096 bN-q^k=2364
+  A=1362 c*P=1317 C*x(x+1)/2=53550
+  PASS  CA property (0.1)
+  PASS  N >= q^t (10)
+  PASS  |B_i| = b (1)
+  PASS  Bonferroni S1-P <= |union| <= q^k (2)
+  PASS  P >= bN - q^k (3)
+  PASS  I_ij by distance (4)
+  PASS  a_ij = C(k-d,t) (5)
+  PASS  a_ij >= c I_ij (6)
+  PASS  A >= cP >= c(bN-q^k) (8)
+  PASS  A = sum_T sum_u C(m,2) (9)
+  PASS  per T: sum C(m,2) <= x(x+1)/2 (10)
+  PASS  A <= C x(x+1)/2 (11)
+  PASS  final (S) (12)
+FAILURES: 0
