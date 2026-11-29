@@ -1,0 +1,17 @@
+name = "can_464"
+defaultTargets = ["Can464"]
+
+[leanOptions]
+# Same as formal-conjectures: no auto-bound implicits.
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+# Every module below `Can464/` belongs to this library and is built by `lake build`.
+[[lean_lib]]
+name = "Can464"
+globs = ["Can464.+"]
