@@ -51,7 +51,7 @@ Laut CA-Chat an neun Zellen von ca-tools gerechnet, nie über dem wahren Wert, z
 | Stufe | Inhalt | Ende |
 |---|---|---|
 | 0 | Lesen: Ist das Zählargument bekannt? Gibt es bessere Schranken? | Bericht an Justus |
-| 1 | Die Startlinie als Beweiskette, unabhängig geprüft, mit Positivkontrollen | Status „geprüft“ für 264 oder Befund |
+| 1 | Die Startlinie als Beweiskette, unabhängig geprüft, mit Positivkontrollen | Status „behauptet“ mit Prüfvermerk eines unabhängigen Prüfers für die Prosa-Kette, oder Befund; „geprüft“ erst nach Lean (Stufe 3). Quelle: Entscheidung Justus 29.11.2026 |
 | 2 | Verbesserung über die Startlinie hinaus | je bestätigtem Baustein |
 | 3 | Lean | Kernel nimmt die Aussage an |
 
