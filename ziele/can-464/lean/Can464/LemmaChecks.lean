@@ -1,7 +1,7 @@
 /-
 Controls for the definitions in `Can464.Lemmas` (round 5), and the axioms of the round-5 lemmas.
 
-Positive controls: small cases computed by the kernel (`decide +kernel`, no `native_decide`)
+Positive controls: small cases computed by the kernel (`decide +kernel`, no native code evaluation)
 agree with the formulas of Glied 1, 4 and 5. Negative controls: the same small cases with a
 wrong value are refuted by the kernel.
 
