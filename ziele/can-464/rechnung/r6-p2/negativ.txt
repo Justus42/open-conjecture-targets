@@ -1,0 +1,5 @@
+N1 RHS times q: detector fires in 6 cells OK
+N2 fake upper 270 for (4,6,4): detector fires OK
+N3 mutated Astra row (3,5,3): deviation reported OK
+N4 non-monotone toy: failures above x0 found OK
+NEGATIVE CONTROLS: ALL FIRED
