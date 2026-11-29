@@ -1,0 +1,2 @@
+arrays [distinct rows, with repeated rows]: [7922, 26920]
+(2-face) violations [distinct rows, with repeated rows]: {'m1': [0, 1532], 'm2': [0, 11856]}

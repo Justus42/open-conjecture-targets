@@ -1,0 +1,6 @@
+  ternary Hamming code: |C|=9 CA(9;2,4,3)=True H=0 rhs(2)=0  PASS
+  binary repetition code: H=0 rhs(2)=0  PASS
+  single row in [2]^4: H=11 (expected 11)  PASS
+  enumerator CA(5;2,4,2): found 16, orbit of known array 16  PASS
+  enumerator CA(4;2,4,2) multisets: 0 (expected 0)  PASS
+rc=0

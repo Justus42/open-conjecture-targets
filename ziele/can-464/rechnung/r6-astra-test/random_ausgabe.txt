@@ -1,0 +1,45 @@
+Random arrays, seed 20261130:
+  cell (2, 4, 2): 60 arrays, N from 5 to 6
+  cell (2, 4, 3): 40 arrays, N from 9 to 13
+  cell (3, 5, 2): 60 arrays, N from 10 to 13
+  cell (3, 5, 3): 40 arrays, N from 33 to 42
+  cell (3, 5, 4): 15 arrays, N from 64 to 96
+  cell (4, 6, 2): 50 arrays, N from 21 to 28
+  cell (4, 6, 3): 20 arrays, N from 111 to 141
+  cell (4, 6, 4): 13 arrays, N from 340 to 438
+  cell (5, 7, 2): 30 arrays, N from 42 to 56
+As constructed (every added row covers a new tuple, so rows are distinct):
+  (1)                                    tested      273  violations 0
+  (1e) every symbol [B]                  tested     3372  violations 0
+  (1e) rarest [A]                        tested     2429  violations 0
+  (2)                                    tested      328  violations 0
+  (2) on cut, other                      tested      943  violations 0
+  (2) on cut, rarest                     tested     2429  violations 0
+  (2-face,m1)                            tested      328  violations 0
+  (2-face,m2)                            tested      328  violations 0
+  (S) every symbol [B]                   tested     3372  violations 0
+  (S) rarest [A]                         tested     2429  violations 0
+  e <= y for rarest                      tested     2429  violations 0
+With 2 duplicate rows added:
+  (1)                                    tested      273  violations 0
+  (1e) every symbol [B]                  tested     3372  violations 0
+  (1e) rarest [A]                        tested     1876  violations 0
+  (2)                                    tested      328  violations 0
+  (2) on cut, other                      tested     1496  violations 0
+  (2) on cut, rarest                     tested     1876  violations 0
+  (2-face,m1)                            tested      328  violations 65
+      e.g. random(2,4,3)#0 N=12 +dup: n=4 q=3 M=14 H=5 rhs=0
+      e.g. random(2,4,3)#1 N=11 +dup: n=4 q=3 M=13 H=2 rhs=-3
+      e.g. random(2,4,3)#2 N=11 +dup: n=4 q=3 M=13 H=4 rhs=0
+      e.g. random(2,4,3)#3 N=12 +dup: n=4 q=3 M=14 H=5 rhs=0
+      e.g. random(2,4,3)#4 N=11 +dup: n=4 q=3 M=13 H=2 rhs=-3
+  (2-face,m2)                            tested      328  violations 140
+      e.g. random(2,4,2)#0 N=6 +dup: n=4 q=2 M=8 H=0 rhs=-6
+      e.g. random(2,4,2)#1 N=5 +dup: n=4 q=2 M=7 H=0 rhs=-7
+      e.g. random(2,4,2)#2 N=6 +dup: n=4 q=2 M=8 H=0 rhs=-6
+      e.g. random(2,4,2)#3 N=6 +dup: n=4 q=2 M=8 H=0 rhs=-6
+      e.g. random(2,4,2)#4 N=6 +dup: n=4 q=2 M=8 H=2 rhs=0
+  (S) every symbol [B]                   tested     3372  violations 0
+  (S) rarest [A]                         tested     1876  violations 0
+  e <= y for rarest                      tested     1876  violations 0
+rc=1

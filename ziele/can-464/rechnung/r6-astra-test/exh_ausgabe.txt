@@ -1,0 +1,48 @@
+  CA(2; 1, 3, 2) multisets: 4
+  CA(3; 1, 3, 2) multisets: 40
+  CA(4; 1, 3, 2) multisets: 172
+  CA(5; 1, 3, 2) multisets: 520
+  CA(6; 1, 3, 2) multisets: 1288
+  CA(5; 2, 4, 2) multisets: 16
+  CA(6; 2, 4, 2) multisets: 456
+  CA(7; 2, 4, 2) multisets: 4480
+  CA(8; 2, 4, 2) multisets: 27306
+  CA(9; 2, 4, 3) sets of distinct rows: 72
+  CA(10; 2, 4, 3) sets of distinct rows: 5184
+  CA(10; 3, 5, 2) sets of distinct rows: 16
+  CA(11; 3, 5, 2) sets of distinct rows: 384
+  CA(10; 3, 5, 2) multisets: 16
+  CA(11; 3, 5, 2) multisets: 544
+  (1)                                    tested      400  violations 0
+  (1e) every symbol [B]                  tested     4000  violations 0
+  (1e) rarest [A]                        tested     2080  violations 0
+  (2)                                    tested     5656  violations 0
+  (2) on cut, other                      tested     1920  violations 0
+  (2) on cut, rarest                     tested     2080  violations 0
+  (2-face,m1)                            tested     5656  violations 0
+  (2-face,m2)                            tested     5656  violations 0
+  (S) every symbol [B]                   tested     4000  violations 0
+  (S) rarest [A]                         tested     2080  violations 0
+  e <= y for rarest                      tested     2080  violations 0
+  multi (1)                              tested    32818  violations 0
+  multi (1e) every symbol [B]            tested   263664  violations 0
+  multi (1e) rarest [A]                  tested   175856  violations 0
+  multi (2)                              tested    34842  violations 0
+  multi (2) on cut, other                tested    87808  violations 0
+  multi (2) on cut, rarest               tested   175856  violations 0
+  multi (2-face,m1)                      tested    34842  violations 1532
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 0), (0, 0, 0), (1, 1, 1)]: n=3 q=2 M=3 H=0 rhs=-1
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 0), (1, 1, 1), (1, 1, 1)]: n=3 q=2 M=3 H=0 rhs=-1
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 1), (0, 0, 1), (1, 1, 0)]: n=3 q=2 M=3 H=0 rhs=-1
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 1), (1, 1, 0), (1, 1, 0)]: n=3 q=2 M=3 H=0 rhs=-1
+      e.g. exh(1,3,2) N=3 multi [(0, 1, 0), (0, 1, 0), (1, 0, 1)]: n=3 q=2 M=3 H=0 rhs=-1
+  multi (2-face,m2)                      tested    34842  violations 11856
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 0), (0, 0, 0), (1, 1, 1)]: n=3 q=2 M=3 H=0 rhs=-4
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 0), (1, 1, 1), (1, 1, 1)]: n=3 q=2 M=3 H=0 rhs=-4
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 1), (0, 0, 1), (1, 1, 0)]: n=3 q=2 M=3 H=0 rhs=-4
+      e.g. exh(1,3,2) N=3 multi [(0, 0, 1), (1, 1, 0), (1, 1, 0)]: n=3 q=2 M=3 H=0 rhs=-4
+      e.g. exh(1,3,2) N=3 multi [(0, 1, 0), (0, 1, 0), (1, 0, 1)]: n=3 q=2 M=3 H=0 rhs=-4
+  multi (S) every symbol [B]             tested   263664  violations 0
+  multi (S) rarest [A]                   tested   175856  violations 0
+  multi e <= y for rarest                tested   175856  violations 0
+rc=1
