@@ -1,13 +1,13 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 29.11.2026 (nach Runde 3, Ende Stufe 1). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 29.11.2026 (Runde 4, Stufe 3, Vortest). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
-- **Stufe:** 1 (seit 29.11.2026, Entscheidung Justus); Ende: „behauptet“ mit Prüfvermerk oder Befund
-- **Runden verbraucht:** 2 von 2 in Stufe 1 (Runden 2 und 3; Stufe 0: 1 von 1). **Stufe 1 beendet.**
-- **Nächster Schritt:** wartet auf Justus. Kein Stufenwechsel ohne seine Entscheidung. Prüfer A: alle Glieder 0–16
-  (mit 7a) „gilt“, zwei Formhinweise ohne Folgen für die Gültigkeit (H1: `CAN` in der Datei nicht definiert;
-  H2: „Startlinie“ in Glied 7 nicht erklärt), `pruefvermerke/pa-b1.md` (PR #20). Prüfer B: P1, P2 und Abgleich
-  byteweise reproduziert, 0 Abweichungen, `pruefvermerke/pb-zahlen.md` (PR #19). Beide PRs noch nicht gemergt.
+- **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). Budget Stufe 3: 4 Runden
+  (4, 5, 7, 8); Runde 6 ist Lesesitzung für Stufe 2. Stufe 1 beendet (2 von 2 Runden).
+- **Runde 4 (Vortest):** Stand-Wache ohne Fund; B1 Fassung 2 (nur Form); Lean-Projekt `lean/` baut lokal; Aussage-Datei
+  `lean/Can464/Challenge.lean` mit offenen Beweisen; Kontrollen der Definition gelingen
+  (`versuche/r4-02-lean-vortest.md`). Offen: Build in Actions (Workflow-PR, merged Justus), Prüfer C.
+- **Nächster Schritt:** Prüfer C (Koordinator), danach Bericht an Justus. Runde 5 nur auf Go von Justus.
 
 ## Stand-Wache
 
@@ -16,6 +16,8 @@ Zuletzt geändert: 29.11.2026 (nach Runde 3, Ende Stufe 1). Fassung nach Runde 1
 | 29.11.2026 (R1-01) | ca-tools `@ 1ca212f`: 257 (Bush) / 340; Zählargument nicht gefunden; keine Schranke `> q^t + 1` für `CAN(t, t + 2, q)` mit `t >= q >= 4` (CKRS Satz 8.1 gibt für `t = 3` mehr, z. B. 135 für `(3, 7, 5)`); niemand sichtbar dran | Palomar, Text von Issues/PRs |
 | 29.11.2026, 18:09–18:15 UTC (R2-01, allein und zuerst, Commit `15ebff0`) | ca-tools `@ f5af2d9` unverändert (257 / 340, 3126 / 4250); Hiess–Kampel und Choi–Kim–Oh im Volltext: nur binär, kein Zählargument; „surjective codes“-Suche (Positivkontrolle bestanden) ohne Fund; 264 und Argument nicht gefunden; niemand sichtbar dran | Quistorff–Schlage-Puchta zunächst gesperrt, nach Upload gelesen (§7, nichts gefunden); Kostochka, Kounias–Petros (kein Volltext), Text von Issues/PRs |
 | 29.11.2026, 19:39–19:41 UTC (R3-01, allein und zuerst, Commit `f1e7500`) | ca-tools `main @ f5af2d9` unverändert (per `git ls-remote` 19:39 UTC); Positivkontrolle: `lower_bounds.csv` liefert 257 (R13 Bush) für `(4, 6, 4)` und 3126 für `(5, 7, 5)`, `ca_table.csv` 340 und 4250; offene PR-Köpfe #106–#112 und 7 Nebenzweige: nur `submissions/`, keine dieser Zellen, keine Schrankendatei. arXiv-API (Positivkontrolle: 2510.13122 und 2510.17596 gefunden): neueste Treffer zu „covering array(s)“ vom 17.11. und 03.11.2026, beide ohne Bezug; zu „surjective code“ nichts Neues, zu „covering array number“ zuletzt 21.07.2026, zu „orthogonal array“ mit „lower bound“ zuletzt 12.11.2026 (MOLS), alle ohne Bezug. 264 und das Argument nicht gefunden | Palomar, Websuche (nicht gemacht, nur arXiv), Text von Issues/PRs; arXiv-Index für math.CO reicht bis 25.11.2026 |
+
+| 29.11.2026, 21:45–21:48 UTC (R4-01, allein und zuerst, Commit `c9bc9e7`) | ca-tools `main @ f5af2d9` unverändert, Positivkontrolle 257 / 3126 bestanden; neuer PR-Kopf nur #113 (nur `submissions/`, keine dieser Zellen); covering-arrays-theory `@ 5821cff` nur obere Schranken; arXiv (Positivkontrolle 2510.17596) und 4 Websuchen ohne Neues; fremdes Lean-Repo `florath/covering-codes-lean` betrifft Überdeckungscodes, nicht CA. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
 
 ## Aussagen
 
@@ -40,6 +42,10 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | R1-01 §5: CKRS gelesen „S. 11–15, 22–24, 29–30“ | S. 11–15, 22–28 gelesen; S. 29/30 nur die Zeilen der Zellen; S. 29–36 nach „v“ durchsucht | R1-01 §8, §9.1; vereinheitlicht in Runde 2 |
 | R2-01 Kopf: „etwa 18:10–18:40 UTC“ | 18:09–18:15 UTC (Commits `9d1a90a`, `15ebff0`) | Gegenprüfung Justus 29.11.2026 |
 | Status nach Runde 2: „Vor dem Prüfer: Abgleich … Bis dahin ist ‚beide Programme stimmen überein‘ unbelegt.“ | Abgleich liegt vor: `rechnung/r2-abgleich/`, Commit `019cad2` (18:51 UTC), PR #17, 73 Zellen gleich | Entscheidung Justus 29.11.2026, Punkt 1 |
+| B1 Fassung 1, Glied 2: „einer Menge `W`“ | Fassung 2: „einer endlichen Menge `W`“ | Vermerk F (`pruefvermerke/pf-b1-gpt-6.2-sol.md`), Entscheidung Justus 29.11.2026, Punkt 3 b |
+| B1 Fassung 1, Glied 0: `CAN` nicht definiert | Fassung 2, neu 0.6: `CAN` als kleinstes `N`; Folgerungen 2 und 3 gelesen als „jedes CA hat `N >= …`“ | H1 (`pruefvermerke/pa-b1.md`), Punkt 3 b |
+| B1 Fassung 1, Glied 7: „die beiden Bedingungen aus der Startlinie“ | Fassung 2: Bezug auf `ZIEL.md`, Abschnitt „Startlinie“, Punkt 3 | H2 (`pruefvermerke/pa-b1.md`), Punkt 3 b |
+| Status nach Runde 3: „Beide PRs [#19, #20] noch nicht gemergt“ | beide gemergt (`f026b5d`, `64bb0b7`) | `git log main` |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
 ## Verbrauch
@@ -53,3 +59,5 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | 3, Prüfer A | 0 | Start nicht belegt; Läufe 19:43:58–19:44:12 UTC, Commit `b74afbf` 19:44:57 UTC | 0 |
 | 3, Prüfer B | 0 | Auftrag 19:42:07 UTC (eigene Angabe), Commit `bc7e94a` 19:44:44 UTC | 0 |
 | 3, gesamt | 0 (drei Thread-Sitzungen) | 19:39 UTC bis Commit dieses Eintrags | 0 |
+| zwischen 3 und 4, Begleit-Chat | 0 | 29.11.2026, 21:06–21:12 MEZ | 1 (GPT 6.2 Sol über OpenRouter, 0,03 US-$; `pruefvermerke/pf-b1-gpt-6.2-sol.md`) |
+| 4, Sitzung Vortest | 0 | 21:45 UTC bis Commit dieses Eintrags (Commits `c9bc9e7` 21:47, `a05af09` 21:50, `9c7b81e` 22:04 UTC) | 0 |

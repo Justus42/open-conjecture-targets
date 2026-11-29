@@ -1,6 +1,6 @@
 # R4-02 Lean-Vortest (Stufe 3, Runde 4, Punkte 3 c bis f)
 
-Datum: 29.11.2026, 21:48–22:10 UTC. Sitzung ohne Subagenten, ohne Fremdmodell.
+Datum: 29.11.2026, 21:48 UTC bis Commit `can-464/R4-03`. Sitzung ohne Subagenten, ohne Fremdmodell.
 
 ## Ergebnis
 
