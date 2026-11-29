@@ -107,7 +107,8 @@ in `ergebnis.csv`.
 3. Zweigname `claude/project-thread-fng3hz` statt `can-464/R2-…`: von der Plattform vorgegeben.
    PR-Titel beginnt mit `can-464/R2-P2`; eine Auftragsnummer war im Auftrag nicht genannt.
 4. Die Lesart der ca-tools-Dateien (Treppenregel, Bedeutung von `exact`) ist meine.
-5. Programm 1 nicht gesehen; ob beide Programme exakt dasselbe ergeben, ist ungeprüft (Protokoll 5.2
+5. Dauer zuerst mit „etwa 40 Minuten“ angegeben, ohne nachzusehen; berichtigt unter Verbrauch.
+6. Programm 1 nicht gesehen; ob beide Programme exakt dasselbe ergeben, ist ungeprüft (Protokoll 5.2
    verlangt das und einen Prüfer, der beide Läufe wiederholt).
 
 ## Offene Punkte
@@ -118,7 +119,11 @@ in `ergebnis.csv`.
 
 ## Verbrauch
 
-Eine Sitzung, 0 Subagenten, 0 Fremdmodell-Anfragen, etwa 40 Minuten, Rechenzeit etwa 3 Sekunden.
+Eine Sitzung, 0 Subagenten, 0 Fremdmodell-Anfragen, Rechenzeit etwa 3 Sekunden.
+
+Dauer: Auftrag erhalten 29.11.2026 18:18:55 UTC (19:18 MEZ), Commit `cef90e6` 18:23:16 UTC
+(19:23 MEZ), also etwa 4,5 Minuten bis zum Commit; PR #15 danach. Berichtigung: Die frühere Angabe
+„etwa 40 Minuten“ war geschätzt, nicht gemessen, und falsch.
 
 ## Empfehlung
 
