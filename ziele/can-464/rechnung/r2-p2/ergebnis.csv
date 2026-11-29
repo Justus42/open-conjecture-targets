@@ -1,0 +1,74 @@
+t,k,q,tag,x,L,ref_kind,ref_value,violation,ca_upper,ca_upper_src,ca_lower,ca_lower_src,L_minus_ca_lower
+2,4,2,grid+named+binary,1,5,exact,5,false,5,ca_frame k=4 id=t2-v2-k4-1,5,ca_frame lb R3,0
+3,5,2,grid+named+binary,2,10,exact,10,false,10,ca_frame k=5 id=t3-v2-k5-4,10,seed,0
+4,6,2,grid+binary,2,18,exact,21,false,21,ca_frame k=6 id=t4-v2-k6-4,21,seed,-3
+5,7,2,grid+binary,3,35,exact,42,false,42,ca_frame k=7 id=t5-v2-k7-4,42,seed,-7
+6,8,2,grid+binary,4,68,exact,85,false,85,ca_frame k=8 id=t6-v2-k8-1,85,seed,-17
+7,9,2,grid+binary,5,133,exact,170,false,170,ca_frame k=9 id=t7-v2-k9-4,170,seed,-37
+8,10,2,grid+binary,6,262,exact,341,false,341,ca_frame k=10 id=t8-v2-k10-3,341,seed,-79
+9,11,2,grid+binary,9,521,exact,682,false,682,ca_frame k=11 id=t9-v2-k11-3,682,seed,-161
+10,12,2,grid+binary,12,1036,exact,1365,false,1365,ca_frame k=12 id=t10-v2-k12-2,1365,seed,-329
+11,13,2,binary,16,2064,JE floor(2^n/3),2730,false,,,,,
+12,14,2,binary,22,4118,JE floor(2^n/3),5461,false,,,,,
+13,15,2,binary,31,8223,JE floor(2^n/3),10922,false,,,,,
+14,16,2,binary,42,16426,JE floor(2^n/3),21845,false,,,,,
+15,17,2,binary,58,32826,JE floor(2^n/3),43690,false,,,,,
+16,18,2,binary,80,65616,JE floor(2^n/3),87381,false,,,,,
+17,19,2,binary,111,131183,JE floor(2^n/3),174762,false,,,,,
+18,20,2,binary,153,262297,JE floor(2^n/3),349525,false,,,,,
+19,21,2,binary,212,524500,JE floor(2^n/3),699050,false,,,,,
+20,22,2,binary,294,1048870,JE floor(2^n/3),1398101,false,,,,,
+21,23,2,binary,407,2097559,JE floor(2^n/3),2796202,false,,,,,
+22,24,2,binary,565,4194869,JE floor(2^n/3),5592405,false,,,,,
+23,25,2,binary,784,8389392,JE floor(2^n/3),11184810,false,,,,,
+24,26,2,binary,1090,16778306,JE floor(2^n/3),22369621,false,,,,,
+25,27,2,binary,1515,33555947,JE floor(2^n/3),44739242,false,,,,,
+26,28,2,binary,2107,67110971,JE floor(2^n/3),89478485,false,,,,,
+27,29,2,binary,2932,134220660,JE floor(2^n/3),178956970,false,,,,,
+28,30,2,binary,4082,268439538,JE floor(2^n/3),357913941,false,,,,,
+29,31,2,binary,5686,536876598,JE floor(2^n/3),715827882,false,,,,,
+30,32,2,binary,7923,1073749747,JE floor(2^n/3),1431655765,false,,,,,
+31,33,2,binary,11046,2147494694,JE floor(2^n/3),2863311530,false,,,,,
+32,34,2,binary,15406,4294982702,JE floor(2^n/3),5726623061,false,,,,,
+33,35,2,binary,21494,8589956086,JE floor(2^n/3),11453246122,false,,,,,
+34,36,2,binary,29998,17179899182,JE floor(2^n/3),22906492245,false,,,,,
+35,37,2,binary,41882,34359780250,JE floor(2^n/3),45812984490,false,,,,,
+36,38,2,binary,58492,68719535228,JE floor(2^n/3),91625968981,false,,,,,
+37,39,2,binary,81714,137439035186,JE floor(2^n/3),183251937962,false,,,,,
+38,40,2,binary,114189,274878021133,JE floor(2^n/3),366503875925,false,,,,,
+2,4,3,named,0,9,exact,9,false,9,ca_frame k=4 id=t2-v3-k4-1,9,ca_frame lb R0,0
+3,5,3,grid+named,3,30,exact,33,false,33,ca_frame k=6 id=t3-v3-k6-1,33,seed,-3
+4,6,3,grid,5,86,upper,111,false,111,ca_frame k=6 id=t4-v3-k6-1,99,ca_frame lb R2,-13
+5,7,3,grid,9,252,upper,351,false,351,ca_frame k=7 id=t5-v3-k7-1,297,ca_frame lb R2,-45
+6,8,3,grid,15,744,upper,1134,false,1134,ca_frame k=8 id=t6-v3-k8-1,891,ca_frame lb R2,-147
+7,9,3,grid,25,2212,none,,false,,,,,
+8,10,3,grid,42,6603,none,,false,,,,,
+9,11,3,grid,71,19754,none,,false,,,,,
+10,12,3,grid,120,59169,none,,false,,,,,
+4,6,4,grid,8,264,upper,340,false,340,ca_frame k=6 id=t4-v4-k6-1,257,ca_frame lb R13,7
+5,7,4,grid,18,1042,upper,1408,false,1408,ca_frame k=7 id=t5-v4-k7-1,1028,ca_frame lb R2,14
+6,8,4,grid,37,4133,upper,5632,false,5632,ca_frame k=8 id=t6-v4-k8-1,4112,ca_frame lb R2,21
+7,9,4,grid,74,16458,none,,false,,,,,
+8,10,4,grid,148,65684,none,,false,,,,,
+9,11,4,grid,293,262437,none,,false,,,,,
+10,12,4,grid,578,1049154,none,,false,,,,,
+5,7,5,grid,25,3150,upper,4250,false,4250,ca_frame k=7 id=t5-v5-k7-2,3126,ca_frame lb R13,24
+6,8,5,grid,67,15692,upper,25000,false,25000,ca_frame k=8 id=t6-v5-k8-1,15630,ca_frame lb R2,62
+7,9,5,grid,162,78287,none,,false,,,,,
+8,10,5,grid,373,390998,none,,false,,,,,
+9,11,5,grid,843,1953968,none,,false,,,,,
+10,12,5,grid,1885,9767510,none,,false,,,,,
+6,8,6,grid,92,46748,upper,70761,false,70761,ca_frame k=8 id=t6-v6-k8-1,47952,ca_frame lb R2,-1204
+7,9,6,grid,279,280215,none,,false,,,,,
+8,10,6,grid,749,1680365,none,,false,,,,,
+9,11,6,grid,1915,10079611,none,,false,,,,,
+10,12,6,grid,4786,60470962,none,,false,,,,,
+7,9,7,grid,371,823914,none,,false,,,,,
+8,10,7,grid,1241,5766042,none,,false,,,,,
+9,11,7,grid,3635,40357242,none,,false,,,,,
+10,12,7,grid,10136,282485385,none,,false,,,,,
+8,10,8,grid,1616,16778832,none,,false,,,,,
+9,11,8,grid,5846,134223574,none,,false,,,,,
+10,12,8,grid,18484,1073760308,none,,false,,,,,
+9,11,9,grid,7508,387427997,none,,false,,,,,
+10,12,9,grid,29074,3486813475,none,,false,,,,,
