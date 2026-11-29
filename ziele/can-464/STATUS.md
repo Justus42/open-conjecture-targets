@@ -6,8 +6,20 @@ Zuletzt geändert: 29.11.2026 (Runde 4, Stufe 3, Vortest). Fassung nach Runde 1:
   (4, 5, 7, 8); Runde 6 ist Lesesitzung für Stufe 2. Stufe 1 beendet (2 von 2 Runden).
 - **Runde 4 (Vortest):** Stand-Wache ohne Fund; B1 Fassung 2 (nur Form); Lean-Projekt `lean/` baut lokal; Aussage-Datei
   `lean/Can464/Challenge.lean` mit offenen Beweisen; Kontrollen der Definition gelingen
-  (`versuche/r4-02-lean-vortest.md`). Offen: Build in Actions (Workflow-PR, merged Justus), Prüfer C.
-- **Nächster Schritt:** Prüfer C (Koordinator), danach Bericht an Justus. Runde 5 nur auf Go von Justus.
+  (`versuche/r4-02-lean-vortest.md`). Prüfer C: `pruefvermerke/pc-aussage.md`.
+- **Build in Actions (Entscheidung Justus 29.11.2026, Punkt 3):** Lauf 3 von „can-464 Lean build“ **grün**,
+  frischer Checkout von Zweig `claude/project-thread-pwe4wf-r4b` @ `f518234` (PR #27; Lean-Dateien gleich `main`
+  bis auf einen Kommentar in `DefinitionChecks.lean`), 22:33–22:35 UTC,
+  https://github.com/Justus42/open-conjecture-targets/actions/runs/46318469301. Lean 4.35.0 (`eb6cafb`),
+  Mathlib `56a0058` (`v4.35.0`), Cache von `https://cache.mathlib.org/mathlib4-master` (normaler Server).
+  Drei `sorry` (Challenge Z. 50, 60, 65), sonst keine Warnung. Axiome der Kontrollen: `propext`,
+  `Classical.choice`, `Quot.sound`. `#print`: `q ^ t ≤ N ∧ have b … ; have C … ; have x … ; Ungleichung`, alle
+  drei in `ℤ`; die Bindungen gehören nur zum zweiten Glied der Konjunktion. Das ist die Lesart von Prüfer C
+  (`pc-aussage.md`, Befund 7). Lauf 1 rot (eigener Fehler: Kommentar traf die `native_decide`-Sperre), Lauf 2
+  grün, aber die `sorry`-Liste meldete fälschlich „no sorry“; beides behoben.
+- **Nächster Schritt:** Bericht an Justus; Runde 5 nach seinem bedingten Go (Punkt 4) durch den Koordinator.
+- **Vormerkung Runde 8** (Punkt 6): Workflow soll bei `sorry` und bei Axiomen außer `propext`,
+  `Classical.choice`, `Quot.sound` fehlschlagen.
 
 ## Stand-Wache
 
@@ -45,6 +57,8 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | B1 Fassung 1, Glied 2: „einer Menge `W`“ | Fassung 2: „einer endlichen Menge `W`“ | Vermerk F (`pruefvermerke/pf-b1-gpt-6.2-sol.md`), Entscheidung Justus 29.11.2026, Punkt 3 b |
 | B1 Fassung 1, Glied 0: `CAN` nicht definiert | Fassung 2, neu 0.6: `CAN` als kleinstes `N`; Folgerungen 2 und 3 gelesen als „jedes CA hat `N >= …`“ | H1 (`pruefvermerke/pa-b1.md`), Punkt 3 b |
 | B1 Fassung 1, Glied 7: „die beiden Bedingungen aus der Startlinie“ | Fassung 2: Bezug auf `ZIEL.md`, Abschnitt „Startlinie“, Punkt 3 | H2 (`pruefvermerke/pa-b1.md`), Punkt 3 b |
+| R4-02: „Build in Actions steht aus“; lokaler Build als Beleg genannt | lokale Builds sind kein Beleg; Beleg ist Lauf 3 in Actions (oben) | Entscheidung Justus 29.11.2026, Punkt 1 |
+| Workflow-Schritt „List open proofs“ meldete in Lauf 2 „no sorry“ | Suchmuster falsch (Lean schreibt `` `sorry` ``); ab Lauf 3 richtig, drei `sorry` | Lauf 2 und 3 |
 | Status nach Runde 3: „Beide PRs [#19, #20] noch nicht gemergt“ | beide gemergt (`f026b5d`, `64bb0b7`) | `git log main` |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
@@ -60,4 +74,4 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | 3, Prüfer B | 0 | Auftrag 19:42:07 UTC (eigene Angabe), Commit `bc7e94a` 19:44:44 UTC | 0 |
 | 3, gesamt | 0 (drei Thread-Sitzungen) | 19:39 UTC bis Commit dieses Eintrags | 0 |
 | zwischen 3 und 4, Begleit-Chat | 0 | 29.11.2026, 21:06–21:12 MEZ | 1 (GPT 6.2 Sol über OpenRouter, 0,03 US-$; `pruefvermerke/pf-b1-gpt-6.2-sol.md`) |
-| 4, Sitzung Vortest | 0 | 21:45 UTC bis Commit dieses Eintrags (Commits `c9bc9e7` 21:47, `a05af09` 21:50, `9c7b81e` 22:04 UTC) | 0 |
+| 4, Sitzung Vortest | 0 | 21:45 UTC bis Commit dieses Eintrags (Commits `c9bc9e7` 21:47, `a05af09` 21:50, `9c7b81e` 22:04 UTC); Nachtrag Actions 22:27–22:37 UTC (Commits `1a906a3`, `635c395`, `f518234`; Läufe 1–3, je etwa 2 Minuten) | 0 |
