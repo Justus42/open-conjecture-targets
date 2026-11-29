@@ -1,12 +1,13 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 29.11.2026 (nach Runde 2). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 29.11.2026 (Runde 3, Stand-Wache). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 1 (seit 29.11.2026, Entscheidung Justus); Ende: „behauptet“ mit Prüfvermerk oder Befund
-- **Runden verbraucht:** 1 von 2 in Stufe 1 (Runde 2; Stufe 0: 1 von 1)
-- **Nächster Schritt:** wartet auf Justus. Quistorff–Schlage-Puchta gelesen (R2-01 §7, kein Zählargument,
-  `(4, 6, 4)` dort 257–375). Vor dem Prüfer: Abgleich Programm 1 gegen Programm 2 durch eine dritte Sitzung (Protokoll 5.2). Bis dahin ist
-  „beide Programme stimmen überein“ unbelegt.
+- **Runden verbraucht:** 2 von 2 in Stufe 1 (Runde 3 läuft, letzte der Stufe; Stufe 0: 1 von 1)
+- **Nächster Schritt:** Runde 3 (Entscheidung Justus 29.11.2026). Stand-Wache erledigt (siehe unten). Als Nächstes
+  Prüfer A (Beweiskette) und Prüfer B (Zahlen, Protokoll 5.2) in getrennten Sitzungen. Der Abgleich Programm 1
+  gegen Programm 2 liegt vor (dritte Sitzung, `rechnung/r2-abgleich/`, PR #17): 73 Zellen, 0 Abweichungen.
+  Die Wiederholung beider Läufe durch einen Prüfer fehlt noch.
 
 ## Stand-Wache
 
@@ -14,6 +15,7 @@ Zuletzt geändert: 29.11.2026 (nach Runde 2). Fassung nach Runde 1: `archiv/STAT
 |---|---|---|
 | 29.11.2026 (R1-01) | ca-tools `@ 1ca212f`: 257 (Bush) / 340; Zählargument nicht gefunden; keine Schranke `> q^t + 1` für `CAN(t, t + 2, q)` mit `t >= q >= 4` (CKRS Satz 8.1 gibt für `t = 3` mehr, z. B. 135 für `(3, 7, 5)`); niemand sichtbar dran | Palomar, Text von Issues/PRs |
 | 29.11.2026, 18:09–18:15 UTC (R2-01, allein und zuerst, Commit `15ebff0`) | ca-tools `@ f5af2d9` unverändert (257 / 340, 3126 / 4250); Hiess–Kampel und Choi–Kim–Oh im Volltext: nur binär, kein Zählargument; „surjective codes“-Suche (Positivkontrolle bestanden) ohne Fund; 264 und Argument nicht gefunden; niemand sichtbar dran | Quistorff–Schlage-Puchta zunächst gesperrt, nach Upload gelesen (§7, nichts gefunden); Kostochka, Kounias–Petros (kein Volltext), Text von Issues/PRs |
+| 29.11.2026, 19:39–19:42 UTC (R3-01, allein und zuerst) | ca-tools `main @ f5af2d9` unverändert (per `git ls-remote` 19:39 UTC); Positivkontrolle: `lower_bounds.csv` liefert 257 (R13 Bush) für `(4, 6, 4)` und 3126 für `(5, 7, 5)`, `ca_table.csv` 340 und 4250; offene PR-Köpfe #106–#112 und 7 Nebenzweige: nur `submissions/`, keine dieser Zellen, keine Schrankendatei. arXiv-API (Positivkontrolle: 2510.13122 und 2510.17596 gefunden): neueste Treffer zu „covering array(s)“ vom 17.11. und 03.11.2026, beide ohne Bezug; zu „surjective code“ nichts Neues, zu „covering array number“ zuletzt 21.07.2026, zu „orthogonal array“ mit „lower bound“ zuletzt 12.11.2026 (MOLS), alle ohne Bezug. 264 und das Argument nicht gefunden | Palomar, Websuche (nicht gemacht, nur arXiv), Text von Issues/PRs; arXiv-Index für math.CO reicht bis 25.11.2026 |
 
 ## Aussagen
 
@@ -35,6 +37,7 @@ alle Glieder gelten (`rechnung/ERGEBNIS-R2.md`). Programm 2 aus getrennter Sitzu
 | Stand-Wache R1-01: „keine Schranke > `q^t + 1` für `q >= 4`“ | „keine Schranke > `q^t + 1` für `CAN(t, t + 2, q)` mit `t >= q >= 4`“; CKRS Satz 8.1 gibt für `t = 3` mehr (z. B. 135 für `(3, 7, 5)`) | Entscheidung Justus 29.11.2026, Punkt 5 |
 | R1-01 §5: CKRS gelesen „S. 11–15, 22–24, 29–30“ | S. 11–15, 22–28 gelesen; S. 29/30 nur die Zeilen der Zellen; S. 29–36 nach „v“ durchsucht | R1-01 §8, §9.1; vereinheitlicht in Runde 2 |
 | R2-01 Kopf: „etwa 18:10–18:40 UTC“ | 18:09–18:15 UTC (Commits `9d1a90a`, `15ebff0`) | Gegenprüfung Justus 29.11.2026 |
+| Status nach Runde 2: „Vor dem Prüfer: Abgleich … Bis dahin ist ‚beide Programme stimmen überein‘ unbelegt.“ | Abgleich liegt vor: `rechnung/r2-abgleich/`, Commit `019cad2` (18:51 UTC), PR #17, 73 Zellen gleich | Entscheidung Justus 29.11.2026, Punkt 1 |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
 ## Verbrauch
@@ -44,3 +47,4 @@ alle Glieder gelten (`rechnung/ERGEBNIS-R2.md`). Programm 2 aus getrennter Sitzu
 | 1 | 0 (eine Sitzung) | etwa 60 Minuten mit zwei Nachträgen | 0 |
 | 2, Sitzung Kette | 0 | 18:08–18:19 UTC und Nachtrag ab 18:47 UTC (Ende: Commit dieses Status) | 0 |
 | 2, Sitzung Programm 2 | Angaben in `r2-p2/BERICHT.md` (dort zu berichtigen, siehe Gegenprüfung) | — | — |
+| 3, Sitzung Stand-Wache | 0 | 19:39 UTC bis Commit dieses Eintrags | 0 |
