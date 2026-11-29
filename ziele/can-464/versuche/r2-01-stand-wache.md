@@ -1,7 +1,8 @@
 # R2-01 Stand-Wache vor Runde 2 (Stufe 1)
 
-- **Datum:** 29.11.2026, etwa 18:10–18:40 UTC. Allein und vor allen anderen Aufträgen der Runde
-  (Protokoll 7, Entscheidung Justus 29.11.2026, Punkt 3a).
+- **Datum:** 29.11.2026, etwa 18:09–18:15 UTC. Allein und vor allen anderen Aufträgen der Runde
+  (Protokoll 7, Entscheidung Justus 29.11.2026, Punkt 3a). Zeitbelege in Abschnitt 6. In der ersten
+  Fassung stand hier „etwa 18:10–18:40 UTC“; das war falsch geschätzt.
 - **Gelesene Stände:** `chrispbsmolen/ca-tools @ f5af2d9` (frischer Klon, HEAD am 29.11.2026, 11:32 −0600,
   unverändert gegenüber der Gegenprüfung vom selben Tag); `Justus42/covering-arrays-theory @ 968376d`
   (`origin/main`; 4 Commits nach `da671a1`, alle zu Primzahl-Aussagen in Phase 8, keiner zu unteren
@@ -40,12 +41,14 @@ Treffer (je Lesestand):
 
 | Quelle | Lesestand | Inhalt laut Treffer |
 |---|---|---|
-| Quistorff, Schlage-Puchta, „generalized surjective codes“ (Autoren-PDF `generalized.surjective.pdf`, Universität Rostock) | Suchspur, ungelesen | Schranken für `sigma_q(n, s; r)`, kleinster `q`-ärer Code der Länge `n`, `s`-surjektiv mit Radius `r`. `r = 0` wäre `CAN(s, n, q)`. Ob `r = 0` behandelt wird, zeigt der Auszug nicht. |
+| J. Quistorff, J.-C. Schlage-Puchta, „On generalized surjective codes“, Studia Sci. Math. Hungar. 48 (2011), Heft 1, 75–92, doi `10.1556/sscmath.48.2011.1.1140` (Zeitschrift, Jahr, Seiten und DOI nur laut Suchtreffer Semantic Scholar/ResearchGate, nicht am Original geprüft; keine arXiv-Nummer gefunden) | Suchspur, ungelesen | Schranken für `sigma_q(n, s; r)`, kleinster `q`-ärer Code der Länge `n`, `s`-surjektiv mit Radius `r`. `r = 0` wäre `CAN(s, n, q)`. Ob `r = 0` behandelt wird, zeigt der Auszug nicht. |
 | Haas, Schlage-Puchta, „Lower bounds on covering codes via partition matrices“ (`Codes_via_Partitions.pdf`, Universität Rostock) | Suchspur, ungelesen | Radius `s − 2`, `K_q(n, n − 2)`. Laut Auszug nicht `r = 0`. |
 | Haas, Halupczok, Schlage-Puchta, Electron. J. Combin. 2009, doi `10.37236/222` | Suchspur, ungelesen | `K_q(n, n − k)`, Überdeckungsradius groß. Nicht `r = 0`. |
 | Chee, Etzion, Ta, Vu, arXiv `2502.08424` | Suchspur, ungelesen | Konstruktionen, obere Schranken. |
 
-**Gesperrt:** Beide Rostocker PDFs: `curl` an `www.mathematik.uni-rostock.de` scheitert mit
+**Gesperrt:** Beide Rostocker PDFs. `curl` an
+`https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/generalized.surjective.pdf`
+(Quistorff–Schlage-Puchta) und an `…/papers/Codes_via_Partitions.pdf` (Haas–Schlage-Puchta) scheitert mit
 `CONNECT tunnel failed, response 403` (wie in R1-01). Nicht umgangen. Auch `emis.univie.ac.at`
 (Honkala 1992) gab 403.
 
@@ -93,3 +96,19 @@ Kostochka (kein Volltext gefunden), Text von Issues und PRs (nur Titel), Palomar
 Abbruchregel 4 aus `ZIEL.md` greift nicht (keine Schranke `>= 264` für die Zelle gefunden). Abbruchregel 3
 des Protokolls greift nicht (niemand sichtbar mit demselben Ansatz). Die übrigen Aufträge der Runde dürfen
 beginnen. Das „nicht gefunden“ bleibt vorläufig, solange Quistorff–Schlage-Puchta ungelesen ist.
+
+## 6. Zeitbelege: lief die Stand-Wache zuerst und allein?
+
+Belegt sind nur Commit-Zeiten (Autorzeit, UTC); die Reihenfolge der Arbeitsschritte zwischen den Commits
+ist meine eigene Angabe.
+
+| Zeit (UTC) | Ereignis | Beleg |
+|---|---|---|
+| 18:08:27 | Start der Sitzung (Auftrag des Koordinators) | Zeitstempel im Thread |
+| 18:09:16 | Status-PR (R2-00) committet, danach Beginn der Stand-Wache | Commit `9d1a90a` |
+| 18:15:10 | Stand-Wache committet | Commit `15ebff0`, auf `main`-Zweig neu angewandt als `de85d04` |
+| 18:18:04 | Beweiskette, Programm 1, Glied-Kontrolle committet | Commit `0567b6f`, neu angewandt als `e32168f` |
+
+Die Dateien der Beweiskette und der Programme habe ich erst nach dem Commit `15ebff0` angelegt. Ein
+unabhängiger Beleg dafür fehlt; die Commit-Zeiten zeigen nur die Reihenfolge der Commits. Programm 2 lief
+in einer anderen Sitzung, nicht in dieser.

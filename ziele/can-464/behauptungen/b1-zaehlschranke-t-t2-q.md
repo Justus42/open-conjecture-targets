@@ -119,6 +119,17 @@ Begründung: `(t + 1)/q >= 1/2` ist gleichwertig mit `q <= 2t + 2`. `C/b >= 1/2`
 Damit sind die beiden Bedingungen aus der Startlinie, `(t + 1)/q >= 1/2` und `C(k, t)/b >= 1/2`, zusammen
 gleichwertig mit `q <= t + 1`; für `t >= q` sind sie erfüllt.
 
+**Glied 7a (für `t >= q` sind beide Brüche echt größer als 1/2).** Voraussetzung: `t >= q >= 2` ganz.
+Aussage: `(t + 1)/q > 1/2` und `C/b > 1/2`, also `c = 1/2`.
+
+Begründung: `(t + 1)/q >= (q + 1)/q > 1 > 1/2`. Für den zweiten Bruch ist nach der Rechnung in Glied 7
+`C/b > 1/2` gleichwertig mit `(t + 2)(t + 1) > 1 + (t + 2)(q − 1)`, also mit `(t + 2)(t + 2 − q) > 1`. Aus
+`t >= q` folgt `t + 2 − q >= 2` und damit `(t + 2)(t + 2 − q) >= 2(t + 2) >= 8 > 1`. Da `c` das Minimum aus
+`1/2` und zwei Zahlen über `1/2` ist, ist `c = 1/2`.
+
+Bemerkung: Nach Glied 14 und „Grenzen der Aussage“ liefert der Satz nur für `t >= q` mehr als `q^t`. In
+genau diesem Bereich ist also immer `c = 1/2`; die Fälle `c < 1/2` (`q > t + 1`) ergeben nur `N >= q^t`.
+
 **Glied 8 (untere Schranke für die Übereinstimmungen).** Voraussetzung: Glieder 3 und 6. Aussage: Mit
 `A = Σ_{i<j} a_ij` gilt
 

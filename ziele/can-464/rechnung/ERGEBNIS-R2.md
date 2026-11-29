@@ -1,6 +1,6 @@
 # Runde 2: Positivkontrolle (Programm 1) und Glied-Kontrolle zu B1
 
-Datum 29.11.2026. Geschrieben und ausgeführt in derselben Sitzung wie die Beweiskette
+Datum 29.11.2026 (Programme und Läufe vor Commit `0567b6f`, 18:18:04 UTC). Geschrieben und ausgeführt in derselben Sitzung wie die Beweiskette
 `behauptungen/b1-zaehlschranke-t-t2-q.md`. Das ist keine Prüfung im Sinne von Protokoll 5; Programm 2
 entsteht unabhängig in einer anderen Sitzung.
 
@@ -33,6 +33,9 @@ Aufruf: `python3 -I p1_schlussformel.py <ca-tools>`; Ausgabe `p1_ausgabe.txt`, R
 - ca-tools (Teil B, alle Zellen `(t, t + 2, q)` mit oberer Schranke): 124 Zellen, davon 19 mit
   unterer = oberer Schranke; davon trifft `L` 10 genau. Unter diesen 10 sind mit `t >= q` nur `(2, 4, 2)`
   und `(3, 5, 2)`; die übrigen 8 haben `t < q`, dort ist `L = q^t` und der Wert ein OA. Zielzellen: `L(4, 4) = 264`, `L(5, 5) = 3150`.
+- Teil B rechnet alle 124 Zellen, auch die mit `q > t + 1`, wo `c < 1/2` ist; ausgegeben werden nur die
+  Zeilen mit `t >= q` (dort ist `c = 1/2`, siehe Glied 7a der Kette) und Verstöße. Für die 100 Zellen mit
+  `q > t + 1` ergibt die Formel `L = q^t` (nachgerechnet 29.11.2026, nach dem Lauf).
 - **Negativkontrolle** (`--negative`, falsche Konstante `c = 1`): schlägt an, 2 Verstöße
   (`(2, 4, 2)`: 6 > 5, in Teil A und Teil B), Rückgabewert 1. Ausgabe `p1_negativ.txt`.
 - Nebenbeobachtung (Herleitung, nicht geprüft, keine Behauptung): Für `(5, 7, 4)` und `(6, 8, 4)` liegt
