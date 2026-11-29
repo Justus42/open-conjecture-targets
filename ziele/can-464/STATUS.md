@@ -1,13 +1,13 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 29.11.2026 (Runde 3, Stand-Wache). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 29.11.2026 (nach Runde 3, Ende Stufe 1). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 1 (seit 29.11.2026, Entscheidung Justus); Ende: „behauptet“ mit Prüfvermerk oder Befund
-- **Runden verbraucht:** 2 von 2 in Stufe 1 (Runde 3 läuft, letzte der Stufe; Stufe 0: 1 von 1)
-- **Nächster Schritt:** Runde 3 (Entscheidung Justus 29.11.2026). Stand-Wache erledigt (siehe unten). Als Nächstes
-  Prüfer A (Beweiskette) und Prüfer B (Zahlen, Protokoll 5.2) in getrennten Sitzungen. Der Abgleich Programm 1
-  gegen Programm 2 liegt vor (dritte Sitzung, `rechnung/r2-abgleich/`, PR #17): 73 Zellen, 0 Abweichungen.
-  Die Wiederholung beider Läufe durch einen Prüfer fehlt noch.
+- **Runden verbraucht:** 2 von 2 in Stufe 1 (Runden 2 und 3; Stufe 0: 1 von 1). **Stufe 1 beendet.**
+- **Nächster Schritt:** wartet auf Justus. Kein Stufenwechsel ohne seine Entscheidung. Prüfer A: alle Glieder 0–16
+  (mit 7a) „gilt“, zwei Formhinweise ohne Folgen für die Gültigkeit (H1: `CAN` in der Datei nicht definiert;
+  H2: „Startlinie“ in Glied 7 nicht erklärt), `pruefvermerke/pa-b1.md` (PR #20). Prüfer B: P1, P2 und Abgleich
+  byteweise reproduziert, 0 Abweichungen, `pruefvermerke/pb-zahlen.md` (PR #19). Beide PRs noch nicht gemergt.
 
 ## Stand-Wache
 
@@ -21,13 +21,15 @@ Zuletzt geändert: 29.11.2026 (Runde 3, Stand-Wache). Fassung nach Runde 1: `arc
 
 | Nr. | Aussage | Status | Belegart | Fundstelle |
 |---|---|---|---|---|
-| A1 | `CAN(4, 6, 4) >= 264` | vermutet | Herleitung (Beweiskette, noch nicht geprüft) | `behauptungen/b1-zaehlschranke-t-t2-q.md`, Folgerung 2 |
-| A2 | `CAN(5, 7, 5) >= 3150` | vermutet | wie A1 | ebenda, Folgerung 3 |
-| A3 | allgemeine Fassung für `CAN(t, t + 2, q)`, nichttrivial für `t >= q` | vermutet | wie A1 | ebenda, Satz und Folgerung 1 |
+| A1 | `CAN(4, 6, 4) >= 264` | behauptet | Herleitung; Prosa-Kette von Prüfer A bestätigt (`pruefvermerke/pa-b1.md`), Zahlen von Prüfer B wiederholt (`pruefvermerke/pb-zahlen.md`); kein Lean, daher nicht „geprüft“ | `behauptungen/b1-zaehlschranke-t-t2-q.md`, Folgerung 2 |
+| A2 | `CAN(5, 7, 5) >= 3150` | behauptet | wie A1 | ebenda, Folgerung 3 |
+| A3 | allgemeine Fassung für `CAN(t, t + 2, q)`, nichttrivial für `t >= q` | behauptet | wie A1 | ebenda, Satz und Folgerung 1 |
 
 Kontrollen der Runde 2 (vom Autor der Kette selbst, keine Prüfung): Programm 1 an 124 Zellen von ca-tools
 und 39 Literaturwerten nie über dem wahren Wert; Glied-Kontrolle an 5 optimalen Arrays und dem 340er:
 alle Glieder gelten (`rechnung/ERGEBNIS-R2.md`). Programm 2 aus getrennter Sitzung: `r2-p2/`.
+Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). Geprüfter Stand der Kette:
+`main @ be1a586`. Gilt erst als belegt, wenn PR #19 und #20 gemergt sind.
 
 ## Korrekturen
 
@@ -47,4 +49,7 @@ alle Glieder gelten (`rechnung/ERGEBNIS-R2.md`). Programm 2 aus getrennter Sitzu
 | 1 | 0 (eine Sitzung) | etwa 60 Minuten mit zwei Nachträgen | 0 |
 | 2, Sitzung Kette | 0 | 18:08–18:19 UTC und Nachtrag ab 18:47 UTC (Ende: Commit dieses Status) | 0 |
 | 2, Sitzung Programm 2 | Angaben in `r2-p2/BERICHT.md` (dort zu berichtigen, siehe Gegenprüfung) | — | — |
-| 3, Sitzung Stand-Wache | 0 | 19:39 UTC bis Commit dieses Eintrags | 0 |
+| 3, Sitzung Stand-Wache und Status | 0 | 19:39–19:41 UTC (Commit `f1e7500`), Status ab 19:45 UTC bis Commit dieses Eintrags | 0 |
+| 3, Prüfer A | 0 | Start nicht belegt; Läufe 19:43:58–19:44:12 UTC, Commit `b74afbf` 19:44:57 UTC | 0 |
+| 3, Prüfer B | 0 | Auftrag 19:42:07 UTC (eigene Angabe), Commit `bc7e94a` 19:44:44 UTC | 0 |
+| 3, gesamt | 0 (drei Thread-Sitzungen) | 19:39 UTC bis Commit dieses Eintrags | 0 |
