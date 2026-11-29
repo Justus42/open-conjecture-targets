@@ -4,8 +4,8 @@ Zuletzt geändert: 29.11.2026 (nach Runde 2). Fassung nach Runde 1: `archiv/STAT
 
 - **Stufe:** 1 (seit 29.11.2026, Entscheidung Justus); Ende: „behauptet“ mit Prüfvermerk oder Befund
 - **Runden verbraucht:** 1 von 2 in Stufe 1 (Runde 2; Stufe 0: 1 von 1)
-- **Nächster Schritt:** wartet auf Justus. Vor dem Prüfer: Quistorff–Schlage-Puchta lesen (PDF von Justus);
-  Abgleich Programm 1 gegen Programm 2 durch eine dritte Sitzung (Protokoll 5.2). Bis dahin ist
+- **Nächster Schritt:** wartet auf Justus. Quistorff–Schlage-Puchta gelesen (R2-01 §7, kein Zählargument,
+  `(4, 6, 4)` dort 257–375). Vor dem Prüfer: Abgleich Programm 1 gegen Programm 2 durch eine dritte Sitzung (Protokoll 5.2). Bis dahin ist
   „beide Programme stimmen überein“ unbelegt.
 
 ## Stand-Wache
@@ -13,7 +13,7 @@ Zuletzt geändert: 29.11.2026 (nach Runde 2). Fassung nach Runde 1: `archiv/STAT
 | Datum | Ergebnis | nicht erreicht |
 |---|---|---|
 | 29.11.2026 (R1-01) | ca-tools `@ 1ca212f`: 257 (Bush) / 340; Zählargument nicht gefunden; keine Schranke `> q^t + 1` für `CAN(t, t + 2, q)` mit `t >= q >= 4` (CKRS Satz 8.1 gibt für `t = 3` mehr, z. B. 135 für `(3, 7, 5)`); niemand sichtbar dran | Palomar, Text von Issues/PRs |
-| 29.11.2026, 18:09–18:15 UTC (R2-01, allein und zuerst, Commit `15ebff0`) | ca-tools `@ f5af2d9` unverändert (257 / 340, 3126 / 4250); Hiess–Kampel und Choi–Kim–Oh im Volltext: nur binär, kein Zählargument; „surjective codes“-Suche (Positivkontrolle bestanden) ohne Fund; 264 und Argument nicht gefunden; niemand sichtbar dran | Quistorff–Schlage-Puchta (uni-rostock.de, 403), Kostochka, Kounias–Petros (kein Volltext), Text von Issues/PRs |
+| 29.11.2026, 18:09–18:15 UTC (R2-01, allein und zuerst, Commit `15ebff0`) | ca-tools `@ f5af2d9` unverändert (257 / 340, 3126 / 4250); Hiess–Kampel und Choi–Kim–Oh im Volltext: nur binär, kein Zählargument; „surjective codes“-Suche (Positivkontrolle bestanden) ohne Fund; 264 und Argument nicht gefunden; niemand sichtbar dran | Quistorff–Schlage-Puchta zunächst gesperrt, nach Upload gelesen (§7, nichts gefunden); Kostochka, Kounias–Petros (kein Volltext), Text von Issues/PRs |
 
 ## Aussagen
 

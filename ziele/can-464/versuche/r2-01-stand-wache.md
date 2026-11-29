@@ -14,7 +14,9 @@
 
 **Weder die Schranke 264 noch das Zählargument steht in den erreichten Quellen. Keine Abbruchregel
 greift.** Vorbehalt: Zwei Arbeiten zu „surjective codes“ (Abschnitt 2) liegen auf einer gesperrten Domain
-und sind ungelesen.
+und sind ungelesen. **Nachtrag (Abschnitt 7):** Quistorff–Schlage-Puchta ist jetzt im Volltext
+gelesen; Zählargument und 264 stehen dort nicht (für `(4, 6, 4)`: „257 − 375“). Haas–Schlage-Puchta bleibt
+ungelesen (Radius `s − 2`, nicht `r = 0`).
 
 ## 1. Hiess–Kampel, arXiv `2510.17596` (Vormerkung 1)
 
@@ -112,3 +114,39 @@ ist meine eigene Angabe.
 Die Dateien der Beweiskette und der Programme habe ich erst nach dem Commit `15ebff0` angelegt. Ein
 unabhängiger Beleg dafür fehlt; die Commit-Zeiten zeigen nur die Reihenfolge der Commits. Programm 2 lief
 in einer anderen Sitzung, nicht in dieser.
+
+## 7. Nachtrag 29.11.2026, etwa 19:05 UTC: Quistorff–Schlage-Puchta gelesen
+
+Justus hat das PDF hochgeladen (`generalized.surjective.pdf`, 18 Seiten, PDF-Titel `Quistorff_1140.dvi`,
+erzeugt 02.07.2009, SHA-256 `fa1a2a9ffcee3ce53f6d8b0511c39c0fd258547d543040066051556221ede71b`). Die Domain
+wurde nicht freigegeben, nichts umgangen.
+
+**Lesestand: Volltext gelesen** (alle 18 Seiten, als Text aus dem PDF).
+
+**Ergebnis: Das Zählargument steht dort nicht, 264 auch nicht. Für `CAN(4, 6, 4)` nennt die Arbeit
+`257 − 375`.** Die Antwort „nicht gefunden“ bleibt; der Vorbehalt aus Abschnitt 2 entfällt für diese
+Quelle.
+
+- **Bezeichnung** (S. 2): „σq (n, s; 0) = CAN (s, n, q)“. Gesucht wäre also `σ_4(6, 4; 0)`.
+- **Tabelle 3, „Bounds on σ4 (n, s; r)“, S. 16**, Zeile `6, 4`, Spalte `r = 0`: „257 − 375“, ohne Kennbuchstaben,
+  also laut Schlüssel (S. 13: „Unmarked – [5], Theorem 8, 11 and 12, [14]“) aus der Colbourn-Tabelle bzw.
+  Satz 8. Zeile `7, 4`: „257 − 482“. `(5, 7, 5)` liegt außerhalb der Tabellen („We restrict our tables
+  for σq (n, s; r) on q + n ≦ 11“, S. 13).
+- **Satz 8, S. 5**: „If there exists a q-ary (n, k) MDS code then σq (n, k; 0) = q^k, otherwise
+  σq (n, k; 0) > q^k.“ Das ist nur `+1`.
+- **Abschnitt 4 „Lower bounds“, S. 6–7**: nur Radius `r >= 1` (Partitionsmatrizen, „σq (n, s; s − 2)“,
+  Sätze 14–16) und die binäre Schranke (11). Für `r = 0` sonst nur Satz 6, S. 4: „σq (n, s, 0) ≧ q · σq (n − 1,
+  s − 1, 0)“ (Symbolfixieren).
+- Kein Argument über Kugeln vom Radius 1, Paarzählung oder Bonferroni in der Arbeit.
+- Nebenbefund für die Kontrollen: Tabelle 2, S. 15, `σ3(5, 3; 0)` = „28 − 33“ (Stand 2009). Unsere Schranke
+  gibt 30, der heutige Wert ist 33.
+
+**Quellenangabe, am PDF belegt bzw. berichtigt:**
+
+- Am PDF belegt: Titel „On generalized surjective codes“, Autoren Jörn Quistorff und Jan-Christoph
+  Schlage-Puchta, Zeitschrift „Studia Scientiarum Mathematicarum Hungarica“ (Kopfzeile S. 1), „Received
+  May 15, 2008; accepted February 6, 2009“, „© 2009 Akadémiai Kiadó, Budapest“.
+- **Berichtigung:** Das PDF trägt die DOI `10.1556/SScMath.2009.1140` (Online-Vorabfassung). Die in
+  Abschnitt 2 genannte DOI `10.1556/sscmath.48.2011.1.1140` mit Band 48 (2011), Heft 1, S. 75–92 steht nicht
+  im PDF; sie stammt nur aus Suchtreffern und bleibt unbelegt. Das PDF ist die Vorabfassung (Seiten 1–18),
+  nicht die gedruckte Fassung.
