@@ -56,8 +56,12 @@ Die Ausgabe erscheint im Build-Log, weil der Workflow auf `main` nur die Sätze 
 
 ## Build
 
-- **Beleg (zählt):** Actions-Lauf „can-464 Lean build“ Nr. 5, Zweig `claude/project-thread-ojghik`.
-  Ergebnis, Run-ID und Commit: `STATUS.md` (nach Abschluss eingetragen). Lauf 4 rot, siehe unten.
+- **Beleg (zählt):** Actions-Lauf „can-464 Lean build“ Nr. 5, **grün**, frischer Checkout von Zweig
+  `claude/project-thread-ojghik` @ `c2f5db9`, 22:47:57–22:49:49 UTC,
+  https://github.com/Justus42/open-conjecture-targets/actions/runs/46319771501. Lean 4.35.0 (`eb6cafb`),
+  Mathlib `56a0058`, Cache von `https://cache.mathlib.org/mathlib4-master` (normaler Server, 9031 Dateien).
+  Log: `Build completed successfully (9051 jobs)`; `declaration uses sorry` nur Challenge Z. 50, 60, 65;
+  alle 22 neuen Sätze: `[propext, Classical.choice, Quot.sound]`. Lauf 4 rot, siehe unten.
 - Lokal (zählt nicht, nur Entwicklung), 22:46 UTC: `Build completed successfully (9051 jobs)`, nur die drei
   bekannten `sorry`-Warnungen in `Challenge.lean` (Zeilen 50, 60, 65).
 - Lokale Quellen wie in Runde 4 (Entscheidung Justus 29.11.2026, Punkt 1): Lean aus dem GitHub-Release
