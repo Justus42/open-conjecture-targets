@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 29.11.2026 (Runde 4, Stufe 3, Vortest). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 29.11.2026 (Runde 5, Stufe 3, Lean-Hilfssätze). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). Budget Stufe 3: 4 Runden
   (4, 5, 7, 8); Runde 6 ist Lesesitzung für Stufe 2. Stufe 1 beendet (2 von 2 Runden).
@@ -17,7 +17,14 @@ Zuletzt geändert: 29.11.2026 (Runde 4, Stufe 3, Vortest). Fassung nach Runde 1:
   drei in `ℤ`; die Bindungen gehören nur zum zweiten Glied der Konjunktion. Das ist die Lesart von Prüfer C
   (`pc-aussage.md`, Befund 7). Lauf 1 rot (eigener Fehler: Kommentar traf die `native_decide`-Sperre), Lauf 2
   grün, aber die `sorry`-Liste meldete fälschlich „no sorry“; beides behoben.
-- **Nächster Schritt:** Bericht an Justus; Runde 5 nach seinem bedingten Go (Punkt 4) durch den Koordinator.
+- **Runde 5 (Hilfssätze):** Stand-Wache ohne Fund (`versuche/r5-01-stand-wache.md`). Glieder 1, 2, 4, 5, 9 in
+  `lean/Can464/Lemmas.lean` ohne `sorry`, Kontrollen in `LemmaChecks.lean` (`versuche/r5-02-lean-hilfssaetze.md`).
+  Lauf 5 **grün**, Zweig `claude/project-thread-ojghik` @ `c2f5db9`, 22:47:57–22:49:49 UTC,
+  https://github.com/Justus42/open-conjecture-targets/actions/runs/46319771501; Lean 4.35.0 (`eb6cafb`), Mathlib
+  `56a0058`, Cache `https://cache.mathlib.org/mathlib4-master`. `sorry` nur Challenge Z. 50, 60, 65; Axiome aller
+  22 neuen Sätze: `propext`, `Classical.choice`, `Quot.sound`. Lauf 4 rot (`native_decide`-Sperre traf Kommentare;
+  behoben durch Einmischen von PR #27 und Umformulieren). Kein Prüfer für die Hilfssätze. Schluss (10–16) offen.
+- **Nächster Schritt:** Bericht an Justus. Runde 6 (Lesesitzung) nur auf Go von Justus.
 - **Vormerkung Runde 8** (Punkt 6): Workflow soll bei `sorry` und bei Axiomen außer `propext`,
   `Classical.choice`, `Quot.sound` fehlschlagen.
 
@@ -30,6 +37,7 @@ Zuletzt geändert: 29.11.2026 (Runde 4, Stufe 3, Vortest). Fassung nach Runde 1:
 | 29.11.2026, 19:39–19:41 UTC (R3-01, allein und zuerst, Commit `f1e7500`) | ca-tools `main @ f5af2d9` unverändert (per `git ls-remote` 19:39 UTC); Positivkontrolle: `lower_bounds.csv` liefert 257 (R13 Bush) für `(4, 6, 4)` und 3126 für `(5, 7, 5)`, `ca_table.csv` 340 und 4250; offene PR-Köpfe #106–#112 und 7 Nebenzweige: nur `submissions/`, keine dieser Zellen, keine Schrankendatei. arXiv-API (Positivkontrolle: 2510.13122 und 2510.17596 gefunden): neueste Treffer zu „covering array(s)“ vom 17.11. und 03.11.2026, beide ohne Bezug; zu „surjective code“ nichts Neues, zu „covering array number“ zuletzt 21.07.2026, zu „orthogonal array“ mit „lower bound“ zuletzt 12.11.2026 (MOLS), alle ohne Bezug. 264 und das Argument nicht gefunden | Palomar, Websuche (nicht gemacht, nur arXiv), Text von Issues/PRs; arXiv-Index für math.CO reicht bis 25.11.2026 |
 
 | 29.11.2026, 21:45–21:48 UTC (R4-01, allein und zuerst, Commit `c9bc9e7`) | ca-tools `main @ f5af2d9` unverändert, Positivkontrolle 257 / 3126 bestanden; neuer PR-Kopf nur #113 (nur `submissions/`, keine dieser Zellen); covering-arrays-theory `@ 5821cff` nur obere Schranken; arXiv (Positivkontrolle 2510.17596) und 4 Websuchen ohne Neues; fremdes Lean-Repo `florath/covering-codes-lean` betrifft Überdeckungscodes, nicht CA. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
+| 29.11.2026, 22:37–22:39 UTC (R5-01, allein und zuerst, Commit `9111db2`) | ca-tools `main @ 6e43245` **neu** (ein Commit, Einreichung `smolen-2026-11-cyclo-2`, `t = 3, 4`); `lower_bounds.csv` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250 unverändert; PR-Köpfe wie R4; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596) und 3 Websuchen ohne Neues. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
 
 ## Aussagen
 
@@ -75,3 +83,4 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | 3, gesamt | 0 (drei Thread-Sitzungen) | 19:39 UTC bis Commit dieses Eintrags | 0 |
 | zwischen 3 und 4, Begleit-Chat | 0 | 29.11.2026, 21:06–21:12 MEZ | 1 (GPT 6.2 Sol über OpenRouter, 0,03 US-$; `pruefvermerke/pf-b1-gpt-6.2-sol.md`) |
 | 4, Sitzung Vortest | 0 | 21:45 UTC bis Commit dieses Eintrags (Commits `c9bc9e7` 21:47, `a05af09` 21:50, `9c7b81e` 22:04 UTC); Nachtrag Actions 22:27–22:37 UTC (Commits `1a906a3`, `635c395`, `f518234`; Läufe 1–3, je etwa 2 Minuten) | 0 |
+| 5, Sitzung Hilfssätze | 0 | 22:37 UTC bis Commit dieses Eintrags (Commits `9111db2` 22:39, `1b2862a` 22:46, `c2f5db9` 22:47 UTC; Läufe 4 und 5, je etwa 2 Minuten) | 0 |
