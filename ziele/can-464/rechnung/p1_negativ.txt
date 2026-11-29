@@ -1,0 +1,68 @@
+NEGATIVE CONTROL: c replaced by 1
+== A: literature values
+t k q  true  L(t,q)  c     status
+2 4 2  5  6  1  FAIL  [Katona; Kleitman-Spencer 1973]
+3 5 2  10  10  1  EXACT  [Sloane 1993 / Johnson-Entringer 1989]
+4 6 2  21  19  1  ok  [Johnson-Entringer 1989]
+5 7 2  42  36  1  ok  [Johnson-Entringer 1989]
+6 8 2  85  69  1  ok  [Johnson-Entringer 1989]
+7 9 2  170  135  1  ok  [Johnson-Entringer 1989]
+8 10 2  341  265  1  ok  [Johnson-Entringer 1989]
+9 11 2  682  524  1  ok  [Johnson-Entringer 1989]
+10 12 2  1365  1041  1  ok  [Johnson-Entringer 1989]
+11 13 2  2730  2071  1  ok  [Johnson-Entringer 1989]
+12 14 2  5461  4128  1  ok  [Johnson-Entringer 1989]
+13 15 2  10922  8235  1  ok  [Johnson-Entringer 1989]
+14 16 2  21845  16444  1  ok  [Johnson-Entringer 1989]
+15 17 2  43690  32850  1  ok  [Johnson-Entringer 1989]
+16 18 2  87381  65649  1  ok  [Johnson-Entringer 1989]
+17 19 2  174762  131229  1  ok  [Johnson-Entringer 1989]
+18 20 2  349525  262361  1  ok  [Johnson-Entringer 1989]
+19 21 2  699050  524588  1  ok  [Johnson-Entringer 1989]
+20 22 2  1398101  1048991  1  ok  [Johnson-Entringer 1989]
+21 23 2  2796202  2097728  1  ok  [Johnson-Entringer 1989]
+22 24 2  5592405  4195103  1  ok  [Johnson-Entringer 1989]
+23 25 2  11184810  8389717  1  ok  [Johnson-Entringer 1989]
+24 26 2  22369621  16778757  1  ok  [Johnson-Entringer 1989]
+25 27 2  44739242  33556574  1  ok  [Johnson-Entringer 1989]
+26 28 2  89478485  67111843  1  ok  [Johnson-Entringer 1989]
+27 29 2  178956970  134221874  1  ok  [Johnson-Entringer 1989]
+28 30 2  357913941  268441229  1  ok  [Johnson-Entringer 1989]
+29 31 2  715827882  536878953  1  ok  [Johnson-Entringer 1989]
+30 32 2  1431655765  1073753029  1  ok  [Johnson-Entringer 1989]
+31 33 2  2863311530  2147499270  1  ok  [Johnson-Entringer 1989]
+32 34 2  5726623061  4294989083  1  ok  [Johnson-Entringer 1989]
+33 35 2  11453246122  8589964989  1  ok  [Johnson-Entringer 1989]
+34 36 2  22906492245  17179911608  1  ok  [Johnson-Entringer 1989]
+35 37 2  45812984490  34359797598  1  ok  [Johnson-Entringer 1989]
+36 38 2  91625968981  68719559456  1  ok  [Johnson-Entringer 1989]
+37 39 2  183251937962  137439069033  1  ok  [Johnson-Entringer 1989]
+38 40 2  366503875925  274878068431  1  ok  [Johnson-Entringer 1989]
+2 4 3  9  9  1  EXACT  [OA(9; 2, 4, 3) exists, trivially >= 9]
+3 5 3  33  31  1  ok  [ca-tools seed (SBA balca CAK(32;3,3)=4; CCK 1999)]
+== B: all ca-tools cells (t, t+2, q) with an upper bound
+t k q  lb_catools  ub_catools  exact  L(t,q)  c  status  L-q^t
+2 4 2  5  5  True  6  1  FAIL  2
+3 5 2  10  10  True  10  1  EXACT  2
+4 6 2  21  21  True  19  1  ok  3
+5 7 2  42  42  True  36  1  ok  4
+6 8 2  85  85  True  69  1  ok  5
+7 9 2  170  170  True  135  1  ok  7
+8 10 2  341  341  True  265  1  ok  9
+9 11 2  682  682  True  524  1  ok  12
+10 12 2  1365  1365  True  1041  1  ok  17
+3 5 3  33  33  True  31  1  ok  4
+4 6 3  99  111  False  88  1  ok  7
+5 7 3  297  351  False  255  1  ok  12
+6 8 3  891  1134  False  750  1  ok  21
+4 6 4  257  340  False  267  1  ok  11
+5 7 4  1028  1408  False  1049  1  ok  25
+6 8 4  4112  5632  False  4148  1  ok  52
+5 7 5  3126  4250  False  3161  1  ok  36
+6 8 5  15630  25000  False  15721  1  ok  96
+6 8 6  47952  70761  False  46787  1  ok  131
+cells checked: 124, exact in ca-tools: 19, bound equals exact value: 9
+(rows printed only for t >= q or on failure)
+target cell (4,6,4): L = 267
+target cell (5,7,5): L = 3161
+FAILURES: 2

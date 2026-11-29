@@ -139,7 +139,7 @@ veröffentlichen (mindestens Preprint mit DOI oder arXiv-Nummer), dann Issue. Ei
 | `covering-arrays-theory/docs/LITERATURE.md` | nur Zeilen zu CKRS2010 gelesen | Z. 18 |
 | ca-tools `CONTRIBUTING.md`, `published-bound.md` | Volltext gelesen | ganz |
 | ca-tools `table/lower_bounds.csv`, `lower_bound_seeds.csv`, `ca_frame.csv`, `references.csv` | nur die Zeilen der Zellen oben | — |
-| CKRS 2010 (Colbourn, Kéri, Rivas Soriano, Schlage-Puchta, Discrete Appl. Math. 158 (2010) 1158–1180, doi `10.1016/j.dam.2010.03.008`), §5, §6 Anfang, §8 | Volltext gelesen (Autoren-Preprint, Nachtrag Abschnitt 8) | S. 11–15, 22–24, 29–30 |
+| CKRS 2010 (Colbourn, Kéri, Rivas Soriano, Schlage-Puchta, Discrete Appl. Math. 158 (2010) 1158–1180, doi `10.1016/j.dam.2010.03.008`), §5, §6 Anfang, §8 | Volltext gelesen (Autoren-Preprint, Nachträge Abschnitte 8 und 9) | S. 11–15 und 22–28 gelesen; S. 29 und 30 nur die Zeilen `(n, s) = (6, 4)`, `q = 4` und `(7, 5)`, `q = 5`; S. 29–36 nur nach dem Kürzel „v“ durchsucht (vereinheitlicht in Runde 2) |
 | Johnson, Entringer, J. Combin. Theory Ser. B 46 (1989) 346–355 | Suchspur, ungelesen | Angabe nur über ca-tools |
 | Bush 1952 | nur Abstract oder Review gelesen (laut CA-Projekt) | — |
 | Kampel, Hiess, Kotsireas, Simos 2023 (balca) | Suchspur, ungelesen | — |
@@ -189,7 +189,8 @@ freigegeben, nichts wurde umgangen.
 
 **Lesestand:** Volltext gelesen für §5 (S. 11–13), den Anfang von §6 mit Satz 6.1 (S. 13–15), §8 bis
 Tabelle 7 mit Satz 8.1 (S. 22–24) sowie die Tabellenzeilen `q = 4`, `(n, s) = (6, 4)` (S. 29) und `q = 5`,
-`(n, s) = (7, 5)` (S. 30). Die übrigen Seiten sind ungelesen.
+`(n, s) = (7, 5)` (S. 30). Die übrigen Seiten sind ungelesen. [Runde 2: Abschnitt 9.1 ergänzt S. 24–28;
+Gesamtstand in der Quellentabelle, Abschnitt 5.]
 
 **Ergebnis: Das Zählargument steht dort nicht. Für `(4, 6, 4)` und `(5, 7, 5)` gibt CKRS nur `+1`.**
 Die Antworten auf Frage 1 („nicht gefunden“) und Frage 2 bleiben. Der Vorbehalt zu CKRS entfällt; die übrigen Vorbehalte gelten weiter (Abschnitt 9).
