@@ -6,6 +6,16 @@ Glied nennt seine Voraussetzungen; ein Glied benutzt nur die Definitionen und fr
 Herkunft des Arguments: Überschlag des CA-Chats von Justus vom 29.11.2026. Hier ausgearbeitet am
 29.11.2026.
 
+**Fassung 2** vom 29.11.2026 (Runde 4). Nur Form, kein neuer Inhalt: drei Änderungen nach den Hinweisen
+von Prüfer A (H1, H2, `pruefvermerke/pa-b1.md`) und dem Vermerk F (`pruefvermerke/pf-b1-gpt-6.2-sol.md`).
+Fassung 1: `main @ 915b5fe`, SHA-256 `989366fc78a20469e42b77d9978455a749b0139953e9d64af1a7c72bd1fc7d8e`.
+
+| Stelle | Fassung 1 | Fassung 2 | Anlass |
+|---|---|---|---|
+| Glied 0 | `CAN` nicht definiert | neu 0.6: Definition von `CAN` und Lesart der Folgerungen 2 und 3 | H1 (Prüfer A) |
+| Glied 2 | „einer Menge `W`“ | „einer endlichen Menge `W`“ | Vermerk F, Lücke in Glied 2 |
+| Glied 7, letzter Absatz | „die beiden Bedingungen aus der Startlinie“ | Bezug ausgeschrieben (`ZIEL.md`, Abschnitt „Startlinie“, Punkt 3) | H2 (Prüfer A) |
+
 ## Aussagen
 
 **Satz.** Seien `t >= 1` und `q >= 2` ganze Zahlen (`q` muss keine Primzahlpotenz sein), `k = t + 2`,
@@ -44,6 +54,10 @@ Indizes `i` bzw. ungeordnete Indexpaare `{i, j}` mit `i != j`, nicht über versc
 
 0.5 `C(n, m)` ist der Binomialkoeffizient, `C(n, m) = 0` für `n < m`.
 
+0.6 `CAN(t, k, q)` ist das kleinste `N`, für das ein `CA(N; t, k, q)` existiert. Die Folgerungen 2 und 3
+sind so zu lesen: Jedes `CA(N; 4, 6, 4)` hat `N >= 264`, jedes `CA(N; 5, 7, 5)` hat `N >= 3150`. Daraus
+folgt die Aussage über `CAN`, sobald es ein solches Array gibt.
+
 ## Glieder
 
 **Glied 1 (Kugelgröße).** Voraussetzung: `k >= 1`, `q >= 2`. Aussage: `|B_i| = b` für jedes `i`.
@@ -51,7 +65,7 @@ Begründung: `B_i` enthält `r_i` selbst und die Wörter mit genau einer abweich
 `k` Stellen gibt es `q − 1` andere Werte. Zusammen `1 + k(q − 1) = b`.
 
 **Glied 2 (Bonferroni, zweite Ordnung).** Voraussetzung: beliebige endliche Familie von Teilmengen
-`A_1, …, A_N` einer Menge `W`, auch mit gleichen Mitgliedern. Aussage:
+`A_1, …, A_N` einer endlichen Menge `W`, auch mit gleichen Mitgliedern. Aussage:
 
     Σ_i |A_i| − Σ_{i<j} |A_i ∩ A_j| <= |A_1 ∪ … ∪ A_N| <= |W|.
 
@@ -116,7 +130,8 @@ Begründung: `(t + 1)/q >= 1/2` ist gleichwertig mit `q <= 2t + 2`. `C/b >= 1/2`
 `t + 2 − q` ganz ist, ist das gleichwertig mit `t + 2 − q >= 1`, also `q <= t + 1`. Aus `q <= t + 1` folgt
 `q <= 2t + 2`. Also sind beide Brüche genau dann `>= 1/2`, wenn `q <= t + 1`.
 
-Damit sind die beiden Bedingungen aus der Startlinie, `(t + 1)/q >= 1/2` und `C(k, t)/b >= 1/2`, zusammen
+Damit sind die beiden Bedingungen `(t + 1)/q >= 1/2` und `C(k, t)/b >= 1/2` aus dem Überschlag des CA-Chats
+(`ZIEL.md`, Abschnitt „Startlinie“, Punkt 3) zusammen
 gleichwertig mit `q <= t + 1`; für `t >= q` sind sie erfüllt.
 
 **Glied 7a (für `t >= q` sind beide Brüche echt größer als 1/2).** Voraussetzung: `t >= q >= 2` ganz.
