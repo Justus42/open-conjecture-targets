@@ -46,7 +46,7 @@ jobs:
         run: lake build 2>&1 | tee build.txt
 
       - name: List open proofs (sorry)
-        run: grep -n "declaration uses 'sorry'" build.txt || echo "no sorry"
+        run: grep -n 'declaration uses' build.txt || echo "no sorry"
 
       - name: Print statements (as elaborated by Lean)
         run: |
