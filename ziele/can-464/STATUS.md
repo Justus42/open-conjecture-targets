@@ -11,7 +11,7 @@ Zuletzt geändert: 29.11.2026 (angelegt).
 | Datum | Ergebnis | nicht erreicht |
 |---|---|---|
 | 29.11.2026 (Anlage) | ca-tools laut CA-Chat: Schranke 257, bester Wert 340; Überschlag 264 ungeprüft | Literatur zum Zählargument, Stand von ca-tools nicht selbst gelesen |
-| 29.11.2026 (R1-01) | ca-tools `@ 1ca212f` selbst gelesen: 257 (Bush) / 340 bestätigt; Zählargument nicht gefunden; keine Schranke > `q^t + 1` für `q >= 4`; niemand sichtbar dran; ca-tools nimmt nur veröffentlichte Schranken (Issue) | CKRS 2010 (Proxy 403), Palomar, Text von Issues/PRs |
+| 29.11.2026 (R1-01) | ca-tools `@ 1ca212f` selbst gelesen: 257 (Bush) / 340 bestätigt; Zählargument nicht gefunden; keine Schranke > `q^t + 1` für `q >= 4`; niemand sichtbar dran; ca-tools nimmt nur veröffentlichte Schranken (Issue) | CKRS 2010 (Proxy 403; im Nachtrag aus Justus’ PDF gelesen: nur +1 für die Zelle, Zählargument nicht dort), Palomar, Text von Issues/PRs |
 
 ## Aussagen
 

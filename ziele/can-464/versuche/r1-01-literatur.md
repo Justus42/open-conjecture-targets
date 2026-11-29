@@ -139,7 +139,7 @@ veröffentlichen (mindestens Preprint mit DOI oder arXiv-Nummer), dann Issue. Ei
 | `covering-arrays-theory/docs/LITERATURE.md` | nur Zeilen zu CKRS2010 gelesen | Z. 18 |
 | ca-tools `CONTRIBUTING.md`, `published-bound.md` | Volltext gelesen | ganz |
 | ca-tools `table/lower_bounds.csv`, `lower_bound_seeds.csv`, `ca_frame.csv`, `references.csv` | nur die Zeilen der Zellen oben | — |
-| CKRS 2010 (Colbourn, Kéri, Rivas Soriano, Schlage-Puchta, Discrete Appl. Math. 158 (2010) 1158–1180, doi `10.1016/j.dam.2010.03.008`), §5.1 und Thm. 8.1 | Suchspur, ungelesen (gesperrt, Abschnitt 6) | — |
+| CKRS 2010 (Colbourn, Kéri, Rivas Soriano, Schlage-Puchta, Discrete Appl. Math. 158 (2010) 1158–1180, doi `10.1016/j.dam.2010.03.008`), §5, §6 Anfang, §8 | Volltext gelesen (Autoren-Preprint, Nachtrag Abschnitt 8) | S. 11–15, 22–24, 29–30 |
 | Johnson, Entringer, J. Combin. Theory Ser. B 46 (1989) 346–355 | Suchspur, ungelesen | Angabe nur über ca-tools |
 | Bush 1952 | nur Abstract oder Review gelesen (laut CA-Projekt) | — |
 | Kampel, Hiess, Kotsireas, Simos 2023 (balca) | Suchspur, ungelesen | — |
@@ -180,3 +180,41 @@ binären Johnson–Entringer-Werten; Meldeweg (ca-tools nimmt nur Veröffentlich
 **Empfehlung.** Weiter mit **Stufe 1** (264 sauber aufschreiben und prüfen), aber zuerst CKRS 2010 §5.1
 und Thm. 8.1 lesen; steht das Argument dort, entfällt Stufe 1 bis auf die Positivkontrollen. Nicht
 ruhen, nicht gleich Stufe 2.
+
+## 8. Nachtrag 29.11.2026: CKRS 2010 gelesen
+
+Justus hat das PDF im Thread hochgeladen (`Covering_array.pdf`, Autoren-Preprint, 36 Seiten,
+SHA-256 `8d6e9fff34aa22434b7d69c3bd560faa07959bc6e7887671ee3daf78dbdfdbaa`). Die Domain wurde nicht
+freigegeben, nichts wurde umgangen.
+
+**Lesestand:** Volltext gelesen für §5 (S. 11–13), den Anfang von §6 mit Satz 6.1 (S. 13–15), §8 bis
+Tabelle 7 mit Satz 8.1 (S. 22–24) sowie die Tabellenzeilen `q = 4`, `(n, s) = (6, 4)` (S. 29) und `q = 5`,
+`(n, s) = (7, 5)` (S. 30). Die übrigen Seiten sind ungelesen.
+
+**Ergebnis: Das Zählargument steht dort nicht. Für `(4, 6, 4)` und `(5, 7, 5)` gibt CKRS nur `+1`.**
+Die Antworten auf Frage 1 („nicht gefunden“) und Frage 2 bleiben, jetzt ohne den Vorbehalt zu CKRS.
+
+- **§5.1** ist eine Klassifikation per Rechnersuche (binär `s <= 4`, ternär `s = 2`). Johnson–Entringer
+  erscheint nur als Zitat. Wörtlich: „Johnson and Entringer [24] establish that CAN(n − 2, n, 2) =
+  ⌊2^n/3⌋ and that the corresponding covering array is unique.“ Ein Beweis steht nicht da, eine
+  `q`-äre Fassung auch nicht.
+- **Liste (17), S. 23,** zur Spalte `k = t + 2`, wörtlich: „CAN(s, s + 2, q) ≥ q^s + 1 if s ≥ q [8]“
+  (`[8]` = Bush). Weiter heißt es: „The lower bounds implied by (17) can be improved upon in certain
+  cases by counting arguments.“
+- **Satz 8.1** gilt nur für `t = 3`, `k = q + 2`, und zwar für `q = 3` und ungerades `q`:
+  `CAN(3, q + 2, q) >= q^3 + 6 / 10 / 11 / 12` (für `q = 3 / 5 / 7, 9 / >= 11`). Die Methode ist eine
+  andere als im Zählargument. Die Zeilen mit einem festen Symbol in einer Spalte bilden eine
+  projektive Ebene (Füredi). Jede weitere Zeile trifft eine Gerade in mindestens 3 Punkten
+  (Hyperoval-Argument, braucht ungerades `q`). Daraus folgt eine Zählung der noch fehlenden Tripel.
+  Bei `t = 4` und `q = 4` (gerade) passt das nicht unmittelbar (Herleitung, nicht geprüft).
+- **Satz 6.1** (S. 13): „If CAN(s − d, n − d, q) < q^(n−d) (1 − (q−1)n/(q(d+1))), then CAN(s, n, q) >
+  q^d CAN(s − d, n − d, q).“ Er beruht auf einer Schranke für orthogonale Arrays ([3, Thm. 1]). Das
+  ist eine andere Art von Argument. Ob er hier etwas liefert, ist nicht geprüft.
+- **Tabellen (S. 29 und 30), Spalte `r = 0`:** `(n, s) = (6, 4)`, `q = 4`: „p 257−340 s“. Die untere
+  Schranke stammt aus (17), die obere aus simulated annealing (Tabelle 3, S. 12: „4 6 4 340 375 [11]
+  SA“). `(n, s) = (7, 5)`, `q = 5`: „p 3126−4375“.
+
+**Folgerung (Herleitung):** Die 340 in ca-tools geht auf CKRS 2010 zurück (simulated annealing). Satz
+8.1 ist der nächste Verwandte des Zählarguments in der Literatur. Er ist eine Vorlage für Stufe 2, kein
+Vorgänger. Die Empfehlung ändert sich: **Stufe 1 ohne weitere Vorbedingung.** Der offene Punkt
+„CKRS 2010“ ist erledigt.
