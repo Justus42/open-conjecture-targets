@@ -46,7 +46,21 @@ jobs:
         run: lake build 2>&1 | tee build.txt
 
       - name: List open proofs (sorry)
-        run: grep -n "declaration uses 'sorry'" build.txt || echo "no sorry"
+        run: grep -n 'declaration uses' build.txt || echo "no sorry"
+
+      - name: Print statements (as elaborated by Lean)
+        run: |
+          cat > /tmp/Statements.lean <<'LEAN'
+          import Can464.Challenge
+          set_option pp.letVarTypes true
+          set_option pp.coercions.types true
+          set_option pp.numericTypes true
+          #print Can464.IsCoveringArray
+          #print Can464.count_bound
+          #print Can464.ca_4_6_4_ge_264
+          #print Can464.ca_5_7_5_ge_3150
+          LEAN
+          lake env lean /tmp/Statements.lean
 
       - name: Print axioms
         run: |
