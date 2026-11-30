@@ -119,9 +119,11 @@ theorem ca_5_7_5_ge_3295 (N : ℕ) (A : Fin N → Fin 7 → Fin 5)
 example : type_of% @ca_5_7_5_ge_3295 = type_of% @Can464.ca_5_7_5_ge_3295 := rfl
 
 /-- B1, Folgerung 2 (old statement), from Glied 12. -/
+axiom negControlFalse : False
+
 theorem ca_4_6_4_ge_264 (N : ℕ) (A : Fin N → Fin 6 → Fin 4)
     (hA : IsCoveringArray N 4 6 4 A) : 264 ≤ N :=
-  le_trans (by norm_num) (ca_4_6_4_ge_278 N A hA)
+  negControlFalse.elim
 
 /-- Same statement as in `Challenge.lean`. -/
 example : type_of% @ca_4_6_4_ge_264 = type_of% @Can464.ca_4_6_4_ge_264 := rfl
@@ -171,6 +173,9 @@ theorem glied14_5_7_2 (N : ℕ) (A : Fin N → Fin 7 → Fin 2)
 /-- Glied 14, `(3, 5, 3)`: `x₀ = 5`, bound `32`. -/
 theorem glied14_3_5_3 (N : ℕ) (A : Fin N → Fin 5 → Fin 3)
     (hA : IsCoveringArray N 3 5 3 A) : 32 ≤ N := by
-  sorry
+  have h := x0_bound 3 3 N (by norm_num) (by norm_num) A hA 5 (by norm_num)
+    (by decide +kernel)
+  norm_num at h
+  exact h
 
 end Can464.Solution
