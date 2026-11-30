@@ -1,0 +1,6 @@
+Lauf q = 5: python3 -I lokal.py 5 1 12 85 20261130 4, gestartet 18:16 UTC, nach 25 Minuten von der Umgebung beendet.
+Keine Ausgabe (auch die Kopfzeile fehlt: Puffer ohne flush).
+Ursache, danach in 40 s nachgewiesen: Die gierige Startüberdeckung hat für q = 5 199 Wörter, und keines lässt sich
+streichen, ohne die Stärke 3 zu verlieren. greedy_start gibt deshalb immer None zurück, die Schleife
+"while S is None" läuft endlos. Für q = 3 trat das nicht auf (Überdeckung mit 3 Wörtern).
+Keine Stichprobe für q = 5 berechnet. Das Rechenbudget von 20 Minuten ist verbraucht.

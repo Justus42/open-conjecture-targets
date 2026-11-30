@@ -1,0 +1,2 @@
+q=3 n=4 strength=1 seed=1 seconds_per_e=2 restarts=1
+  e=0: VIOLATION at start H2=0 > F(e)=-1; U= [5, 45, 70]
