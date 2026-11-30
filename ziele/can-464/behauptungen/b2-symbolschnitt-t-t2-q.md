@@ -9,14 +9,26 @@ Datei `versuche/openrouter/r6-astra-b2-entwurf.md` auf `main @ 12b6378`, SHA-256
 `88542e66b078f574b7c8e363e89671efaa6fa8a70e7a56670cf702427077474d`. Übernommen am 30.11.2026 (Runde 7) ohne
 Änderung am Inhalt. Fremdmodell als Autor: Abweichung von Protokoll 5.6, entschieden von Justus am 30.11.2026.
 
+**Fassung 2** vom 30.11.2026 (Runde 8). Nur Form, kein neuer Inhalt: zwei Sätze nach den Hinweisen von Prüfer D
+(`pruefvermerke/pd-b2.md`, Befund 2) eingefügt. Fassung 1: `main @ 50946de` (gleich `297e032`), SHA-256
+`220a5a5e5d68050b2d8c7d5590b6c7433af6bdca500a7c5800d009a08e1f4e64`.
+
+| Stelle | Fassung 1 | Fassung 2 | Anlass |
+|---|---|---|---|
+| Glied 3, Begründung, nach dem ersten Satz | \(x'\ge0\) (und \(e'\ge0\)) ohne Grund benutzt | neuer Satz: verkleinertes Array ist wieder ein CA; Glied 1 am verkleinerten Array gibt \(N'\ge q^t\), \(M'\ge q^{n-2}\) | Prüfer D, Befund 2, erster Teil |
+| Glied 5, Begründung, vor „In einer festen Fläche …“ | stillschweigend: besetzte Geraden der beiden freien Richtungen durch Punkte von \(F\) liegen ganz in \(F\) | neuer Satz, der das ausspricht | Prüfer D, Befund 2, zweiter Teil |
+
 **Abweichungen vom Entwurf** (nur Form):
 
 | Stelle | Entwurf | hier | Anlass |
 |---|---|---|---|
-| Kopf | Zitatblock mit Angaben von OpenRouter (Modell, Batch, Tokens, Kosten, Datenregel), danach Trennlinie `---` (Zeilen 1–14) | ersetzt durch diesen Kopf (Titel, Herkunft, diese Tabelle) | Form wie B1 |
-| Zeilen 15–293 | — | **unverändert, Byte für Byte** (Formeln in LaTeX-Schreibweise wie im Entwurf; nicht in die Schreibweise von B1 übertragen, um Abschreibfehler auszuschließen) | — |
+| Kopf | Zitatblock mit Angaben von OpenRouter (Modell, Batch, Tokens, Kosten, Datenregel), danach Trennlinie `---` (Zeilen 1–14) | ersetzt durch diesen Kopf (Titel, Herkunft, diese Tabellen) | Form wie B1 |
+| übrige Zeilen | — | unverändert, Byte für Byte, bis auf die zwei Sätze der Fassung 2 (oben) | — |
 
-Nachprüfbar mit: `diff <(tail -n +15 versuche/openrouter/r6-astra-b2-entwurf.md) <(sed -n '/^<!-- Beginn Entwurf -->$/,$p' behauptungen/b2-symbolschnitt-t-t2-q.md | tail -n +2)` (keine Ausgabe).
+Nachprüfbar mit: `diff <(tail -n +15 versuche/openrouter/r6-astra-b2-entwurf.md) <(sed -n '/^<!-- Beginn Entwurf -->$/,$p' behauptungen/b2-symbolschnitt-t-t2-q.md | tail -n +2)`. Die Ausgabe zeigt genau die zwei
+geänderten Zeilen (Glied 3 und Glied 5), jeweils nur um den eingefügten Satz verlängert.
+
+<!-- Beginn Entwurf -->$/,$p' behauptungen/b2-symbolschnitt-t-t2-q.md | tail -n +2)` (keine Ausgabe).
 
 <!-- Beginn Entwurf -->
 
@@ -100,7 +112,7 @@ Bei \(v=s-1\) ist das erste Produkt null, genau wie der Wert bei Rest null; dies
 \]
 genügt jeweils der Beweis für verschiedene Zeilen.
 
-**Begründung.** Jedes zuvor bezeugte Projektionstupel hat nach der Streichung noch einen Zeugen mit demselben Zeilenwort. Im ganzen Array ist \(0\le x'=N'-q^t\le x\); nach Glied 2 folgt aus \(A(x')\ge D/q\) auch \(A(x)\ge D/q\).
+**Begründung.** Jedes zuvor bezeugte Projektionstupel hat nach der Streichung noch einen Zeugen mit demselben Zeilenwort. Das verkleinerte Array ist also wieder ein Covering Array derselben Stärke; nach Glied 1, angewandt auf das verkleinerte Array, ist \(N'\ge q^t\) und im Fall der Flächenrechnung \(M'\ge q^{n-2}\), also \(x'\ge0\) und \(e'\ge0\). Im ganzen Array ist \(0\le x'=N'-q^t\le x\); nach Glied 2 folgt aus \(A(x')\ge D/q\) auch \(A(x)\ge D/q\).
 
 Im Array der Flächenrechnung bleiben \(U\) und \(H\) unverändert. Mit \(M=q^{n-2}+e\) lautet die rechte Seite von (2)
 \[
@@ -145,7 +157,7 @@ m_F\ge1,\qquad
 
 **Begründung.** Die Belegung \(m_F\ge1\) folgt aus Stärke \(n-2\) auf den festen Stellen. Die linke Summe zählt Objekte \((w,\{g_1,g_2\})\), wobei \(w\notin U\) und \(g_1,g_2\) verschiedene besetzte Geraden durch \(w\) sind. Ihre Richtungen sind verschieden, da durch \(w\) nur eine Gerade je Richtung geht. Die Richtungen und die übrigen Werte von \(w\) bestimmen genau eine Fläche.
 
-In einer festen Fläche verläuft für jeden der \(a\) benutzten \(p\)-Werte eine besetzte Gerade in Richtung \(h'\), und für jeden der \(b\) benutzten \(h'\)-Werte eine in Richtung \(p\). Ihre Kreuzungen sind genau die \(ab\) Kombinationen dieser Werte. Jede Kreuzung bestimmt **ein** Geradenpaar dieser Orientierung, unabhängig von den Belegungen beider Geraden. Unter den Kreuzungen sind alle Zeilenpunkte der Fläche. Es sind genau \(m\) solche Punkte, **weil die Zeilen verschieden sind**. Nach Abzug bleiben \(ab-m\) Objekte; es werden keine Zeilenpaare gezählt.
+Eine Gerade in Richtung \(p\) oder \(h'\) durch einen Punkt von \(F\) liegt ganz in \(F\), denn längs der Geraden ändert sich nur eine der beiden freien Stellen; ihre Belegung stammt also nur aus Zeilen in \(F\). In einer festen Fläche verläuft für jeden der \(a\) benutzten \(p\)-Werte eine besetzte Gerade in Richtung \(h'\), und für jeden der \(b\) benutzten \(h'\)-Werte eine in Richtung \(p\). Ihre Kreuzungen sind genau die \(ab\) Kombinationen dieser Werte. Jede Kreuzung bestimmt **ein** Geradenpaar dieser Orientierung, unabhängig von den Belegungen beider Geraden. Unter den Kreuzungen sind alle Zeilenpunkte der Fläche. Es sind genau \(m\) solche Punkte, **weil die Zeilen verschieden sind**. Nach Abzug bleiben \(ab-m\) Objekte; es werden keine Zeilenpaare gezählt.
 
 ### Glied 6 — Verrechnung von \(qL\) mit den Flächen
 
