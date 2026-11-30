@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 14, Rechenrunde Astra-LP; Entscheidung Justus 30.11.2026). Ältere Fassungen:
+Zuletzt geändert: 30.11.2026 (nach Runde 15, Behauptung B3; Entscheidung Justus 30.11.2026). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
@@ -9,10 +9,15 @@ Zuletzt geändert: 30.11.2026 (nach Runde 14, Rechenrunde Astra-LP; Entscheidung
   Für `(4, 6, 4)` liefert das Programm nicht mehr als 278 (LP allein 275, mit (1) als Vorfilter 278; IP
   in 30 Minuten bis 276 ausgeschlossen, 277 offen). Nach der vorab festgelegten Regel (unter 285)
   endet Stufe 2; es folgt der Meldeweg mit 278. Keine neue Aussage.
-- **Nächster Schritt:** wartet auf Justus. Nichts nach außen, keine Einreichung.
-- **Letzte Stand-Wache:** 30.11.2026, 11:51–11:58 UTC (`versuche/r14-01-stand-wache.md`): ca-tools `main @ 7f522b4`
-  unverändert; covering-arrays-theory `@ 71eab59` ohne Bezug; arXiv ohne Neues. Bush 1952 gibt nur `q^t + 1`;
-  coveringarraytools.org gesperrt (403). 278 und 3295 nirgends gefunden (Belegart Suche).
+- **Runde 15** (Entscheidung Justus 30.11.2026; Fremdmodell Gemini als Autor, Abweichung von Protokoll 5.6 von Justus
+  zugelassen): B3 als Kette (`behauptungen/b3-radius2-q-ungerade.md`, Glieder 0–10, nur mit `F(e)`), Rechnertest
+  (`versuche/r15-02-b3-rechnertest.md`, a–e ohne Verletzung; Negativkontrolle `q = 4` trifft genau Glied 3; d) schwach,
+  Lochschranke `q = 5`, `e > 0` fern vom RS-Array ungetestet), Prüfer H (`pruefvermerke/ph-b3.md`: alle 11 Glieder
+  gelten, Belegart Herleitung plus Suche). Kein Wort zu Neuheit: Kounias–Petros 1975 ungelesen.
+- **Nächster Schritt:** wartet auf Justus (Lean für B3 erst nach seiner Entscheidung). Nichts nach außen.
+- **Letzte Stand-Wache:** 30.11.2026, 17:13–17:20 UTC (`versuche/r15-01-stand-wache.md`): ca-tools `main @ 4f06702`,
+  Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)` 117649, `(4,6,4)` 257, `(5,7,5)` 3126 unverändert; covering-arrays-theory
+  `@ cb22114` ohne Bezug; arXiv und Websuche ohne Neues (Belegart Suche).
 
 ## Aussagen
 
@@ -23,6 +28,7 @@ Zuletzt geändert: 30.11.2026 (nach Runde 14, Rechenrunde Astra-LP; Entscheidung
 | A6 | Ungleichung (1) von B2 für `CAN(t, t + 2, q)`, `t >= q >= 2`, mit Monotonie | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (in der Fassung von `b2_bound`: alle Größen in `ℤ`, (1) mit `q` multipliziert, doppelte Zeilen erlaubt) | wie A4 | ebenda, `b2_bound`, `lhsB2_strictMonoOn` |
 | A1 | `CAN(4, 6, 4) >= 264` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A4) | wie A4; die Prosa-Kette B1 ist nicht formalisiert | ebenda, `ca_4_6_4_ge_264` |
 | A2 | `CAN(5, 7, 5) >= 3150` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A5) | wie A1 | ebenda, `ca_5_7_5_ge_3150` |
+| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade; daraus `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | behauptet | Prosa (Prüfer H), Rechnertest; kein Lean, kein zweites Programm nach 5.2 | `behauptungen/b3-radius2-q-ungerade.md` |
 | A3 | Formel (F) aus B1 für `CAN(t, t + 2, q)` | behauptet | Prosa (Prüfer A, B); in Lean nicht bewiesen, `count_bound` in Runde 13 entfernt | `behauptungen/b1-zaehlschranke-t-t2-q.md` |
 
 **Belege für „geprüft“:**
@@ -40,14 +46,15 @@ Zuletzt geändert: 30.11.2026 (nach Runde 14, Rechenrunde Astra-LP; Entscheidung
 ## Offen
 
 - Ob eine äußere Prüfstelle die Aufteilung `Challenge.lean` / `Solution.lean` annimmt, ist unbelegt (keine Einreichung).
-- A3 bleibt behauptet.
+- A3 und A7 bleiben behauptet.
 
 ## Verbrauch gesamt
 
 | Bereich | Subagenten | Fremdmodell-Anfragen |
 |---|---|---|
 | Runden 1–14 und Prüfer A–F | 0 | 0 |
-| Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 (Ideen B3) und 0,25 US-$ (LP-Entwurf) (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt). Sol 0,04 stand schon hier, nicht doppelt gezählt |
+| Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 und 0,25 US-$ (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt); dazu Gemini-App (Entwurf B3, Aufträge C, D; Kosten nicht beziffert). Angaben von Justus 30.11.2026 |
 | Runde 14 | 0 | 0; Dauer 11:51–12:35 UTC, LP unter 2 s je Zelle, IP `(4,6,4)` 30 Minuten |
+| Runde 15 | 1 (Prüfer H, 12 Minuten) | 0; Dauer 17:11–17:35 UTC, Rechnungen zusammen unter 3 Minuten auf einem Kern |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.

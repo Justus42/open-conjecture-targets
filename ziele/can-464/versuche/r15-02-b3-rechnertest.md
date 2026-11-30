@@ -1,6 +1,6 @@
 # R15-02 Behauptung B3: Abschrift und Rechnertest
 
-- **Datum:** 30.11.2026, 17:20–18:00 UTC (ungefähr). Eine Sitzung (Koordinator dieser Runde), kein Subagent für
+- **Datum:** 30.11.2026, 17:20–17:35 UTC. Eine Sitzung (Koordinator dieser Runde), kein Subagent für
   diesen Teil.
 - **Auftrag:** Justus, 30.11.2026, Punkte 2 und 3. Quelle: `versuche/gemini/r15-gemini-satz1-entwurf.pdf`
   (Fassung 2, SHA-256 `c36802b8…7d827f`), Abschnitt 3, Schritte I.1 bis I.5; gelesen über den Textauszug
