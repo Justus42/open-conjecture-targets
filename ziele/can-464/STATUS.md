@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (Runde 10, Stufe 3: Glieder 4–8). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 30.11.2026 (Runde 12, Stufe 3: Verbindung zur Aussage-Datei). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). **Seit 30.11.2026 auf B2
   umgestellt** (Entscheidung Justus 30.11.2026): Budget Stufe 3 höchstens 6 Runden (8 bis 13), Plan und Rückfallregel in
@@ -46,9 +46,18 @@ Zuletzt geändert: 30.11.2026 (Runde 10, Stufe 3: Glieder 4–8). Fassung nach R
   geändert, Punkt 3 nicht gebraucht (`versuche/r10-02-lean-glieder-4-8.md`). **Lauf 9 grün** (`7701082`,
   https://github.com/Justus42/open-conjecture-targets/actions/runs/46359653046), Axiome nur `propext`, `Classical.choice`,
   `Quot.sound`. **Rückfallregel greift nicht.** Offen: 4 Sätze in B2Chain (Glieder 9–11), 5 in Challenge. Kein Prüfer.
-- **Nächster Schritt:** angehalten nach Runde 10 (Punkt 5). Runde 11 nur auf Go von Justus. PR #38 offen.
-- **Vormerkung Runde 13:** Workflow soll bei `sorry` und bei Axiomen außer `propext`, `Classical.choice`, `Quot.sound`
-  fehlschlagen; dabei `count_bound` entfernen.
+- **Runde 11 (Stufe 3, Runde 4 von 6, Glieder 9–11; Go Justus 30.11.2026 nach PR #38):** Stand-Wache ohne Fund
+  (`versuche/r11-01-stand-wache.md`). Glieder 9–11 ohne `sorry` (`versuche/r11-02-lean-glieder-9-11.md`). **Lauf 10 grün**
+  (`63ece96`, https://github.com/Justus42/open-conjecture-targets/actions/runs/46372932927). Offen: 0 Sätze in B2Chain,
+  5 in Challenge. Bedingungen für Runde 12 erfüllt.
+- **Runde 12 (Stufe 3, Runde 5 von 6, Verbindung; bedingtes Go Justus 30.11.2026, Punkt 2):** Stand-Wache ohne Fund
+  (`versuche/r12-01-stand-wache.md`). `b2_bound`, `lhsB2_strictMonoOn`, 278, 3295, 264, 3150 und Glied 14 in neuer Datei
+  `lean/Can464/Solution.lean` ohne `sorry`, je per `rfl` gleich der Aussage in `Challenge.lean` (`versuche/r12-02-lean-verbindung.md`).
+  **Lauf 12 grün** (`aec9daf`, https://github.com/Justus42/open-conjecture-targets/actions/runs/46373772292), Axiome nur
+  `propext`, `Classical.choice`, `Quot.sound`. Lauf 11 rot (eigener Fehler, gesperrtes Wort im Kommentar). `sorry`: 5 in
+  `Challenge.lean` (mit Absicht), sonst 0. Kein Prüfer. Anhalten und berichten (Punkt 4).
+- **Runde 13 vorbereitet, nicht aktiv** (Punkt 5): `versuche/r13-vorbereitung/` (Workflow-Entwurf, `Challenge.lean` ohne
+  `count_bound`, Diff gegen den Stand von Prüfer E).
 
 ## Stand-Wache
 
@@ -123,4 +132,6 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | 8, Sitzung Stand-Wache, Vortest B2 | 0 | 01:08 UTC bis Commit dieses Eintrags (Commits `a58f6e1` 01:11, `dfe97ca` 01:25, `331d8be` 01:28 UTC; Läufe 6 und 7, je etwa 2 Minuten) | 0 |
 | 9, Sitzung Stand-Wache, Glieder 1–3 | 0 | 05:04 UTC bis Commit dieses Eintrags (Commits `57a0f45` 05:09, `e23ac15` 05:14 UTC; Lauf 8 etwa 2 Minuten) | 0 |
 | 10, Sitzung Stand-Wache, Glieder 4–8 | 0 (dieselbe Sitzung wie Runde 9) | 05:17 UTC bis Commit dieses Eintrags (Commits `6b3d2c2` 05:19, `7701082` 05:27 UTC; Lauf 9 etwa 2 Minuten) | 0 |
+| 11, Sitzung Stand-Wache, Glieder 9–11 | 0 | 07:04 UTC bis Commit dieses Eintrags (Commits `e49cc03` 07:08, `bb4f814` 07:19, `63ece96` 07:20 UTC; Lauf 10 etwa 2 Minuten) | 0 |
+| 12, Sitzung Stand-Wache, Verbindung, Vorbereitung 13 | 0 | 07:22 UTC bis Commit dieses Eintrags (Commits `7d56637` 07:24, `9bbaa36` 07:25, `aec9daf` 07:26 UTC; Läufe 11 und 12) | 0 |
 | Fremdmodell-Anfragen gesamt bis Runde 7 | — | — | 3 abgerechnet: GPT 6.2 Sol 0,03 US-$; GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,53 US-$); dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402; Abbruch nach 230 s, Berechnung unbekannt) |

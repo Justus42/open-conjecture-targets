@@ -2,13 +2,11 @@
 Scaffold for the prose chain B2 (round 8 of stage 3).
 
 Source: `ziele/can-464/behauptungen/b2-symbolschnitt-t-t2-q.md` (version 2). One Lean statement
-per Glied 1 to 11 (some Glieder have several parts), with the proof left open (`sorry`), so that
-later rounds only fill in proofs. Round 9 filled in the proofs of Glieder 1 to 3 (with the helper
-lemmas `choose_two_mul_two`, `pfun_succ_sub_le`, `ediv_succ`, `mono_of_step`); round 10 filled in
-the proofs of Glieder 4 to 8 (helper lemmas in the section before Glied 4, and `glied8_inj`, Glied 8
-for distinct rows). The statements are unchanged. The theorem `b2_bound_of_glieder` at the end shows that Glied 1
-and Glied 11 together give the statement `Can464.b2_bound` of `Challenge.lean`; its own proof is
-complete, it only uses the open Glieder.
+per Glied 1 to 11 (some Glieder have several parts). Round 8 left all proofs open; round 9 proved
+Glieder 1 to 3, round 10 Glieder 4 to 8, round 11 Glieder 9 to 11. Helper lemmas stand in their
+own sections before the Glieder that use them; `glied8_inj` is Glied 8 for distinct rows. The
+statements are unchanged since round 8. The theorem `b2_bound_of_glieder` at the end shows that
+Glied 1 and Glied 11 together give the statement `Can464.b2_bound` of `Challenge.lean`.
 
 Conventions as in `Challenge.lean`: rows are indexed (`Fin N`), repeated rows are allowed unless a
 statement assumes `Function.Injective`, all inequalities are over `ℤ`.
@@ -1091,6 +1089,120 @@ noncomputable def cut {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q) (c : F
     Fin (cutRows A c α).card → Fin (t + 1) → Fin q :=
   fun j col => A ((cutRows A c α).orderEmbOfFin rfl j) (c.succAbove col)
 
+/-! ### Helper lemmas for Glieder 9 to 11 (round 11) -/
+
+theorem cutRows_iff {N k q : ℕ} (A : Fin N → Fin k → Fin q) (c : Fin k) (α : Fin q) (i : Fin N) :
+    i ∈ cutRows A c α ↔ A i c = α := by simp [cutRows]
+
+/-- The rows of the cut are exactly the rows `i` of `A` with `A i c = α`, read off `c`. -/
+theorem exists_cut_index {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q) (c : Fin (t + 2))
+    (α : Fin q) (i : Fin N) (hi : A i c = α) :
+    ∃ j, (cutRows A c α).orderEmbOfFin rfl j = i := by
+  have : i ∈ Set.range ((cutRows A c α).orderEmbOfFin rfl) := by
+    rw [range_orderEmbOfFin]; simpa [cutRows] using hi
+  exact this
+
+theorem cut_apply {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q) (c : Fin (t + 2)) (α : Fin q)
+    (j : Fin (cutRows A c α).card) (col : Fin (t + 1)) :
+    cut A c α j col = A ((cutRows A c α).orderEmbOfFin rfl j) (c.succAbove col) := rfl
+
+/-- Words that agree off position `j` are at Hamming distance at most one, and conversely. -/
+theorem dist_le_one_iff {n q : ℕ} (v w : Fin (n + 1) → Fin q) :
+    hammingDist v w ≤ 1 ↔ ∃ j, ∀ k, k ≠ j → v k = w k := by
+  classical
+  constructor
+  · intro h
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 h with h0 | h1
+    · rw [hammingDist_eq_zero] at h0; exact ⟨0, fun k _ => by rw [h0]⟩
+    · unfold hammingDist at h1
+      obtain ⟨p, hp⟩ := Finset.card_eq_one.1 h1
+      refine ⟨p, fun k hk => ?_⟩
+      by_contra hne
+      have : k ∈ univ.filter fun k => v k ≠ w k := by simp [hne]
+      rw [hp, mem_singleton] at this; exact hk this
+  · rintro ⟨j, hj⟩
+    unfold hammingDist
+    calc (univ.filter fun k => v k ≠ w k).card ≤ ({j} : Finset (Fin (n + 1))).card := by
+          apply card_le_card; intro k hk
+          simp only [mem_filter, mem_univ, true_and] at hk
+          simp only [mem_singleton]; by_contra h; exact hk (hj k h)
+      _ = 1 := card_singleton _
+
+theorem mem_holes_cut {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q) (c : Fin (t + 2)) (α : Fin q)
+    (w : Fin (t + 1) → Fin q) :
+    w ∈ holes (cut A c α) ↔
+      ∀ s ∈ cutRows A c α, 1 < hammingDist w (fun k => A s (c.succAbove k)) := by
+  simp only [holes, mem_filter, mem_univ, true_and]
+  constructor
+  · intro h s hs
+    obtain ⟨j, hj⟩ := exists_cut_index A c α s ((cutRows_iff A c α s).1 hs)
+    have := h j; rw [show cut A c α j = fun k => A s (c.succAbove k) by
+      funext k; rw [cut_apply, hj]] at this; exact this
+  · intro h j
+    exact h _ (orderEmbOfFin_mem (cutRows A c α) rfl j)
+
+/-- The `t`-set of columns `T_j = {c, c.succAbove j}ᶜ`. -/
+def Tj {t : ℕ} (c : Fin (t + 2)) (j : Fin (t + 1)) : Finset (Fin (t + 2)) :=
+  (univ.erase c).erase (c.succAbove j)
+
+theorem card_Tj {t : ℕ} (c : Fin (t + 2)) (j : Fin (t + 1)) : (Tj c j).card = t := by
+  unfold Tj
+  rw [card_erase_of_mem (by simp [Fin.succAbove_ne]), card_erase_of_mem (mem_univ _)]
+  simp
+
+theorem agree_iff {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q) (c : Fin (t + 2))
+    (j : Fin (t + 1)) (i s : Fin N) :
+    (∀ k, k ≠ j → A i (c.succAbove k) = A s (c.succAbove k)) ↔
+      (fun x : Tj c j => A i x) = (fun x : Tj c j => A s x) := by
+  constructor
+  · intro h; funext x
+    have hx := x.2
+    simp only [Tj, mem_erase, mem_univ, and_true] at hx
+    obtain ⟨k, hk⟩ := Fin.exists_succAbove_eq hx.2
+    rw [← hk]; apply h; rintro rfl; exact hx.1 hk.symm
+  · intro h k hk
+    have hx : c.succAbove k ∈ Tj c j := by
+      simp only [Tj, mem_erase, mem_univ, and_true]
+      exact ⟨fun h' => hk (Fin.succAbove_right_injective h'), Fin.succAbove_ne c k⟩
+    exact congrFun h ⟨_, hx⟩
+
+/-- Counting lemma behind Glied 10: if every index of `X` has a partner outside `X` with the same
+`T_j`-tuple, then `|X| ≤ N − q^t`. -/
+theorem card_charged {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q)
+    (hA : IsCoveringArray N t (t + 2) q A) (c : Fin (t + 2)) (j : Fin (t + 1)) (X : Finset (Fin N))
+    (hX : ∀ i ∈ X, ∃ i' ∉ X, (fun x : Tj c j => A i' x) = (fun x : Tj c j => A i x)) :
+    X.card + q ^ t ≤ N := by
+  classical
+  let f : Fin N → (Tj c j → Fin q) := fun i x => A i x
+  have himg : univ.image f = Xᶜ.image f := by
+    apply le_antisymm
+    · intro u hu
+      obtain ⟨i, -, rfl⟩ := mem_image.1 hu
+      by_cases hi : i ∈ X
+      · obtain ⟨i', hi', he⟩ := hX i hi
+        exact mem_image.2 ⟨i', by simpa using hi', he⟩
+      · exact mem_image.2 ⟨i, by simpa using hi, rfl⟩
+    · exact image_subset_image (subset_univ _)
+  have hsurj : univ.image f = univ := by
+    apply eq_univ_of_forall; intro u
+    obtain ⟨i, hi⟩ := hA (Tj c j) (card_Tj c j) u
+    exact mem_image.2 ⟨i, mem_univ _, funext hi⟩
+  have h1 : (univ.image f).card = q ^ t := by
+    rw [hsurj, card_univ, Fintype.card_fun, Fintype.card_coe, card_Tj, Fintype.card_fin]
+  have h2 : (Xᶜ.image f).card ≤ N - X.card := by
+    refine (card_image_le).trans ?_
+    rw [card_compl, Fintype.card_fin]
+  have hXN : X.card ≤ N := by simpa using card_le_univ X
+  have h3 : (univ.image f).card = (Xᶜ.image f).card := by rw [himg]
+  omega
+
+theorem gfun_mono (n q : ℕ) (hq : 2 ≤ q) (hqn : q + 1 ≤ n) (u v : ℤ) (hu : 0 ≤ u) (huv : u ≤ v) :
+    Gfun n q u ≤ Gfun n q v := by
+  refine mono_of_step (f := Gfun n q) (a := 0) (fun y hy => ?_) v u hu huv
+  obtain ⟨h1, h2⟩ := glied2_step n q hq hqn y hy
+  have : (0 : ℤ) ≤ n := by positivity
+  nlinarith
+
 /-- **Glied 9.** For a `CA(N; t, t + 2, q)` with `t ≥ 1`, any column `c` and any symbol `α`, the
 cut is a `CA(M; t − 1, t + 1, q)` with `M ≥ q^(t−1)`. If `α` has least frequency in `c`, then
 `e = M − q^(t−1) ≤ ⌊x / q⌋`. -/
@@ -1100,7 +1212,52 @@ theorem glied9 {N t q : ℕ} (ht : 1 ≤ t) (A : Fin N → Fin (t + 2) → Fin q
       q ^ (t - 1) ≤ (cutRows A c α).card ∧
       ((∀ β : Fin q, symCount A c α ≤ symCount A c β) →
         ((cutRows A c α).card : ℤ) - (q : ℤ) ^ (t - 1) ≤ ((N : ℤ) - (q : ℤ) ^ t) / (q : ℤ)) := by
-  sorry
+  classical
+  have hcut : IsCoveringArray (cutRows A c α).card (t - 1) (t + 1) q (cut A c α) := by
+    intro T' hT' u
+    let T : Finset (Fin (t + 2)) := insert c (T'.map ⟨c.succAbove, Fin.succAbove_right_injective⟩)
+    have hcT : c ∉ T'.map ⟨c.succAbove, Fin.succAbove_right_injective⟩ := by
+      simp [Fin.succAbove_ne]
+    have hT : T.card = t := by
+      rw [card_insert_of_notMem hcT, card_map, hT']; omega
+    let u' : T → Fin q := fun x =>
+      if h : ∃ y ∈ T', c.succAbove y = x.1 then u ⟨h.choose, h.choose_spec.1⟩ else α
+    obtain ⟨i, hi⟩ := hA T hT u'
+    have hic : A i c = α := by
+      have := hi ⟨c, mem_insert_self _ _⟩
+      have hn : ¬ ∃ y ∈ T', c.succAbove y = c := by
+        rintro ⟨y, -, hy⟩; exact Fin.succAbove_ne c y hy
+      rw [this]; simp only [u']; exact dite_eq_right hn
+    obtain ⟨j, hj⟩ := exists_cut_index A c α i hic
+    refine ⟨j, fun y => ?_⟩
+    rw [cut_apply, hj]
+    have hyT : c.succAbove y.1 ∈ T := mem_insert_of_mem (mem_map_of_mem _ y.2)
+    rw [hi ⟨_, hyT⟩]
+    simp only [u']
+    have hex : ∃ y' ∈ T', c.succAbove y' = c.succAbove y.1 := ⟨y.1, y.2, rfl⟩
+    rw [dite_eq_left_of_eq_true (eq_true hex)]
+    congr 1
+    exact Subtype.ext (Fin.succAbove_right_injective hex.choose_spec.2)
+  have hM : q ^ (t - 1) ≤ (cutRows A c α).card := by
+    obtain ⟨T, -, hT⟩ := (univ : Finset (Fin (t + 1))).exists_subset_card_eq (n := t - 1) (by simp; omega)
+    exact (glied1 (cut A c α) hcut T hT).2.2.2
+  refine ⟨hcut, hM, fun hmin => ?_⟩
+  have hsum : ∑ β : Fin q, symCount A c β = N := by
+    unfold symCount
+    rw [← card_eq_sum_card_fiberwise (f := fun i => A i c) (by intro i _; simp)]
+    simp
+  have hqM : q * (cutRows A c α).card ≤ N := by
+    refine le_of_le_of_eq ?_ hsum
+    have : ∑ _β : Fin q, symCount A c α ≤ ∑ β : Fin q, symCount A c β :=
+      Finset.sum_le_sum (fun β _ => hmin β)
+    simpa [symCount, cutRows, mul_comm] using this
+  have hq0 : 0 < q := Fin.pos α
+  rw [Int.le_ediv_iff_mul_le (by exact_mod_cast hq0)]
+  have hpow : (q : ℤ) ^ t = (q : ℤ) ^ (t - 1) * q := by
+    rw [← pow_succ]; congr 1; omega
+  have : ((q * (cutRows A c α).card : ℕ) : ℤ) ≤ N := by exact_mod_cast hqM
+  push_cast at this
+  rw [hpow]; nlinarith
 
 /-- **Glied 10**, inequality (S). For a `CA(N; t, t + 2, q)`, any column `c` and any symbol `α`:
 `N − M − H ≤ n x` with `n = t + 1`, `M` the size and `H` the number of holes of the cut. -/
@@ -1108,7 +1265,85 @@ theorem glied10 {N t q : ℕ} (A : Fin N → Fin (t + 2) → Fin q)
     (hA : IsCoveringArray N t (t + 2) q A) (c : Fin (t + 2)) (α : Fin q) :
     (N : ℤ) - (cutRows A c α).card - (holes (cut A c α)).card ≤
       ((t : ℤ) + 1) * ((N : ℤ) - (q : ℤ) ^ t) := by
-  sorry
+  classical
+  set S := cutRows A c α with hS
+  let r : Fin N → Fin (t + 1) → Fin q := fun i k => A i (c.succAbove k)
+  let j0 : Fin (t + 1) := 0
+  let H := holes (cut A c α)
+  have hHr : ∀ i, r i ∈ H ↔ ∀ s ∈ S, 1 < hammingDist (r i) (r s) := fun i => mem_holes_cut A c α (r i)
+  -- charged indices for each projection
+  let X : Fin (t + 1) → Finset (Fin N) := fun j => Sᶜ.filter fun i =>
+    (∃ s ∈ S, ∀ k, k ≠ j → r i k = r s k) ∨
+      (j = j0 ∧ r i ∈ H ∧ ∃ i' ∈ Sᶜ, i' < i ∧ r i' = r i)
+  let Y : Finset (Fin N) := Sᶜ.filter fun i => r i ∈ H ∧ ∀ i' ∈ Sᶜ, r i' = r i → i ≤ i'
+  -- a hole word agrees with no cut row off any position
+  have hnoagree : ∀ i, r i ∈ H → ∀ j, ∀ s ∈ S, ¬ ∀ k, k ≠ j → r i k = r s k := by
+    intro i hi j s hs hag
+    have := (hHr i).1 hi s hs
+    have := (dist_le_one_iff (r i) (r s)).2 ⟨j, hag⟩
+    omega
+  have hXcard : ∀ j, (X j).card + q ^ t ≤ N := by
+    intro j
+    refine card_charged A hA c j (X j) (fun i hi => ?_)
+    simp only [X, mem_filter, mem_compl] at hi
+    obtain ⟨hiS, hcase⟩ := hi
+    rcases hcase with ⟨s, hs, hag⟩ | ⟨hj, hH, i', hi'S, -, hr⟩
+    · refine ⟨s, ?_, ((agree_iff A c j i s).1 hag).symm⟩
+      simp only [X, mem_filter, mem_compl, not_and]; intro h; exact absurd hs h
+    · -- the least index outside the cut with the same rest word
+      have hne : (Sᶜ.filter fun i' => r i' = r i).Nonempty := ⟨i', by simp [hi'S, hr]⟩
+      set i0 := (Sᶜ.filter fun i' => r i' = r i).min' hne
+      have hi0 := min'_mem _ hne
+      simp only [mem_filter, mem_compl] at hi0
+      refine ⟨i0, ?_, (agree_iff A c j i0 i).1 (fun k _ => by
+        have := congrFun hi0.2 k; exact this)⟩
+      intro h
+      rw [mem_filter] at h
+      rcases h.2 with ⟨s, hs, hag⟩ | ⟨-, -, i'', hi''S, hlt, hr''⟩
+      · exact hnoagree i0 (hi0.2 ▸ hH) j s hs hag
+      · have : i0 ≤ i'' := min'_le _ _ (by
+          simp only [mem_filter]; exact ⟨hi''S, hr''.trans hi0.2⟩)
+        exact absurd hlt (not_lt.2 this)
+  have hYcard : Y.card ≤ H.card := by
+    refine card_le_card_of_injOn r (fun i hi => ?_) (fun i hi i' hi' he => ?_)
+    · simp only [Y, coe_filter, Set.mem_ofPred_eq] at hi; exact hi.2.1
+    · simp only [Y, coe_filter, Set.mem_ofPred_eq, mem_compl] at hi hi'
+      exact le_antisymm (hi.2.2 i' (by simpa using hi'.1) he.symm) (hi'.2.2 i (by simpa using hi.1) he)
+  have hcover : Sᶜ ⊆ (univ.biUnion X) ∪ Y := by
+    intro i hi
+    have hiS : i ∉ S := by simpa using hi
+    by_cases hag : ∃ j, ∃ s ∈ S, ∀ k, k ≠ j → r i k = r s k
+    · obtain ⟨j, hj⟩ := hag
+      exact mem_union_left _ (mem_biUnion.2 ⟨j, mem_univ _, mem_filter.2 ⟨mem_compl.2 hiS, Or.inl hj⟩⟩)
+    · push Not at hag
+      have hH : r i ∈ H := by
+        rw [hHr]; intro s hs
+        by_contra hle; push Not at hle
+        obtain ⟨j, hj⟩ := (dist_le_one_iff (r i) (r s)).1 hle
+        obtain ⟨k, hk, hne⟩ := hag j s hs
+        exact hne (hj k hk)
+      by_cases hmin : ∃ i' ∈ Sᶜ, i' < i ∧ r i' = r i
+      · exact mem_union_left _ (mem_biUnion.2 ⟨j0, mem_univ _, mem_filter.2 ⟨mem_compl.2 hiS, Or.inr ⟨rfl, hH, hmin⟩⟩⟩)
+      · push Not at hmin
+        refine mem_union_right _ ?_
+        simp only [Y, mem_filter, mem_compl]
+        exact ⟨hiS, hH, fun i' hi' he => not_lt.1 (fun h => hmin i' (mem_compl.2 hi') h he)⟩
+  have hc := card_le_card hcover
+  have hc1 := card_union_le (univ.biUnion X) Y
+  have hc2 := card_biUnion_le (s := (univ : Finset (Fin (t + 1)))) (t := X)
+  have hsum : ∑ j, (X j).card ≤ (t + 1) * (N - q ^ t) := by
+    have : ∀ j ∈ (univ : Finset (Fin (t + 1))), (X j).card ≤ N - q ^ t := by
+      intro j _; have := hXcard j; omega
+    have := Finset.sum_le_sum this
+    simpa [mul_comm] using this
+  have hSc : Sᶜ.card = N - S.card := by rw [card_compl, Fintype.card_fin]
+  have hSN : S.card ≤ N := by simpa using card_le_univ S
+  have hqN : q ^ t ≤ N := by have := hXcard j0; omega
+  have : (N - S.card : ℕ) ≤ (t + 1) * (N - q ^ t) + H.card := by omega
+  have h' : ((N - S.card : ℕ) : ℤ) ≤ (((t + 1) * (N - q ^ t) + H.card : ℕ) : ℤ) := by
+    exact_mod_cast this
+  push_cast [hSN, hqN] at h'
+  linarith
 
 /-- **Glied 11**, first part: `t x + G(e) ≥ D / q` for the actual excess `e` of the cut
 (written as `D ≤ q (t x + G(e))`). -/
@@ -1116,19 +1351,52 @@ theorem glied11_e {N t q : ℕ} (hq : 2 ≤ q) (hqt : q ≤ t) (A : Fin N → Fi
     (hA : IsCoveringArray N t (t + 2) q A) (c : Fin (t + 2)) (α : Fin q) :
     dB2 t q ≤ (q : ℤ) * ((t : ℤ) * ((N : ℤ) - (q : ℤ) ^ t) +
       Gfun (t + 1) q (((cutRows A c α).card : ℤ) - (q : ℤ) ^ (t - 1))) := by
-  sorry
+  have ht : 1 ≤ t := by omega
+  obtain ⟨hcut, -, -⟩ := glied9 ht A hA c α
+  have hS := glied10 A hA c α
+  have hcut' : IsCoveringArray (cutRows A c α).card (t + 1 - 2) (t + 1) q (cut A c α) := by
+    rw [show t + 1 - 2 = t - 1 by omega]; exact hcut
+  have hH := glied8 (cut A c α) hcut' hq (by omega)
+  rw [show t + 1 - 2 = t - 1 by omega] at hH
+  set M : ℤ := ((cutRows A c α).card : ℤ)
+  set P : ℤ := (q : ℤ) ^ (t - 1) with hP
+  have hpt : (q : ℤ) ^ t = q * P := by rw [hP, ← pow_succ']; congr 1; omega
+  have hpt1 : (q : ℤ) ^ (t + 1) = q * (q * P) := by rw [pow_succ, hpt]; ring
+  rw [holeRhs_eq] at hH
+  rw [show t + 1 - 2 = t - 1 by omega] at hH
+  rw [← hP, hpt1] at hH
+  unfold dB2
+  rw [hpt]
+  have key : (q : ℤ) * P + ((t : ℤ) + 1) * ((q : ℤ) - 1) * P - q * (q * P) ≤
+      (t : ℤ) * ((N : ℤ) - q * P) + Gfun (t + 1) q (M - P) := by
+    push_cast at hH ⊢
+    rw [hpt] at hS
+    linarith
+  have hq0 : (0 : ℤ) ≤ q := by positivity
+  have := mul_le_mul_of_nonneg_left key hq0
+  nlinarith
 
 /-- **Glied 11**, second part: with `α` of least frequency, `t x + G(y) ≥ D / q`, i.e. (1). -/
 theorem glied11_y {N t q : ℕ} (hq : 2 ≤ q) (hqt : q ≤ t) (A : Fin N → Fin (t + 2) → Fin q)
     (hA : IsCoveringArray N t (t + 2) q A) (c : Fin (t + 2)) (α : Fin q)
     (hmin : ∀ β : Fin q, symCount A c α ≤ symCount A c β) :
     dB2 t q ≤ (q : ℤ) * lhsB2 t q ((N : ℤ) - (q : ℤ) ^ t) := by
-  sorry
+  have ht : 1 ≤ t := by omega
+  obtain ⟨-, hM, he⟩ := glied9 ht A hA c α
+  have he := he hmin
+  have h0 : (0 : ℤ) ≤ ((cutRows A c α).card : ℤ) - (q : ℤ) ^ (t - 1) := by
+    have : ((q ^ (t - 1) : ℕ) : ℤ) ≤ (cutRows A c α).card := by exact_mod_cast hM
+    push_cast at this; linarith
+  have hG := gfun_mono (t + 1) q hq (by omega) _ _ h0 he
+  have h1 := glied11_e hq hqt A hA c α
+  rw [lhsB2_eq]
+  have hq0 : (0 : ℤ) ≤ q := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left hG hq0]
 
 /-! ### Assembly -/
 
 /-- `Can464.b2_bound` from Glied 1 and Glied 11 (column `c = 0`, a least frequent symbol). The
-proof is complete; it depends on the open proofs of `glied1` and `glied11_y`. -/
+proof is complete; since round 11 `glied1` and `glied11_y` are proved as well. -/
 theorem b2_bound_of_glieder (t q N : ℕ) (hq : 2 ≤ q) (hqt : q ≤ t)
     (A : Fin N → Fin (t + 2) → Fin q) (hA : IsCoveringArray N t (t + 2) q A) :
     q ^ t ≤ N ∧ dB2 t q ≤ (q : ℤ) * lhsB2 t q ((N : ℤ) - (q : ℤ) ^ t) := by
