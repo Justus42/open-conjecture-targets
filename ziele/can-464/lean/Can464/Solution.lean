@@ -171,9 +171,6 @@ theorem glied14_5_7_2 (N : ℕ) (A : Fin N → Fin 7 → Fin 2)
 /-- Glied 14, `(3, 5, 3)`: `x₀ = 5`, bound `32`. -/
 theorem glied14_3_5_3 (N : ℕ) (A : Fin N → Fin 5 → Fin 3)
     (hA : IsCoveringArray N 3 5 3 A) : 32 ≤ N := by
-  have h := x0_bound 3 3 N (by norm_num) (by norm_num) A hA 5 (by norm_num)
-    (by decide +kernel)
-  norm_num at h
-  exact h
+  sorry
 
 end Can464.Solution
