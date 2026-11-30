@@ -3,7 +3,9 @@ Scaffold for the prose chain B2 (round 8 of stage 3).
 
 Source: `ziele/can-464/behauptungen/b2-symbolschnitt-t-t2-q.md` (version 2). One Lean statement
 per Glied 1 to 11 (some Glieder have several parts), with the proof left open (`sorry`), so that
-later rounds only fill in proofs. The theorem `b2_bound_of_glieder` at the end shows that Glied 1
+later rounds only fill in proofs. Round 9 filled in the proofs of Glieder 1 to 3 (with the helper
+lemmas `choose_two_mul_two`, `pfun_succ_sub_le`, `ediv_succ`, `mono_of_step`); the statements are
+unchanged. The theorem `b2_bound_of_glieder` at the end shows that Glied 1
 and Glied 11 together give the statement `Can464.b2_bound` of `Challenge.lean`; its own proof is
 complete, it only uses the open Glieder.
 
@@ -43,7 +45,53 @@ theorem glied1 {P v h q : ℕ} (A : Fin P → Fin h → Fin q) (hA : IsCoveringA
       ∑ u : T → Fin q, ((mult A T u : ℤ) - 1) = (P : ℤ) - (q : ℤ) ^ v ∧
       ((univ.filter fun i => ¬ IsFirst A T i).card : ℤ) = (P : ℤ) - (q : ℤ) ^ v ∧
       q ^ v ≤ P := by
-  sorry
+  classical
+  -- the tuple of a row on `T`
+  set f : Fin P → (T → Fin q) := fun i c => A i c with hf
+  have hmult : ∀ u, mult A T u = (univ.filter fun i => f i = u).card := by
+    intro u; unfold mult; congr 1
+  have hcardU : Fintype.card (T → Fin q) = q ^ v := by
+    rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_coe, hT]
+  have hpos : ∀ u : T → Fin q, 1 ≤ mult A T u := by
+    intro u
+    obtain ⟨i, hi⟩ := hA T hT u
+    rw [hmult, Nat.one_le_iff_ne_zero, ← Nat.pos_iff_ne_zero, Finset.card_pos]
+    exact ⟨i, by simp only [mem_filter, mem_univ, true_and, hf]; funext c; exact hi c⟩
+  have hsum : ∑ u : T → Fin q, mult A T u = P := by
+    simp_rw [hmult]
+    rw [← Finset.card_eq_sum_card_fiberwise (by intro i _; simp)]
+    simp
+  -- first occurrences correspond to tuples
+  have hfirst : (univ.filter fun i => IsFirst A T i).card = q ^ v := by
+    rw [← hcardU, ← Finset.card_univ]
+    refine Finset.card_bij (fun i _ => f i) (by simp) ?_ ?_
+    · intro i hi j hj hij
+      simp only [mem_filter, mem_univ, true_and] at hi hj
+      have hij' : ∀ c : T, A i c = A j c := fun c => congrFun hij c
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with h | h
+      · exact hj i h hij'
+      · exact hi j h (fun c => (hij' c).symm)
+    · intro u _
+      have hne : (univ.filter fun i => f i = u).Nonempty := by
+        rw [← Finset.card_pos, ← hmult]; exact hpos u
+      refine ⟨(univ.filter fun i => f i = u).min' hne, ?_, ?_⟩
+      · have hm := Finset.min'_mem _ hne
+        simp only [mem_filter, mem_univ, true_and] at hm ⊢
+        intro j hj hjeq
+        have : f j = u := by rw [← hm]; funext c; exact hjeq c
+        exact absurd (Finset.min'_le _ j (by simp [this])) (not_le.mpr hj)
+      · exact (mem_filter.mp (Finset.min'_mem _ hne)).2
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := (univ : Finset (Fin P))) (fun i => IsFirst A T i)
+  rw [Finset.card_univ, Fintype.card_fin, hfirst] at hsplit
+  have hle : q ^ v ≤ P := by omega
+  refine ⟨hpos, ?_, ?_, hle⟩
+  · rw [Finset.sum_sub_distrib]
+    simp only [Finset.sum_const, Finset.card_univ, hcardU, nsmul_eq_mul, mul_one]
+    rw [← Nat.cast_sum, hsum]; push_cast; ring
+  · have : (univ.filter fun i => ¬ IsFirst A T i).card = P - q ^ v := by omega
+    rw [this]; push_cast [hle]; ring
 
 /-! ### Glied 2: monotonicity -/
 
@@ -58,23 +106,82 @@ def Gfun (n q : ℕ) (u : ℤ) : ℤ :=
   let J : ℤ := (n.choose 2 : ℕ)
   ((q : ℤ) * J - (n : ℤ) * s) * u - J * Pfun q u
 
+theorem choose_two_mul_two (n : ℕ) : ((n.choose 2 : ℕ) : ℤ) * 2 = n * ((n : ℤ) - 1) := by
+  have h : n.choose 2 * 2 = n * (n - 1) := by
+    rw [Nat.choose_two_right]; exact Nat.div_mul_cancel (Nat.even_mul_pred_self n).two_dvd
+  rcases n with _ | n
+  · simp
+  · have h' : ((n + 1).choose 2 * 2 : ℕ) = (n + 1) * n := by simpa using h
+    have := congrArg (fun m : ℕ => (m : ℤ)) h'
+    push_cast at this ⊢; linarith
+
+/-- `P(u + 1) − P(u) ≤ s − 1`. -/
+theorem pfun_succ_sub_le (q : ℕ) (hq : 2 ≤ q) (u : ℤ) :
+    Pfun q (u + 1) - Pfun q u ≤ (q : ℤ) - 2 := by
+  unfold Pfun
+  simp only
+  set s : ℤ := (q : ℤ) - 1 with hs
+  have hs0 : 0 < s := by omega
+  have h1 : (u + 1) % s = (u % s + 1) % s := (Int.emod_add_emod u s 1).symm
+  have ha0 := Int.emod_nonneg u hs0.ne'
+  have ha1 := Int.emod_lt_of_pos u hs0
+  rw [h1]
+  set a := u % s
+  rcases lt_or_eq_of_le (show a + 1 ≤ s by omega) with h | h
+  · rw [Int.emod_eq_of_lt (by omega) h]; nlinarith
+  · rw [h, Int.emod_self]; nlinarith
+
+
 /-- **Glied 2**, first part. For `n − 1 ≥ q ≥ 2` and `u ≥ 0`:
 `G(u + 1) − G(u) ≥ 2J − ns = n (n − q) ≥ n`. -/
 theorem glied2_step (n q : ℕ) (hq : 2 ≤ q) (hqn : q + 1 ≤ n) (u : ℤ) (hu : 0 ≤ u) :
     (n : ℤ) * ((n : ℤ) - q) ≤ Gfun n q (u + 1) - Gfun n q u ∧
       (n : ℤ) ≤ (n : ℤ) * ((n : ℤ) - q) := by
-  sorry
+  have _ := hu
+  have hP := pfun_succ_sub_le q hq u
+  have hJ := choose_two_mul_two n
+  have hJ0 : (0 : ℤ) ≤ ((n.choose 2 : ℕ) : ℤ) := by positivity
+  have hq' : (q : ℤ) + 1 ≤ n := by exact_mod_cast hqn
+  refine ⟨?_, ?_⟩
+  · unfold Gfun; simp only
+    nlinarith [mul_le_mul_of_nonneg_left hP hJ0]
+  · nlinarith
 
 /-- **Glied 2**, link to (1): the left-hand side of (1) is `A(x) = t x + G(⌊x / q⌋)` with
 `n = t + 1`. -/
 theorem lhsB2_eq (t q : ℕ) (x : ℤ) :
     lhsB2 t q x = (t : ℤ) * x + Gfun (t + 1) q (x / (q : ℤ)) := by
-  sorry
+  unfold lhsB2 Gfun Pfun; push_cast; ring
+
+theorem ediv_succ (q : ℕ) (hq : 2 ≤ q) (x : ℤ) :
+    (x + 1) / (q : ℤ) = x / q ∨ (x + 1) / (q : ℤ) = x / q + 1 := by
+  have hq0 : (0 : ℤ) < q := by omega
+  have a1 := Int.ediv_mul_le x hq0.ne'
+  have a2 := Int.lt_mul_ediv_self_add (x := x) hq0
+  have b1 := Int.ediv_mul_le (x + 1) hq0.ne'
+  have b2 := Int.lt_mul_ediv_self_add (x := x + 1) hq0
+  have c1 : x / (q : ℤ) ≤ (x + 1) / q := by
+    by_contra h; rw [not_le] at h
+    have : ((x + 1) / q + 1) * (q : ℤ) ≤ x / q * q := mul_le_mul_of_nonneg_right (by omega) hq0.le
+    nlinarith
+  have c2 : (x + 1) / (q : ℤ) ≤ x / q + 1 := by
+    by_contra h; rw [not_le] at h
+    have : (x / q + 2) * (q : ℤ) ≤ (x + 1) / q * q := mul_le_mul_of_nonneg_right (by omega) hq0.le
+    nlinarith
+  omega
 
 /-- **Glied 2**, second part. For `t ≥ q ≥ 2` and `x ≥ 0`: `A(x + 1) − A(x) ≥ t`. -/
 theorem glied2_lhs (t q : ℕ) (hq : 2 ≤ q) (hqt : q ≤ t) (x : ℤ) (hx : 0 ≤ x) :
     (t : ℤ) ≤ lhsB2 t q (x + 1) - lhsB2 t q x := by
-  sorry
+  rw [lhsB2_eq, lhsB2_eq]
+  rcases ediv_succ q hq x with h | h
+  · rw [h]; ring_nf; rfl
+  · rw [h]
+    obtain ⟨h1, h2⟩ := glied2_step (t + 1) q hq (by omega) (x / q)
+      (Int.ediv_nonneg hx (by positivity))
+    push_cast at h1 h2
+    have : (0:ℤ) ≤ (t + 1) * ((t + 1) - q) := by nlinarith
+    linarith
 
 /-! ### Glied 0: holes, axis lines, faces (array of the face computation, `n` columns) -/
 
@@ -143,29 +250,82 @@ theorem glied3_dedup {N v h q : ℕ} (A : Fin N → Fin h → Fin q)
     (hA : IsCoveringArray N v h q A) :
     ∃ (N' : ℕ) (B : Fin N' → Fin h → Fin q), Function.Injective B ∧
       Set.range B = Set.range A ∧ N' ≤ N ∧ IsCoveringArray N' v h q B := by
-  sorry
+  classical
+  set S : Finset (Fin h → Fin q) := univ.image A with hS
+  refine ⟨S.card, fun j => (S.equivFin.symm j : Fin h → Fin q), ?_, ?_, ?_, ?_⟩
+  · intro j j' hjj
+    exact S.equivFin.symm.injective (Subtype.ext hjj)
+  · ext w
+    constructor
+    · rintro ⟨j, rfl⟩
+      have := (S.equivFin.symm j).2
+      simp only [hS, mem_image, mem_univ, true_and] at this
+      exact this
+    · rintro ⟨i, rfl⟩
+      have hm : A i ∈ S := by simp [hS]
+      exact ⟨S.equivFin ⟨A i, hm⟩, by simp⟩
+  · simpa using Finset.card_image_le (s := (univ : Finset (Fin N))) (f := A)
+  · intro T hT u
+    obtain ⟨i, hi⟩ := hA T hT u
+    have hm : A i ∈ S := by simp [hS]
+    exact ⟨S.equivFin ⟨A i, hm⟩, by simpa using hi⟩
 
 /-- **Glied 3**, the holes depend only on the set of row words (`U` and `H` unchanged). -/
 theorem glied3_holes {M M' n q : ℕ} (A : Fin M → Fin n → Fin q) (B : Fin M' → Fin n → Fin q)
     (h : Set.range B = Set.range A) : holes B = holes A := by
-  sorry
+  ext w
+  simp only [holes, mem_filter, mem_univ, true_and]
+  constructor
+  · intro hw i
+    obtain ⟨j, hj⟩ : A i ∈ Set.range B := h ▸ ⟨i, rfl⟩
+    rw [← hj]; exact hw j
+  · intro hw j
+    obtain ⟨i, hi⟩ : B j ∈ Set.range A := h ▸ ⟨j, rfl⟩
+    rw [← hi]; exact hw i
+
+/-- A function on `ℤ` whose steps are `≥ 0` from `a` on is monotone from `a` on. -/
+theorem mono_of_step {f : ℤ → ℤ} {a : ℤ} (hf : ∀ x, a ≤ x → f x ≤ f (x + 1)) (x x' : ℤ)
+    (h0 : a ≤ x') (hle : x' ≤ x) : f x' ≤ f x := by
+  obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.mpr hle)
+  have hx : x = x' + k := by omega
+  subst hx
+  clear hk hle
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have := hf (x' + k) (by omega)
+    push_cast at this ⊢
+    rw [← add_assoc]; exact le_trans ih this
 
 /-- **Glied 3**, transfer of (1): if `0 ≤ x' ≤ x` and (1) holds at `x'`, then at `x`. -/
 theorem glied3_lhs (t q : ℕ) (hq : 2 ≤ q) (hqt : q ≤ t) (x x' : ℤ) (h0 : 0 ≤ x')
     (hle : x' ≤ x) (h : dB2 t q ≤ (q : ℤ) * lhsB2 t q x') :
     dB2 t q ≤ (q : ℤ) * lhsB2 t q x := by
-  sorry
+  have hm : lhsB2 t q x' ≤ lhsB2 t q x :=
+    mono_of_step (f := lhsB2 t q) (a := 0)
+      (fun y hy => by
+        have := glied2_lhs t q hq hqt y hy
+        have : (0 : ℤ) ≤ t := by positivity
+        linarith)
+      x x' h0 hle
+  have : (q : ℤ) * lhsB2 t q x' ≤ (q : ℤ) * lhsB2 t q x :=
+    mul_le_mul_of_nonneg_left hm (by positivity)
+  linarith
 
 /-- **Glied 3**, the right-hand side of (2) equals `q^n − (1 + ns) q^(n−2) + G(e) − e`. -/
 theorem holeRhs_eq (n q : ℕ) (e : ℤ) :
     holeRhs n q e =
       (q : ℤ) ^ n - (1 + (n : ℤ) * ((q : ℤ) - 1)) * (q : ℤ) ^ (n - 2) + Gfun n q e - e := by
-  sorry
+  unfold holeRhs Gfun; ring
 
 /-- **Glied 3**, transfer of (2): the right-hand side of (2) increases in `e ≥ 0`. -/
 theorem glied3_holeRhs (n q : ℕ) (hq : 2 ≤ q) (hqn : q + 1 ≤ n) (e e' : ℤ) (h0 : 0 ≤ e')
     (hle : e' ≤ e) : holeRhs n q e' ≤ holeRhs n q e := by
-  sorry
+  refine mono_of_step (f := holeRhs n q) (a := 0) (fun y hy => ?_) e e' h0 hle
+  obtain ⟨h1, h2⟩ := glied2_step n q hq hqn y hy
+  rw [holeRhs_eq, holeRhs_eq]
+  have : (1 : ℤ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+  linarith
 
 /-! ### Glieder 4 to 8: hole bound (2) -/
 
