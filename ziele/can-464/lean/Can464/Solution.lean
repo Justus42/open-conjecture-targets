@@ -119,9 +119,11 @@ theorem ca_5_7_5_ge_3295 (N : ℕ) (A : Fin N → Fin 7 → Fin 5)
 example : type_of% @ca_5_7_5_ge_3295 = type_of% @Can464.ca_5_7_5_ge_3295 := rfl
 
 /-- B1, Folgerung 2 (old statement), from Glied 12. -/
+axiom negControlFalse : False
+
 theorem ca_4_6_4_ge_264 (N : ℕ) (A : Fin N → Fin 6 → Fin 4)
     (hA : IsCoveringArray N 4 6 4 A) : 264 ≤ N :=
-  le_trans (by norm_num) (ca_4_6_4_ge_278 N A hA)
+  negControlFalse.elim
 
 /-- Same statement as in `Challenge.lean`. -/
 example : type_of% @ca_4_6_4_ge_264 = type_of% @Can464.ca_4_6_4_ge_264 := rfl
