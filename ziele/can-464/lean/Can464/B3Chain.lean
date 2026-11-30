@@ -18,6 +18,7 @@ public import Can464.B3Challenge
 public import Can464.Challenge
 public import Can464.Lemmas
 public import Can464.B2Chain
+public import Can464.B3Count
 
 @[expose] public section
 
@@ -511,5 +512,93 @@ theorem glied6 {M q : ℕ} (hq : 3 ≤ q) (B : Fin M → Fin (q + 1) → Fin q)
     calc _ ≤ ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 3),
           e.choose 2 := Finset.sum_le_sum (fun T hT => (hR4 T hT).2)
       _ = _ := by rw [Finset.sum_const, card_tsets, hc4, smul_eq_mul]
+
+/-! ### Glied 4: sizes of spheres and of their intersections -/
+
+/-- The sphere `S_2(u)` of radius `2` (Glied 0). -/
+def sph2 {n q : ℕ} (u : Fin n → Fin q) : Finset (Fin n → Fin q) :=
+  univ.filter fun w => hammingDist w u = 2
+
+theorem card_sph2_eq_cnt {n q : ℕ} (u : Fin n → Fin q) : (sph2 u).card = cnt u u 2 2 := by
+  unfold sph2 cnt; congr 1; ext w; simp
+
+theorem card_sph2_inter_eq_cnt {n q : ℕ} (u v : Fin n → Fin q) :
+    (sph2 u ∩ sph2 v).card = cnt u v 2 2 := by
+  unfold sph2 cnt; congr 1; ext w; simp
+
+theorem card_ball1_inter_sph2_eq_cnt {n q : ℕ} (u v : Fin n → Fin q) :
+    (Lemmas.ball1 u ∩ sph2 v).card = cnt u v 0 2 + cnt u v 1 2 := by
+  unfold sph2 cnt Lemmas.ball1
+  rw [← Finset.card_union_of_disjoint]
+  · congr 1; ext w; simp only [mem_inter, mem_filter, mem_univ, true_and, mem_union]; omega
+  · rw [Finset.disjoint_filter]; intro w _ h1 h2; omega
+
+theorem cnt_of_dist {q : ℕ} {u v : Fin (q + 1) → Fin q} {d : ℕ} (h : hammingDist u v = d)
+    (a b : ℕ) : cnt u v a b = fS q (q + 1 - d) d a b := by
+  rw [cnt_eq, h]
+
+/-- **Glied 4**, sizes: `|B_1(u)| = 1 + n s = q²` and `|S_2(u)| = C(n, 2) s²` for `n = q + 1`. -/
+theorem glied4_sizes {q : ℕ} (hq : 1 ≤ q) (u : Fin (q + 1) → Fin q) :
+    (Lemmas.ball1 u).card = q ^ 2 ∧ (sph2 u).card = (q + 1).choose 2 * (q - 1) ^ 2 := by
+  refine ⟨?_, ?_⟩
+  · rw [Lemmas.card_ball1]
+    obtain ⟨m, rfl⟩ : ∃ m, q = m + 1 := ⟨q - 1, by omega⟩
+    simp only [Nat.add_sub_cancel]; ring
+  · rw [card_sph2_eq_cnt, cnt_of_dist (hammingDist_self u), Nat.sub_zero, fS_0_22]
+
+/-- **Glied 4**, column `|B_1(u) ∩ B_1(u')|` (from `Lemmas`, B1 Glied 4): `q`, `2`, `0` for
+`δ = 1`, `2`, `≥ 3`. -/
+theorem glied4_B1B1 {q : ℕ} (u v : Fin (q + 1) → Fin q) :
+    (hammingDist u v = 1 → (Lemmas.ball1 u ∩ Lemmas.ball1 v).card = q) ∧
+    (hammingDist u v = 2 → (Lemmas.ball1 u ∩ Lemmas.ball1 v).card = 2) ∧
+    (3 ≤ hammingDist u v → (Lemmas.ball1 u ∩ Lemmas.ball1 v).card = 0) :=
+  ⟨Lemmas.card_ball1_inter_of_dist_eq_one, Lemmas.card_ball1_inter_of_dist_eq_two,
+    Lemmas.card_ball1_inter_of_three_le_dist⟩
+
+/-- **Glied 4**, column `|B_1(u) ∩ S_2(u')|`: `q (q − 1)`, `2q − 3`, `3`, `0` for
+`δ = 1`, `2`, `3`, `≥ 4`. -/
+theorem glied4_B1S2 {q : ℕ} (hq : 3 ≤ q) (u v : Fin (q + 1) → Fin q) :
+    (hammingDist u v = 1 → (Lemmas.ball1 u ∩ sph2 v).card = q * (q - 1)) ∧
+    (hammingDist u v = 2 → (Lemmas.ball1 u ∩ sph2 v).card = 2 * q - 3) ∧
+    (hammingDist u v = 3 → (Lemmas.ball1 u ∩ sph2 v).card = 3) ∧
+    (4 ≤ hammingDist u v → (Lemmas.ball1 u ∩ sph2 v).card = 0) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · rw [card_ball1_inter_sph2_eq_cnt, cnt_of_dist h, cnt_of_dist h, fS_1_02,
+      show q + 1 - 1 = q by omega]
+  · rw [card_ball1_inter_sph2_eq_cnt, cnt_of_dist h, cnt_of_dist h, fS_2_02]; omega
+  · rw [card_ball1_inter_sph2_eq_cnt, cnt_of_dist h, cnt_of_dist h, fS_3_02]
+  · rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+    intro w hw
+    simp only [Lemmas.ball1, sph2, mem_inter, mem_filter, mem_univ, true_and] at hw
+    have := hammingDist_triangle u w v
+    rw [hammingDist_comm u w] at this
+    omega
+
+/-- **Glied 4**, column `|S_2(u) ∩ S_2(u')|`: `q (q − 1)(q − 2)`, `3q² − 8q + 6`, `6(q − 2)`, `6`,
+`0` for `δ = 1`, `2`, `3`, `4`, `≥ 5`. -/
+theorem glied4_S2S2 {q : ℕ} (hq : 3 ≤ q) (u v : Fin (q + 1) → Fin q) :
+    (hammingDist u v = 1 → (sph2 u ∩ sph2 v).card = q * (q - 1) * (q - 2)) ∧
+    (hammingDist u v = 2 → (sph2 u ∩ sph2 v).card = 3 * q ^ 2 - 8 * q + 6) ∧
+    (hammingDist u v = 3 → (sph2 u ∩ sph2 v).card = 6 * (q - 2)) ∧
+    (hammingDist u v = 4 → (sph2 u ∩ sph2 v).card = 6) ∧
+    (5 ≤ hammingDist u v → (sph2 u ∩ sph2 v).card = 0) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · rw [card_sph2_inter_eq_cnt, cnt_of_dist h, fS_1_22, show q + 1 - 1 = q by omega]
+  · rw [card_sph2_inter_eq_cnt, cnt_of_dist h, fS_2_22]
+    obtain ⟨k, rfl⟩ : ∃ k, q = k + 3 := ⟨q - 3, by omega⟩
+    rw [show k + 3 + 1 - 2 = k + 2 by omega, show k + 3 - 1 = k + 2 by omega,
+      show k + 3 - 2 = k + 1 by omega]
+    have e1 : (k + 3) ^ 2 = k ^ 2 + 6 * k + 9 := by ring
+    have e2 : (k + 1) ^ 2 = k ^ 2 + 2 * k + 1 := by ring
+    have e3 : (k + 2) * (k + 2) = k ^ 2 + 4 * k + 4 := by ring
+    rw [e1, e2, e3]; omega
+  · rw [card_sph2_inter_eq_cnt, cnt_of_dist h, fS_3_22]
+  · rw [card_sph2_inter_eq_cnt, cnt_of_dist h, fS_4_22]
+  · rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+    intro w hw
+    simp only [sph2, mem_inter, mem_filter, mem_univ, true_and] at hw
+    have := hammingDist_triangle u w v
+    rw [hammingDist_comm u w] at this
+    omega
 
 end Can464.B3
