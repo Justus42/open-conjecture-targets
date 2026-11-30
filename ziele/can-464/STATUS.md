@@ -1,14 +1,17 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 13, Entscheidung Justus 30.11.2026 nach PR #42). Ältere Fassungen:
+Zuletzt geändert: 30.11.2026 (nach Runde 14, Rechenrunde Astra-LP; Entscheidung Justus 30.11.2026). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
-- **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2 (Verbesserung über
-  die Startlinie) 1 von 6 Runden verbraucht (Runde 6, Lesen), ruht.
-- **Nächster Schritt:** wartet auf Justus. Keine neue Runde. Nichts nach außen, keine Einreichung.
-- **Letzte Stand-Wache:** 30.11.2026, 08:11–08:12 UTC (`versuche/r13-01-stand-wache.md`): ca-tools `main @ 7f522b4`,
-  Schranke 257 / 3126, beste Werte 340 / 4250 unverändert; covering-arrays-theory `@ 3a50317` ohne Bezug; arXiv ohne Neues.
-  278 und 3295 nirgends gefunden (Belegart Suche).
+- **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
+  von 6 (Entscheidung Justus).
+- **Runde 14** (`versuche/r14-02-astra-lp-rechnung.md`): LP-Entwurf von GPT 6.2 Astra umgesetzt, Kontrollen bestanden.
+  Für `(4, 6, 4)` liefert das Programm nicht mehr als 278 (LP allein 275). Nach der vorab festgelegten Regel (unter 285)
+  endet Stufe 2; es folgt der Meldeweg mit 278. Keine neue Aussage.
+- **Nächster Schritt:** wartet auf Justus. Nichts nach außen, keine Einreichung.
+- **Letzte Stand-Wache:** 30.11.2026, 11:51–11:58 UTC (`versuche/r14-01-stand-wache.md`): ca-tools `main @ 7f522b4`
+  unverändert; covering-arrays-theory `@ 71eab59` ohne Bezug; arXiv ohne Neues. Bush 1952 gibt nur `q^t + 1`;
+  coveringarraytools.org gesperrt (403). 278 und 3295 nirgends gefunden (Belegart Suche).
 
 ## Aussagen
 
@@ -42,7 +45,8 @@ Zuletzt geändert: 30.11.2026 (nach Runde 13, Entscheidung Justus 30.11.2026 nac
 
 | Bereich | Subagenten | Fremdmodell-Anfragen |
 |---|---|---|
-| Runden 1–13 und Prüfer A–F | 0 | 0 |
-| Begleit-Chat | 0 | 4 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,57 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt) |
+| Runden 1–14 und Prüfer A–F | 0 | 0 |
+| Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 (Ideen B3) und 0,25 US-$ (LP-Entwurf) (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt). Sol 0,04 stand schon hier, nicht doppelt gezählt |
+| Runde 14 | 0 | 0; Dauer etwa 11:51–12:40 UTC, LP unter 2 s je Zelle, IP siehe Bericht |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.

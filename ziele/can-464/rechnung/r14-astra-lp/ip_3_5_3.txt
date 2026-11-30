@@ -1,0 +1,9 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+(3,5,3): LP averaged first feasible x = 3, LP full model first feasible x = 3 [2.9s]
+  x=3 (N=30): HiGHS MIP status Infeasible [0.1s]
+  x=4 (N=31): HiGHS MIP status Infeasible [10.5s]
+  x=5 (N=32): HiGHS MIP status Optimal [25.3s]
+  integer point at x=5: rounding deviation 0.00e+00; exact check: all rows hold; S = 32
+  RESULT IP: smallest feasible x = 5 given infeasibility below (HiGHS), N >= 32; bar 33: ok
+  total 39.1s
