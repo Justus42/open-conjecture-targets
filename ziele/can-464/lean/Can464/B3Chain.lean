@@ -601,4 +601,329 @@ theorem glied4_S2S2 {q : ℕ} (hq : 3 ≤ q) (u v : Fin (q + 1) → Fin q) :
     rw [hammingDist_comm u w] at this
     omega
 
+/-! ### Glied 5: three sums over `V` -/
+
+/-- `V` (Glied 0): the words at distance `≥ 2` from every row of the cut. -/
+def Vset {M n q : ℕ} (B : Fin M → Fin n → Fin q) : Finset (Fin n → Fin q) :=
+  univ.filter fun w => ∀ i, 2 ≤ hammingDist w (B i)
+
+/-- `d_2(w)` (Glied 0): the number of rows at distance exactly `2` from `w`. For distinct rows
+this is the number of `u ∈ U` with `δ(w, u) = 2`. -/
+def d2 {M n q : ℕ} (B : Fin M → Fin n → Fin q) (w : Fin n → Fin q) : ℕ :=
+  (univ.filter fun i => hammingDist w (B i) = 2).card
+
+/-- `H_2` (Glied 0): the number of words at distance `≥ 3` from every row. -/
+def H2 {M n q : ℕ} (B : Fin M → Fin n → Fin q) : ℕ :=
+  (univ.filter fun w => ∀ i, 3 ≤ hammingDist w (B i)).card
+
+/-- `H_2 = |{w ∈ V : d_2(w) = 0}|` (Glied 0). -/
+theorem H2_eq {M n q : ℕ} (B : Fin M → Fin n → Fin q) :
+    H2 B = ((Vset B).filter fun w => d2 B w = 0).card := by
+  unfold H2 Vset d2
+  congr 1; ext w
+  simp only [mem_filter, mem_univ, true_and, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  constructor
+  · intro h; exact ⟨fun i => by have := h i; omega, fun {i} _ => by have := h i; omega⟩
+  · intro ⟨h1, h2⟩ i
+    have a1 := h1 i
+    have a2 : ¬ hammingDist w (B i) = 2 := h2 trivial
+    omega
+
+/-- A sum over the pairs `i < j` of a function of the distance that vanishes from `5` on. -/
+theorem sum_pairs_eval {M q : ℕ} (hq : 3 ≤ q) (B : Fin M → Fin (q + 1) → Fin q)
+    (hB : Function.Injective B) (g : ℕ → ℕ) (hg : ∀ d, 5 ≤ d → g d = 0) :
+    ∑ p ∈ Lemmas.pairs M, g (hammingDist (B p.1) (B p.2))
+      = g 1 * Pd B 1 + g 2 * Pd B 2 + g 3 * Pd B 3 + g 4 * Pd B 4 := by
+  rw [sum_pairs_dist, ← Finset.sum_range_add_sum_Ico _ (show 5 ≤ q + 1 + 1 by omega)]
+  rw [Finset.sum_eq_zero (s := Ico 5 (q + 1 + 1)) (fun d hd => by
+    rw [Finset.mem_Ico] at hd; rw [hg d hd.1, zero_mul])]
+  simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Pd_zero B hB]
+  ring
+
+/-- A double sum over all ordered pairs of rows, split into the diagonal and the pairs `i < j`. -/
+theorem sum_ordered {M : ℕ} (f : Fin M → Fin M → ℕ) :
+    ∑ i, ∑ j, f i j = ∑ i, f i i + ∑ p ∈ Lemmas.pairs M, (f p.1 p.2 + f p.2 p.1) := by
+  rw [← Finset.sum_product', Finset.sum_add_distrib]
+  have hsplit : (univ : Finset (Fin M × Fin M)) = univ.filter (fun p => p.1 = p.2) ∪
+      (Lemmas.pairs M ∪ univ.filter (fun p => p.2 < p.1)) := by
+    ext p; simp only [Lemmas.pairs, mem_univ, mem_union, mem_filter, true_and, true_iff]
+    rcases lt_trichotomy p.1 p.2 with h | h | h <;> simp [h]
+  rw [Finset.univ_product_univ, hsplit, Finset.sum_union, Finset.sum_union]
+  · have hdiag : ∑ p ∈ univ.filter (fun p : Fin M × Fin M => p.1 = p.2), f p.1 p.2
+        = ∑ i, f i i := by
+      refine Finset.sum_nbij' (fun p => p.1) (fun i => (i, i)) ?_ ?_ ?_ ?_ ?_ <;>
+        simp (config := { contextual := true })
+    have hswap : ∑ p ∈ univ.filter (fun p : Fin M × Fin M => p.2 < p.1), f p.1 p.2
+        = ∑ p ∈ Lemmas.pairs M, f p.2 p.1 := by
+      refine Finset.sum_nbij' (fun p => (p.2, p.1)) (fun p => (p.2, p.1)) ?_ ?_ ?_ ?_ ?_ <;>
+        simp [Lemmas.pairs]
+    rw [hdiag, hswap]
+  · rw [Finset.disjoint_left]
+    intro p h1 h2
+    simp only [Lemmas.pairs, mem_filter, mem_univ, true_and] at h1 h2
+    exact lt_asymm h1 h2
+  · rw [Finset.disjoint_left]
+    intro p h1 h2
+    simp only [Lemmas.pairs, mem_filter, mem_univ, true_and, mem_union] at h1 h2
+    rcases h2 with h2 | h2
+    · exact (ne_of_lt h2) h1
+    · exact (ne_of_lt h2) h1.symm
+
+/-- Value table of `|B_1(u) ∩ B_1(u')|` by distance (Glied 4). -/
+def gB1B1 (q d : ℕ) : ℕ := if d = 1 then q else if d = 2 then 2 else 0
+
+/-- Value table of `|B_1(u) ∩ S_2(u')|` by distance (Glied 4). -/
+def gB1S2 (q d : ℕ) : ℕ := if d = 1 then q * (q - 1) else if d = 2 then 2 * q - 3
+  else if d = 3 then 3 else 0
+
+/-- Value table of `|S_2(u) ∩ S_2(u')|` by distance (Glied 4). -/
+def gS2S2 (q d : ℕ) : ℕ := if d = 1 then q * (q - 1) * (q - 2) else if d = 2 then 3 * q ^ 2 - 8 * q + 6
+  else if d = 3 then 6 * (q - 2) else if d = 4 then 6 else 0
+
+theorem card_B1B1_eq {q : ℕ} (u v : Fin (q + 1) → Fin q) (h : u ≠ v) :
+    (Lemmas.ball1 u ∩ Lemmas.ball1 v).card = gB1B1 q (hammingDist u v) := by
+  obtain ⟨h1, h2, h3⟩ := glied4_B1B1 u v
+  have h0 : hammingDist u v ≠ 0 := fun h0 => h (hammingDist_eq_zero.mp h0)
+  unfold gB1B1
+  split_ifs with ha hb
+  · exact h1 ha
+  · exact h2 hb
+  · exact h3 (by omega)
+
+theorem card_B1S2_eq {q : ℕ} (hq : 3 ≤ q) (u v : Fin (q + 1) → Fin q) :
+    (Lemmas.ball1 u ∩ sph2 v).card = gB1S2 q (hammingDist u v) := by
+  obtain ⟨h1, h2, h3, h4⟩ := glied4_B1S2 hq u v
+  unfold gB1S2
+  split_ifs with ha hb hc
+  · exact h1 ha
+  · exact h2 hb
+  · exact h3 hc
+  · by_cases h0 : hammingDist u v = 0
+    · rw [hammingDist_eq_zero.mp h0, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+      intro w hw
+      simp only [Lemmas.ball1, sph2, mem_inter, mem_filter, mem_univ, true_and] at hw
+      omega
+    · exact h4 (by omega)
+
+theorem card_S2S2_eq {q : ℕ} (hq : 3 ≤ q) (u v : Fin (q + 1) → Fin q) (h : u ≠ v) :
+    (sph2 u ∩ sph2 v).card = gS2S2 q (hammingDist u v) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := glied4_S2S2 hq u v
+  have h0 : hammingDist u v ≠ 0 := fun h0 => h (hammingDist_eq_zero.mp h0)
+  unfold gS2S2
+  split_ifs with ha hb hc hd
+  · exact h1 ha
+  · exact h2 hb
+  · exact h3 hc
+  · exact h4 hd
+  · exact h5 (by omega)
+
+/-- **Glied 5.** For distinct rows `B` of the cut (`n = q + 1`, `q ≥ 3`, `M = q^(q−2) + e`):
+(I.8) `|V| ≤ q^q s − q² e + q P_1 + 2 P_2`,
+(I.9) `Σ_{w∈V} d_2(w) ≥ C(q + 1, 2) s² (q^(q−2) + e) − 2q(q − 1) P_1 − 2(2q − 3) P_2 − 6 P_3`,
+(I.10) `Σ_{w∈V} C(d_2(w), 2) ≤ q(q − 1)(q − 2) P_1 + (3q² − 8q + 6) P_2 + 6(q − 2) P_3 + 6 P_4`.
+(`C(q + 1, 2) = q(q + 1)/2` as in the chain.) -/
+theorem glied5 {M q : ℕ} (hq : 3 ≤ q) (B : Fin M → Fin (q + 1) → Fin q)
+    (hB : Function.Injective B) (e : ℕ) (hM : M = q ^ (q - 2) + e) :
+    ((Vset B).card : ℤ) ≤ (q : ℤ) ^ q * ((q : ℤ) - 1) - (q : ℤ) ^ 2 * e
+        + (q : ℤ) * Pd B 1 + 2 * Pd B 2 ∧
+    ((((q + 1).choose 2 : ℕ) : ℤ)) * ((q : ℤ) - 1) ^ 2 * ((q : ℤ) ^ (q - 2) + e)
+        - 2 * (q : ℤ) * ((q : ℤ) - 1) * Pd B 1 - 2 * (2 * (q : ℤ) - 3) * Pd B 2 - 6 * Pd B 3
+        ≤ ∑ w ∈ Vset B, (d2 B w : ℤ) ∧
+    ∑ w ∈ Vset B, (((d2 B w).choose 2 : ℕ) : ℤ) ≤ (q : ℤ) * ((q : ℤ) - 1) * ((q : ℤ) - 2) * Pd B 1
+        + (3 * (q : ℤ) ^ 2 - 8 * (q : ℤ) + 6) * Pd B 2 + 6 * ((q : ℤ) - 2) * Pd B 3
+        + 6 * Pd B 4 := by
+  classical
+  subst hM
+  have hq1 : (1 : ℤ) ≤ q := by exact_mod_cast (show 1 ≤ q by omega)
+  have hne : ∀ p ∈ Lemmas.pairs (q ^ (q - 2) + e), B p.1 ≠ B p.2 := by
+    intro p hp h
+    simp only [Lemmas.pairs, mem_filter, mem_univ, true_and] at hp
+    exact hp.ne (hB h)
+  refine ⟨?_, ?_, ?_⟩
+  · -- (I.8): complement of the union of the balls, Bonferroni
+    set Un := univ.biUnion fun i => Lemmas.ball1 (B i) with hUn
+    have hV : Vset B = univ \ Un := by
+      ext w
+      simp only [Vset, hUn, Lemmas.ball1, mem_filter, mem_univ, true_and, mem_sdiff,
+        mem_biUnion, not_exists]
+      constructor
+      · intro h i; have := h i; omega
+      · intro h i; have := h i; omega
+    have hcardV : ((Vset B).card : ℤ) = (q : ℤ) ^ (q + 1) - (Un.card : ℤ) := by
+      rw [hV, Finset.card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fun,
+        Fintype.card_fin, Fintype.card_fin]
+      have : Un.card ≤ q ^ (q + 1) := by
+        have := Finset.card_le_univ Un
+        rwa [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin] at this
+      push_cast [this]; ring
+    have hbon := Lemmas.bonferroni_int (fun i => Lemmas.ball1 (B i))
+    have hballs : (∑ i, ((Lemmas.ball1 (B i)).card : ℤ)) = ((q ^ (q - 2) + e : ℕ) : ℤ) * (q : ℤ) ^ 2 := by
+      have hs : ∀ i, (Lemmas.ball1 (B i)).card = q ^ 2 :=
+        fun i => (glied4_sizes (by omega) (B i)).1
+      simp_rw [hs]
+      simp
+    have hpairs : ∑ p ∈ Lemmas.pairs (q ^ (q - 2) + e), ((Lemmas.ball1 (B p.1) ∩ Lemmas.ball1 (B p.2)).card : ℤ)
+        = (q : ℤ) * Pd B 1 + 2 * Pd B 2 := by
+      have : ∑ p ∈ Lemmas.pairs (q ^ (q - 2) + e), (Lemmas.ball1 (B p.1) ∩ Lemmas.ball1 (B p.2)).card
+          = q * Pd B 1 + 2 * Pd B 2 := by
+        rw [Finset.sum_congr rfl (fun p hp => card_B1B1_eq _ _ (hne p hp)),
+          sum_pairs_eval hq B hB (gB1B1 q) (fun d hd => by unfold gB1B1; split_ifs <;> omega)]
+        simp [gB1B1]
+      exact_mod_cast this
+    rw [hballs, hpairs] at hbon
+    rw [hcardV]
+    have hp1 : (q : ℤ) ^ (q + 1) = (q : ℤ) ^ q * q := pow_succ _ _
+    have hp2 : (q : ℤ) ^ q = (q : ℤ) ^ (q - 2) * (q : ℤ) ^ 2 := by
+      rw [← pow_add]; congr 1; omega
+    push_cast at hbon
+    rw [hp1, hp2]
+    nlinarith
+  · -- (I.9)
+    set S : Fin (q ^ (q - 2) + e) → Finset (Fin (q + 1) → Fin q) := fun i => sph2 (B i) with hS
+    have hsum : ∑ w ∈ Vset B, (d2 B w : ℤ) = ∑ i, ((S i ∩ Vset B).card : ℤ) := by
+      have : ∑ w ∈ Vset B, d2 B w = ∑ i, (S i ∩ Vset B).card := by
+        unfold d2
+        simp_rw [Finset.card_filter]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [← Finset.card_filter]
+        congr 1; ext w; simp [hS, sph2, and_comm]
+      exact_mod_cast this
+    have hlow : ∀ i, (S i).card ≤ (S i ∩ Vset B).card +
+        ∑ j, (Lemmas.ball1 (B j) ∩ S i).card := by
+      intro i
+      have hsub : S i \ Vset B ⊆ univ.biUnion (fun j => Lemmas.ball1 (B j) ∩ S i) := by
+        intro w hw
+        simp only [mem_sdiff, Vset, mem_filter, mem_univ, true_and, not_forall, not_le] at hw
+        obtain ⟨hwS, j, hj⟩ := hw
+        simp only [mem_biUnion, mem_univ, true_and, mem_inter, Lemmas.ball1, mem_filter]
+        exact ⟨j, by omega, hwS⟩
+      have h1 := Finset.card_le_card hsub
+      have h2 := Finset.card_biUnion_le (s := univ) (t := fun j => Lemmas.ball1 (B j) ∩ S i)
+      have h3 := Finset.card_inter_add_card_sdiff (S i) (Vset B)
+      omega
+    have hsizes : ∀ i, (S i).card = (q + 1).choose 2 * (q - 1) ^ 2 :=
+      fun i => (glied4_sizes (by omega) (B i)).2
+    have hcross : ∑ i, ∑ j, (Lemmas.ball1 (B j) ∩ S i).card
+        = 2 * (q * (q - 1) * Pd B 1 + (2 * q - 3) * Pd B 2 + 3 * Pd B 3) := by
+      have hf : ∀ i j, (Lemmas.ball1 (B j) ∩ S i).card = gB1S2 q (hammingDist (B i) (B j)) := by
+        intro i j; rw [hS, card_B1S2_eq hq, hammingDist_comm]
+      simp_rw [hf]
+      rw [sum_ordered]
+      simp only [hammingDist_self]
+      simp_rw [hammingDist_comm (B _) (B _)]
+      have h0 : gB1S2 q 0 = 0 := by simp [gB1S2]
+      rw [h0, Finset.sum_const_zero, zero_add]
+      have : ∀ p ∈ Lemmas.pairs (q ^ (q - 2) + e), gB1S2 q (hammingDist (B p.1) (B p.2))
+          + gB1S2 q (hammingDist (B p.1) (B p.2)) = 2 * gB1S2 q (hammingDist (B p.1) (B p.2)) := by
+        intro p _; ring
+      rw [Finset.sum_congr rfl this, ← Finset.mul_sum,
+        sum_pairs_eval hq B hB (gB1S2 q) (fun d hd => by unfold gB1S2; split_ifs <;> omega)]
+      simp [gB1S2]
+    have hsumlow := Finset.sum_le_sum (s := (univ : Finset (Fin (q ^ (q - 2) + e)))) (fun i _ => hlow i)
+    rw [Finset.sum_add_distrib, hcross] at hsumlow
+    simp_rw [hsizes] at hsumlow
+    rw [Finset.sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at hsumlow
+    rw [hsum]
+    have hz : ((∑ i, (S i ∩ Vset B).card : ℕ) : ℤ) = ∑ i, ((S i ∩ Vset B).card : ℤ) := by
+      push_cast; rfl
+    rw [← hz]
+    have hcast := (Nat.cast_le (α := ℤ)).mpr hsumlow
+    have h2q : (((2 * q - 3 : ℕ)) : ℤ) = 2 * (q : ℤ) - 3 := by push_cast [show 3 ≤ 2 * q by omega]; ring
+    have hq1' : (((q - 1 : ℕ)) : ℤ) = (q : ℤ) - 1 := by push_cast [show 1 ≤ q by omega]; ring
+    push_cast at hcast
+    rw [h2q, hq1'] at hcast
+    linarith
+  · -- (I.10)
+    have hle : ∑ w ∈ Vset B, (d2 B w).choose 2 ≤ ∑ w, (d2 B w).choose 2 :=
+      Finset.sum_le_sum_of_subset (subset_univ _)
+    have hpairs : ∑ w, (d2 B w).choose 2
+        = ∑ p ∈ Lemmas.pairs (q ^ (q - 2) + e), (sph2 (B p.1) ∩ sph2 (B p.2)).card := by
+      have : ∀ w, (d2 B w).choose 2 = ∑ p ∈ Lemmas.pairs (q ^ (q - 2) + e),
+          (if hammingDist w (B p.1) = 2 ∧ hammingDist w (B p.2) = 2 then 1 else 0) := by
+        intro w
+        rw [d2, ← Lemmas.card_pairs_filter, Finset.card_filter]
+        refine Finset.sum_congr rfl (fun p _ => ?_)
+        simp
+      simp_rw [this]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun p _ => ?_)
+      rw [← Finset.card_filter]
+      congr 1; ext w; simp [sph2]
+    have heval : ∑ p ∈ Lemmas.pairs (q ^ (q - 2) + e), (sph2 (B p.1) ∩ sph2 (B p.2)).card
+        = q * (q - 1) * (q - 2) * Pd B 1 + (3 * q ^ 2 - 8 * q + 6) * Pd B 2
+          + 6 * (q - 2) * Pd B 3 + 6 * Pd B 4 := by
+      rw [Finset.sum_congr rfl (fun p hp => card_S2S2_eq hq _ _ (hne p hp)),
+        sum_pairs_eval hq B hB (gS2S2 q) (fun d hd => by unfold gS2S2; split_ifs <;> omega)]
+      simp [gS2S2]
+    have htot := hle.trans (le_of_eq (hpairs.trans heval))
+    have hcast := (Nat.cast_le (α := ℤ)).mpr htot
+    have h3 : (((3 * q ^ 2 - 8 * q : ℕ)) : ℤ) = 3 * (q : ℤ) ^ 2 - 8 * q := by
+      have : 8 * q ≤ 3 * q ^ 2 := by nlinarith
+      push_cast [this]; ring
+    have hq1' : (((q - 1 : ℕ)) : ℤ) = (q : ℤ) - 1 := by push_cast [show 1 ≤ q by omega]; ring
+    have hq2' : (((q - 2 : ℕ)) : ℤ) = (q : ℤ) - 2 := by push_cast [show 2 ≤ q by omega]; ring
+    push_cast at hcast
+    rw [h3, hq1', hq2'] at hcast
+    exact_mod_cast hcast
+
+/-! ### Glied 7 assembled: the hole bound for distinct rows -/
+
+/-- **Glied 7**, (I.13) for the cut: for a `CA(M; n − 3, n, q)` with distinct rows, `n = q + 1`,
+odd `q ≥ 3` and `M = q^(q−2) + e`: `H_2 ≤ F(e)`. Glieder 3 to 6 are put into `glied7`. -/
+theorem glied7_holes {M q : ℕ} (hq : 3 ≤ q) (hodd : Odd q) (B : Fin M → Fin (q + 1) → Fin q)
+    (hB : Function.Injective B) (hCA : Can464.IsCoveringArray M (q + 1 - 3) (q + 1) q B)
+    (e : ℕ) (hM : M = q ^ (q - 2) + e) :
+    (H2 B : ℤ) ≤ Fb3 q e := by
+  obtain ⟨g11, g11b, g12, g12b⟩ := glied6 hq B hB hCA e hM
+  obtain ⟨g8, g9, g10⟩ := glied5 hq B hB e hM
+  have g3 := glied3 q hq hodd (Vset B) (d2 B)
+  rw [← H2_eq] at g3
+  have c11 := congrArg (Nat.cast : ℕ → ℤ) g11
+  have c11b := (Nat.cast_le (α := ℤ)).mpr g11b
+  have c12 := congrArg (Nat.cast : ℕ → ℤ) g12
+  have c12b := (Nat.cast_le (α := ℤ)).mpr g12b
+  push_cast [Nat.cast_sub (show 1 ≤ q by omega), Nat.cast_sub (show 2 ≤ q by omega)] at c11 c11b c12 c12b
+  exact glied7 q hq e (H2 B) (Vset B).card (∑ w ∈ Vset B, (d2 B w : ℤ))
+    (∑ w ∈ Vset B, (((d2 B w).choose 2 : ℕ) : ℤ)) (Pd B 1) (Pd B 2) (Pd B 3) (Pd B 4)
+    (Q2 B) (Q3 B) (by positivity) (by positivity) g3 g8 g9 g10 c11 c11b c12 c12b
+
+/-! ### Glied 8: repeated rows in the cut -/
+
+/-- `H_2` depends only on the set of row words. -/
+theorem H2_range {M M' n q : ℕ} (A : Fin M → Fin n → Fin q) (B : Fin M' → Fin n → Fin q)
+    (h : Set.range B = Set.range A) : H2 B = H2 A := by
+  unfold H2
+  congr 1; ext w
+  simp only [mem_filter, mem_univ, true_and]
+  constructor
+  · intro hw i
+    obtain ⟨j, hj⟩ : A i ∈ Set.range B := h ▸ ⟨i, rfl⟩
+    rw [← hj]; exact hw j
+  · intro hw j
+    obtain ⟨i, hi⟩ : B j ∈ Set.range A := h ▸ ⟨j, rfl⟩
+    rw [← hi]; exact hw i
+
+/-- `F` is monotone on `e ≥ 0` (second part of Glied 7). -/
+theorem Fb3_mono (q : ℕ) (hq : 3 ≤ q) (e e' : ℤ) (h0 : 0 ≤ e') (hle : e' ≤ e) :
+    Fb3 q e' ≤ Fb3 q e :=
+  B2.mono_of_step (fun x hx => by have := (glied7_step q hq x hx).2; linarith) e e' h0 hle
+
+/-- **Glied 8.** Also with repeated rows in the cut, `H_2 ≤ F(e)` for a `CA(M; n − 3, n, q)`,
+`n = q + 1`, odd `q ≥ 3`, `M = q^(q−2) + e`. -/
+theorem glied8 {M q : ℕ} (hq : 3 ≤ q) (hodd : Odd q) (B : Fin M → Fin (q + 1) → Fin q)
+    (hCA : Can464.IsCoveringArray M (q + 1 - 3) (q + 1) q B) (e : ℕ) (hM : M = q ^ (q - 2) + e) :
+    (H2 B : ℤ) ≤ Fb3 q e := by
+  obtain ⟨M', B', hinj, hrange, hle, hCA'⟩ := B2.glied3_dedup B hCA
+  rw [← H2_range B B' hrange]
+  obtain ⟨T, -, hT⟩ := (univ : Finset (Fin (q + 1))).exists_subset_card_eq (n := q + 1 - 3)
+    (by simp only [card_univ, Fintype.card_fin]; omega)
+  have hM' := (B2.glied1 B' hCA' T hT).2.2.2
+  rw [show q + 1 - 3 = q - 2 by omega] at hM'
+  obtain ⟨e', he'⟩ : ∃ e', M' = q ^ (q - 2) + e' := ⟨M' - q ^ (q - 2), by omega⟩
+  have h1 := glied7_holes hq hodd B' hinj hCA' e' he'
+  refine h1.trans (Fb3_mono q hq e e' (by positivity) ?_)
+  have : e' ≤ e := by omega
+  exact_mod_cast this
+
 end Can464.B3
