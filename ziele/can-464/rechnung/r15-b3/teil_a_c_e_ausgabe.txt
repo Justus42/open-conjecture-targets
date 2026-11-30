@@ -1,0 +1,18 @@
+== (a) arithmetic of (B3)
+  q=3: RHS=6, x0=2, L(x0-1)=5, L(x0)=10, bound q^t+x0=11
+  q=5: RHS=500, x0=15, L(x0-1)=398, L(x0)=678, bound q^t+x0=640
+  q=7: RHS=100842, x0=203, L(x0-1)=98386, L(x0)=105183, bound q^t+x0=117852
+  L strictly increasing on 0..20000 for q=3,5,7,9
+== Link 4: sphere sizes and intersections by enumeration
+  q=3: |B1|=9, |S2|=24, table matches claim: True
+  q=4: |B1|=16, |S2|=90, table matches claim: True
+  q=5: |B1|=25, |S2|=240, table matches claim: True
+  q=7: |B1|=49, |S2|=1008, table matches claim: True
+== (c) q=5, e=0: real OA(125;3,6,5) (doubly-extended RS [6,3,4]_5) as the cut
+  data: {'M': 125, 'e': 0, 'H2': 0, 'V': 12500, 'S1': 30000, 'S2': 22500, 'P': {1: 0, 2: 0, 3: 0, 4: 3750, 5: 1500, 6: 2500}, 'Q3': 0, 'Q2': 0, 'rhs7': '0', 'b8': 12500, 'b9': '30000', 'b10': 22500, 'i14': '0', 'F': 0, 'd2_values': [2, 3], 'pointwise_bad': []}
+  links: {'I6_pointwise': True, 'I7': True, 'I8': True, 'I9': True, 'I10': True, 'I11_eq': True, 'I11_Q3': True, 'I12_eq': True, 'I12_Q2': True, 'I14': True, 'I13_F': True}
+  exactness at e=0: V==b8 True  S1==b9 True  S2==b10 True  P4==C(6,4)*25*10 True
+== (e) negative control: q=4 (even), m=(q-1)/2=3/2 not integral; OA(64;3,6,4), every cut (column c, symbol a)
+  failing links ('I6_pointwise', 'I7', 'I14', 'I13_F'): 24 cuts; example (c,a,H2,d2-values,pointwise-bad d,rhs(I.7),F(e)) = (0, 0, 48, [0, 2], [2], '0', 0)
+  same OA with integral shift m=2 (no claim of B3, only to show I.6/I.7 then hold):
+   I6 True  I7 True  rhs(I.7)= 48  H2= 48

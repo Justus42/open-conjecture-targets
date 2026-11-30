@@ -1,0 +1,5 @@
+e=0 M=3 sets=8 F(e)=0 maxH2=0 tight(H2==F)=8 max H2/F=0.0000 violations: I6=0 I7=0 I8=0 I9=0 I10=0 I11eq=0 I11Q3=0 I12eq=0 I12Q2=0 I14=0 I13F=0
+e=1 M=4 sets=3440 F(e)=9 maxH2=4 tight(H2==F)=0 max H2/F=0.4444 violations: I6=0 I7=0 I8=0 I9=0 I10=0 I11eq=0 I11Q3=0 I12eq=0 I12Q2=0 I14=0 I13F=0
+e=2 M=5 sets=251800 F(e)=48 maxH2=6 tight(H2==F)=0 max H2/F=0.1250 violations: I6=0 I7=0 I8=0 I9=0 I10=0 I11eq=0 I11Q3=0 I12eq=0 I12Q2=0 I14=0 I13F=0
+e=3 M=6 sets=7981408 F(e)=117 maxH2=9 tight(H2==F)=0 max H2/F=0.0769 violations: I6=0 I7=0 I8=0 I9=0 I10=0 I11eq=0 I11Q3=0 I12eq=0 I12Q2=0 I14=0 I13F=0
+e=4 M=7 sets=153291992 F(e)=216 maxH2=12 tight(H2==F)=0 max H2/F=0.0556 violations: I6=0 I7=0 I8=0 I9=0 I10=0 I11eq=0 I11Q3=0 I12eq=0 I12Q2=0 I14=0 I13F=0
