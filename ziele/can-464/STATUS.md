@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 29.11.2026 (Runde 5, Stufe 3, Lean-Hilfssätze). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 30.11.2026 (Runde 7, Stufe 2, Runde 2 von 6: B2). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). Budget Stufe 3: 4 Runden
   (4, 5, 7, 8); Runde 6 ist Lesesitzung für Stufe 2. Stufe 1 beendet (2 von 2 Runden).
@@ -24,7 +24,12 @@ Zuletzt geändert: 29.11.2026 (Runde 5, Stufe 3, Lean-Hilfssätze). Fassung nach
   `56a0058`, Cache `https://cache.mathlib.org/mathlib4-master`. `sorry` nur Challenge Z. 50, 60, 65; Axiome aller
   22 neuen Sätze: `propext`, `Classical.choice`, `Quot.sound`. Lauf 4 rot (`native_decide`-Sperre traf Kommentare;
   behoben durch Einmischen von PR #27 und Umformulieren). Kein Prüfer für die Hilfssätze. Schluss (10–16) offen.
-- **Nächster Schritt:** Bericht an Justus. Runde 6 (Lesesitzung) nur auf Go von Justus.
+- **Runde 7 (Stufe 2, Runde 2 von 6; Entscheidung Justus 30.11.2026):** Stand-Wache ohne Fund (`versuche/r7-01-stand-wache.md`).
+  Entwurf B2 (Fremdmodell als Autor, Abweichung von Protokoll 5.6, entschieden von Justus) unverändert übernommen:
+  `behauptungen/b2-symbolschnitt-t-t2-q.md` @ `297e032`, SHA-256 `220a5a5e…1e64` (PR #33). Prüfer D: alle Glieder 0–14 gelten
+  (`pruefvermerke/pd-b2.md`, PR #34, Commit `6c7bb55`). Glied-Kontrolle 1–11 ohne Verstoß, Glieder 12–14 gleich Programm 2 aus R6
+  (`versuche/r7-03-glied-kontrolle.md`). Runden 7 und 8 der Stufe 3 (Lean-Schluss für 264) bleiben aufgespart.
+- **Nächster Schritt:** Bericht an Justus. Weitere Runde nur auf Go von Justus.
 - **Vormerkung Runde 8** (Punkt 6): Workflow soll bei `sorry` und bei Axiomen außer `propext`,
   `Classical.choice`, `Quot.sound` fehlschlagen.
 
@@ -39,6 +44,7 @@ Zuletzt geändert: 29.11.2026 (Runde 5, Stufe 3, Lean-Hilfssätze). Fassung nach
 | 29.11.2026, 21:45–21:48 UTC (R4-01, allein und zuerst, Commit `c9bc9e7`) | ca-tools `main @ f5af2d9` unverändert, Positivkontrolle 257 / 3126 bestanden; neuer PR-Kopf nur #113 (nur `submissions/`, keine dieser Zellen); covering-arrays-theory `@ 5821cff` nur obere Schranken; arXiv (Positivkontrolle 2510.17596) und 4 Websuchen ohne Neues; fremdes Lean-Repo `florath/covering-codes-lean` betrifft Überdeckungscodes, nicht CA. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
 | 29.11.2026, 22:37–22:39 UTC (R5-01, allein und zuerst, Commit `9111db2`) | ca-tools `main @ 6e43245` **neu** (ein Commit, Einreichung `smolen-2026-11-cyclo-2`, `t = 3, 4`); `lower_bounds.csv` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250 unverändert; PR-Köpfe wie R4; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596) und 3 Websuchen ohne Neues. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
 | 29.11.2026, 23:07–23:11 UTC (R6-01, allein und zuerst, Commits `73b362a`, `4649d81`) | ca-tools `main @ 6e43245` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250; PR-Köpfe #106–#113 wie R5; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596, 1111.0587) ohne Neues; `2611.05433` ohne Bezug (Kanten-Turánzahl im `k`-ären Torus). Zusätzlich gesucht: Ungleichungen (1)/(2) der Ideenanfrage (`versuche/openrouter/`) unter „surjective codes“, „partition matrices“, besetzte Geraden: nicht gefunden (Belegart Suche). 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs; `combinatorics.org`, `uni-rostock.de` (Haas–Schlage-Puchta, „Codes via Partitions“) gesperrt, ungelesen. FQ 28-2 und Johnson–Entringer erst gesperrt, nach Upload gelesen (`versuche/r6-02-lesen.md`) |
+| 30.11.2026, 00:33–00:37 UTC (R7-01, allein und zuerst, Commit `a2cfbf2`) | ca-tools `main @ 7b924c6` **neu** (11 Merges, nur `submissions/` und Website), `table/` und `tools/lower_bounds.py` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596) und 2 Websuchen ohne Neues. EJC 16 R133 (Haas–Halupczok–Schlage-Puchta) und „Codes via Partitions“ (Haas–Schlage-Puchta–Quistorff) nach Upload ganz gelesen: nur Überdeckungscodes mit großem Radius. (1), (2), Zählung besetzter Geraden, 264, 278 nicht gefunden | Palomar, Text von Issues/PRs |
 
 ## Aussagen
 
@@ -47,11 +53,15 @@ Zuletzt geändert: 29.11.2026 (Runde 5, Stufe 3, Lean-Hilfssätze). Fassung nach
 | A1 | `CAN(4, 6, 4) >= 264` | behauptet | Herleitung; Prosa-Kette von Prüfer A bestätigt (`pruefvermerke/pa-b1.md`), Zahlen von Prüfer B wiederholt (`pruefvermerke/pb-zahlen.md`); kein Lean, daher nicht „geprüft“ | `behauptungen/b1-zaehlschranke-t-t2-q.md`, Folgerung 2 |
 | A2 | `CAN(5, 7, 5) >= 3150` | behauptet | wie A1 | ebenda, Folgerung 3 |
 | A3 | allgemeine Fassung für `CAN(t, t + 2, q)`, nichttrivial für `t >= q` | behauptet | wie A1 | ebenda, Satz und Folgerung 1 |
+| A4 | `CAN(4, 6, 4) >= 278` | behauptet | Herleitung; Prosa-Kette B2 von Prüfer D bestätigt (`pruefvermerke/pd-b2.md`, PR #34); Glied-Kontrolle 1–11 Belegart Suche; Zahlen in zwei Programmen (R6-P2, Prüfer D); kein Lean, daher nicht „geprüft“ | `behauptungen/b2-symbolschnitt-t-t2-q.md` @ `297e032`, Glied 12 |
+| A5 | `CAN(5, 7, 5) >= 3295` | behauptet | wie A4 | ebenda, Glied 13 |
+| A6 | allgemeine Fassung (1) für `CAN(t, t + 2, q)`, `t >= q >= 2` | behauptet | wie A4 | ebenda, Satz B2 |
 
 Kontrollen der Runde 2 (vom Autor der Kette selbst, keine Prüfung): Programm 1 an 124 Zellen von ca-tools
 und 39 Literaturwerten nie über dem wahren Wert; Glied-Kontrolle an 5 optimalen Arrays und dem 340er:
 alle Glieder gelten (`rechnung/ERGEBNIS-R2.md`). Programm 2 aus getrennter Sitzung: `r2-p2/`.
-Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). Geprüfter Stand der Kette:
+Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). A4–A6 „behauptet“ seit 30.11.2026 (Entscheidung
+Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst als belegt, wenn PR #33 und #34 gemergt sind. Geprüfter Stand der Kette:
 `main @ be1a586`. Gilt erst als belegt, wenn PR #19 und #20 gemergt sind.
 
 ## Korrekturen
@@ -87,3 +97,7 @@ Status „behauptet“ seit 29.11.2026 (Entscheidung Justus, Runde 3, Punkt 5). 
 | 5, Sitzung Hilfssätze | 0 | 22:37 UTC bis Commit dieses Eintrags (Commits `9111db2` 22:39, `1b2862a` 22:46, `c2f5db9` 22:47 UTC; Läufe 4 und 5, je etwa 2 Minuten) | 0 |
 | zwischen 5 und 6, Begleit-Chat | 0 | 29.11.2026, 23:46–23:52 MEZ (Batch) | 1 (GPT 6.2 Astra über OpenRouter, Ideenanfrage, 0,29 US-$; `versuche/openrouter/r5-astra-ideen-auftrag.md`), dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402 Monatslimit; Abbruch nach 230 s, Berechnung unbekannt). Abweichung von Protokoll 5.6, von Justus entschieden |
 | 6, Sitzung Stand-Wache, Lesen, Programm 1 | 0 | 23:07 UTC bis Commit dieses Eintrags (Commits `73b362a` 23:11, `4649d81` 23:11 UTC, Läufe 23:15–23:36 UTC) | 0 |
+| zwischen 6 und 7, Begleit-Chat | 0 | 30.11.2026, 00:58–01:11 MEZ (Batch) | 1 (GPT 6.2 Astra über OpenRouter, Entwurf B2, 0,21 US-$; `versuche/openrouter/r6-astra-b2-entwurf.md`). Abweichung von Protokoll 5.6, von Justus entschieden |
+| 7, Sitzung Stand-Wache, Übernahme, Glied-Kontrolle, Status | 0 | 00:33 UTC bis Commit dieses Eintrags (Commits `a2cfbf2` 00:37:12, `297e032` 00:37:38 UTC; Läufe 00:40–Ende siehe `versuche/r7-03-glied-kontrolle.md`) | 0 |
+| 7, Prüfer D (eigene Sitzung) | 0 | Läufe 00:40:50–00:41:08 UTC, Commit `6c7bb55` 00:42:17 UTC (eigene Angaben in `pd-b2.md`) | 0 |
+| Fremdmodell-Anfragen gesamt bis Runde 7 | — | — | 3 abgerechnet: GPT 6.2 Sol 0,03 US-$; GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,53 US-$); dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402; Abbruch nach 230 s, Berechnung unbekannt) |
