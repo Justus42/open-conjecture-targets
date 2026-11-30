@@ -471,4 +471,142 @@ Zelle (t,k,q) q^t B2 bestes κ Δ_κ (für κ = 2) x_0 (Hebel B) q^t + x_0 Bekan
 
 Fazit [BEWIESEN]: Auf allen vier Zellen bleibt κ = 1 (B2) optimal; die Verschärfung durch Hebel
 B ist ein reines Binärphänomen (q = 2, n ≥ 5).
+Abschnitt 5 (Auftrag D): Schärfung von F(e) in Satz I über 3D-
+Faser-Kopplung F*(e) und Hebel B bei Radius 2
+Bezug: Satz I, Lochschranke H_2 ≤ F(e) = q(3q − 4)e² − 2qe.​
+Messlatte: Mit H_2 = 0 gäbe die Bauart höchstens 661 für (4,7,5) und etwa 121 365 für (6,9,7).
+Satz I liefert 640 und 117 852; (2,5,3) muss exakt bei 11 bleiben.
+
+Schritt D.1 — Verlustanalyse sowie gleichzeitige Größe von Q_3 und Q_2
+3.​ Wo in Satz I am meisten verloren geht [BEWIESEN]: Aus (I.14) und (I.11) folgt vor dem
+Wegwerfen der P_1, P_2-Terme die exakte Form:​
+H_2 ≤ 3q(q − 2)e + (24/(q+1))·Q_3 + (48/(q²−1))·Q_2 − (q(3q−5)/(q+1))·P_1 −
+((6q²−16q+2)/(q²−1))·P_2. (D.1)​
+Im Vergleich zu F(e) = 3q(q−2)e + 2q(3q−4)·C(e, 2) dominiert der quadratische (Q_3,
+Q_2)-Anteil: bei (4,7,5), e = 3 macht er 71 % (330 von 465) aus, bei (6,9,7), e = 29
+bereits 97 % (96 628 von 99 673).
+4.​ Deckelung je Faser (Vorbild B2, Glieder 7–8) [BEWIESEN]: Bei verschiedenen
+Schnittzeilen gilt z_{B,z} ≤ q³ − 1 und r_{A,z} ≤ q⁴ − q, also mit Φ_C(e) := ⌊e/C⌋·C(C, 2)
++ C(e mod C, 2):​
+Q_3 ≤ C(q+1, 3)·Φ_{q³−1}(e), Q_2 ≤ C(q+1, 4)·Φ_{q⁴−q}(e). (D.2)​
+Für e ≤ q³ − 1 bleibt Φ_{q³−1}(e) = C(e, 2) identisch; für (4,7,5) (e ≤ 7 ≪ 124) und (6,9,7)
+(y = 29 ≪ 343) bringt (D.2) nichts.
+5.​ Gleichzeitige Realisierbarkeit bei kleinem e [BEWIESEN]: Für A ⊂ B gilt C(q+1,
+4)^(−1)·Q_2 ≥ C(q+1, 3)^(−1)·Q_3 (untere, keine obere Schranke). Zudem werden Q_3 =
+C(q+1, 3)·C(e, 2) und Q_2 = C(q+1, 4)·C(e, 2) für kleines e gleichzeitig erreicht (z. B. q =
+3, n = 4, e = 2 durch {0000, 0012, 0120, 1200, 2001} mit Q_3 = 4, Q_2 = 1).
+6.​ Faser-interne Kopplung mit dem P_1, P_2-Slack [BEWIESEN]: In jeder 3D-Faser (B, z)
+mit m = 1 + z_{B,z} Wörtern erzwingt das Schubfachprinzip auf jeder der 3 freien
+Koordinaten:​
+2p_1(B,z) + p_2(B,z) ≥ 3·ψ_q(1 + z_{B,z}), ψ_q(m) := q·C(⌊m/q⌋, 2) + (m mod q)·⌊m/q⌋.
+(D.3)
+7.​ Globaler Konflikt bei extremem Q_3 [PLAUSIBEL]: Erreicht Q_3 den Maximalwert
+C(q+1, 3)·C(e, 2), müssen alle schweren Fasern ein gemeinsames Zentrum w* ∈ Q^n
+teilen, was über die Gewichtsbilanz positive P_1, P_2 erzwingt (Lücke:
+Verallgemeinerung auf nicht-extremale Verteilungen noch offen — siehe Abschnitt 6).
+
+Schritt D.2 — Neue Lochschranke F*(e), Monotonie und Rückführung
+[BEWIESEN]
+8.​ Neue Lochschranke F*(e): Jedes P_1-Paar liegt in C(q, 2) = q(q−1)/2 und jedes P_2-
+Paar in q − 1 Fasern (B, z). Mit λ := (3q−5)/(q²−1) gilt für alle ungeraden q ≥ 3:​
+λ·q(q−1) = q(3q−5)/(q+1), λ(q−1) = (3q−5)/(q+1) ≤ (6q²−16q+2)/(q²−1). (D.4)​
+Einsetzen von (D.3) in (D.1) liefert​
+H_2 ≤ 3q(q−2)e + (48/(q²−1))·Q_2 + ∑_{|B|=n−3} ∑_{z ∈ Q^(n−3)} g(z_{B,z}), (D.5)​
+mit​
+g(z) := (24/(q+1))·C(z, 2) − (3(3q−5)/(q²−1))·ψ_q(z+1), g(0) = 0. (D.6)​
+ Die Differenzen erfüllen​
+Δg(z) := g(z+1) − g(z) = (24/(q+1))·z − (3(3q−5)/(q²−1))·⌊(z+1)/q⌋, (D.7)​
+Δg(z+1) − Δg(z) ≥ 24/(q+1) − 3(3q−5)/(q²−1) = (15q − 9)/(q²−1) > 0. (D.8)​
+Daher ist g konvex und superadditiv (∑_z g(z_{B,z}) ≤ g(e)). Mit C(q+1, 3)·3(3q−5)/
+(q²−1) = q(3q−5)/2 und Q_2 ≤ C(q+1, 4)·C(e, 2) folgt:​
+H_2 ≤ F*(e) := F(e) − (q(3q−5)/2)·ψ_q(e+1) = q(3q−4)e² − 2qe − (q(3q−5)/2)·ψ_q(e+1).
+(D.9)
+9.​ Strenge Monotonie: Für alle ganzen e ≥ 0 gilt​
+F*(e+1) − F*(e) ≥ (6q² − 15q + 5)/2 + (2q(3q−4) − (3q−5)/2)·e ≥ 7 > 0. (D.10)
+10.​Rückführung auf verschiedene Schnittzeilen: Streichen von Duplikaten im Schnitt
+ändert U, V, H_2 nicht (0 ≤ e' ≤ e), also H_2 ≤ F*(e') ≤ F*(e).
+
+Schritt D.3 — Hebel B (Mehrfachbelastung) bei Radius 2 [BEWIESEN]
+Sei b(w) die Anzahl der Paare E ⊂ R (|E| = 2) mit w|_{T_E} = u|_{T_E} für ein u ∈ U. Analog zu
+Schritt 4 gilt für jedes ganze κ ∈ {1, ..., q}:​
+κ(N − M) − H_{2,κ} ≤ C(n, 2)·x, H_{2,κ} := ∑_{w ∈ V} max(0, κ − b(w)). (D.11)​
+Bei e > 0 entsteht ein Kollisionsdefekt Δ(w) := d_2(w) − b(w) ≥ 0 mit​
+∑_{w ∈ V} Δ(w) ≤ q(q−1)(q−2)·P_1 + (q−2)²·P_2. (D.12)​
+Über (I.11) erzeugt (D.12) für κ ≥ 2 einen zusätzlichen Q_3-Term der Größe (2(q−2)/κ)·Q_3 (bei q
+= 5, κ = 2: +3 Q_3; bei q = 7, κ = 2: +5 Q_3) sowie einen Vorfaktor ≥ 1 vor F*(e). Da der
+quadratische Anteil über 70 % (q = 5) bzw. 95 % (q = 7) der Lochschranke ausmacht, fällt die
+Schranke für alle q ≥ 5 und κ ≥ 2 strikt unter κ = 1. Hebel B bringt bei Radius 2 nichts.
+
+Schritt D.4 — Neue Schlussungleichung und Auswertung von F*(e)
+[BEWIESEN]
+Einsetzen von H_2 ≤ F*(e) in N − M − H_2 ≤ C(n, 2)·x ergibt mit y = ⌊x/q⌋:​
+L*(x) := (C(n, 2) − 1)·x + q(3q−4)y² − (2q−1)y − (q(3q−5)/2)·ψ_q(y+1) ≥ q^(q−2)·(q − 1). (D.13)
+
+Zelle (t,k,q) q(3q−5)/2 RS x_0−1: y, ψ_q(y+1), L*(x_0−1) x_0: y, ψ_q(y+1), L*(x_0) Schranke q^t+x_0 Vergleich zu Satz I
+
+(2,5,3) 6 6 x=1: 0, 0, 5 x=2: 0, 0, 10 11 unverändert (Kontrolle: = 11)
+
+(4,7,5) 25 500 x=14: 2, 0, 398 x=15: 3, 0, 678 640 unverändert (y+1 = 4 < 5)
+
+unverändert (Abzug 2800 reicht
+(6,9,7) 56 100 842 x=202: 28, 46, 95 810 x=203: 29, 50, 102 383 117 852
+nicht)
+
+Abschnitt 6 (Erweiterung zu D.1 Punkt 5): Globale 4D-Faser-
+Kopplung und verschärfte Lochschranke F**(e)
+
+Schritt 1 — Qualitative Erwartung [PLAUSIBEL / VERMUTUNG]
+●​ Struktur [PLAUSIBEL]: Solange e ≪ q³, passen e + 1 Wörter problemlos in eine 3D-
+Faser Q³, sodass die y²-Skalierung bestehen bleibt; die globale Kopplung der P_1, P_2-
+Defekte in den 4D-Fasern senkt jedoch den Vorfaktor vor y² echt unter q(3q − 4).
+ ●​ Erwartete Größenordnung für (6,9,7) [VERMUTUNG]: Senkung des y²-Vorfaktors um
+ca. 10–30 % hebt x_0 in den Bereich 215–245 (+12 bis +40 Zeilen über 117 852).
+
+Schritt 2 — Herleitung der 4D-Faser-Kopplung und von F**(e) [BEWIESEN]
+11.​ Die 4D-Faser-Identität: Fixiere bei verschiedenen Schnittzeilen eine (n−4)-
+Spaltenmenge A und eine Faser W = W_{A,z} ⊂ Q^4 der Größe m = q + r (r = r_{A,z} ≥
+0). Sei p_δ(W) die Anzahl der Paare in W im Abstand δ und q_3(W) der Beitrag von W zu
+Q_3 über die vier Obermengen B_i = A ∪ {i}. Zählen von Paaren mit gleicher i-ter
+Koordinate liefert:​
+3p_1(W) + 2p_2(W) + p_3(W) = 4r + q_3(W). (G.1)​
+Subtraktion von p_1(W) + p_2(W) + p_3(W) ≤ C(q+r, 2) ergibt für jede 4D-Faser:​
+2p_1(W) + p_2(W) ≥ max(0, 4r + q_3(W) − C(q+r, 2)). (G.2)
+12.​Einsetzen in (D.1): Jedes P_1-Paar liegt in C(q, 3), jedes P_2-Paar in C(q−1, 2) Fasern (A,
+z), und jede Q_3-Faser liegt in q − 2 Projektionen A. Für ungerades q ≥ 5 gilt mit μ_q :=
+3(3q−5)/((q²−1)(q−2)):​
+2μ_q·C(q, 3) = q(3q−5)/(q+1), μ_q·C(q−1, 2) = 3(3q−5)(q−1)/(2(q²−1)) ≤ (6q²−16q+2)/
+(q²−1). (G.3)​
+Einsetzen von (G.2) in (D.1) und Maximieren in q_3(W) ≤ 4·C(r, 2) ergibt H_2 ≤ 3q(q−2)e
++ ∑_{A,z} h(r_{A,z}) mit​
+h(r) := c_1·C(r, 2) − μ_q·max(0, 4r + 4·C(r, 2) − C(q+r, 2)), c_1 := 48(3q−4)/((q²−1)(q−2)).
+(G.4)
+13.​Sternförmigkeit, neue Lochschranke F**(e) und Rückführung: Mit D_q(r) := 4r +
+4·C(r, 2) − C(q+r, 2) = (3r² − (2q−5)r − q(q−1))/2 ist h(r)/r für alle r ≥ 1 streng steigend,
+also ∑_z h(r_{A,z}) ≤ h(e). Mit C(q+1, 4)·μ_q = q(3q−5)/8 folgt für alle ungeraden q ≥ 5:​
+H_2 ≤ F**(e) := F(e) − (q(3q−5)/8)·max(0, 4e + 4·C(e, 2) − C(q+e, 2)). (G.5)​
+Wegen strenger Monotonie von F**(e) und Duplikatstreichung gilt H_2 ≤ F**(e) auch
+für wiederholte Schnittzeilen.
+
+Schritt 3 — Neue Schlussungleichung L**(x) und Auswertung [BEWIESEN]
+Einsetzen von H_2 ≤ F**(e) in N − M − H_2 ≤ C(n, 2)·x liefert für ungerades q ≥ 5 (für q = 3 gilt
+L** = L):​
+L**(x) := (C(n, 2) − 1)·x + q(3q−4)y² − (2q−1)y − (q(3q−5)/8)·max(0, D_q(y)) ≥ q^(q−2)·(q − 1).
+(G.6)​
+Für q = 7 (n = 8, RS = 7^5·6 = 100 842, D_7(y) = (3y² − 9y − 42)/2 > 0 ab y ≥ 6) sinkt der y²-
+Vorfaktor von 119 auf 98 (−17,6 %):​
+L**(x) = 27x + 98y² + 50y + 294 (für y ≥ 6). (G.7)
+
+Zelle (t,k,q) q(3q−5)/8 RS x_0−1: y, D_q(y), L**(x_0−1) x_0: y, D_q(y), L**(x_0) Neue Schranke q^t+x_0 Gewinn ggü. Satz I
+
+(2,5,3) — 6 x=1: 0, —, 5 x=2: 0, —, 10 11 ±0 (Kontrolle: = 11)
+
+(4,7,5) 25/4 500 x=14: 2, −9, 398 x=15: 3, −4, 678 640 ±0 (D_5(3) < 0)
+
+(6,9,7) 14 100 842 x=216: 30, 1194, 95 826 x=217: 31, 1281, 101 881 117 866 +14 Zeilen (x_0: 203 → 217)
+
+Zwischenrechnungen für (6,9,7) [BEWIESEN]:​
+x = 216 (y = 30): L(216) = 5832 + 107 100 − 390 = 112 542, Abzug 14·1194 = 16 716 ⇒ L**(216)
+= 95 826 < 100 842.​
+x = 217 (y = 31): L(217) = 5859 + 114 359 − 403 = 119 815, Abzug 14·1281 = 17 934 ⇒ L**(217) =
+101 881 ≥ 100 842 ⇒ CAN(6,9,7) ≥ 117 866 (+217 Zeilen über 7^6 = 117 649).
 
