@@ -2,14 +2,11 @@
 Scaffold for the prose chain B2 (round 8 of stage 3).
 
 Source: `ziele/can-464/behauptungen/b2-symbolschnitt-t-t2-q.md` (version 2). One Lean statement
-per Glied 1 to 11 (some Glieder have several parts), with the proof left open (`sorry`), so that
-later rounds only fill in proofs. Round 9 filled in the proofs of Glieder 1 to 3 (with the helper
-lemmas `choose_two_mul_two`, `pfun_succ_sub_le`, `ediv_succ`, `mono_of_step`); round 10 filled in
-the proofs of Glieder 4 to 8 (helper lemmas in the section before Glied 4, and `glied8_inj`, Glied 8
-for distinct rows); round 11 filled in the proofs of Glieder 9 to 11 (helper lemmas in the
-section before Glied 9). The statements are unchanged. The theorem `b2_bound_of_glieder` at the end shows that Glied 1
-and Glied 11 together give the statement `Can464.b2_bound` of `Challenge.lean`; its own proof is
-complete, it only uses the open Glieder.
+per Glied 1 to 11 (some Glieder have several parts). Round 8 left all proofs open; round 9 proved
+Glieder 1 to 3, round 10 Glieder 4 to 8, round 11 Glieder 9 to 11. Helper lemmas stand in their
+own sections before the Glieder that use them; `glied8_inj` is Glied 8 for distinct rows. The
+statements are unchanged since round 8. The theorem `b2_bound_of_glieder` at the end shows that
+Glied 1 and Glied 11 together give the statement `Can464.b2_bound` of `Challenge.lean`.
 
 Conventions as in `Challenge.lean`: rows are indexed (`Fin N`), repeated rows are allowed unless a
 statement assumes `Function.Injective`, all inequalities are over `ℤ`.
