@@ -1,0 +1,474 @@
+Gesamtdokument: Prüfung von B2,
+Verschärfungshebel A–D und Radius-2-
+Beweiskette für k = t + 3
+Stand: 30.11.2026​
+Bezug: Behauptung B2 (b2-symbolschnitt-t-t2-q.md, Fassung 2 vom 30.11.2026, Glieder
+0–14) aus Justus42/open-conjecture-targets.​
+Kennzeichnungen: Jede Aussage ist mit [BEWIESEN], [PLAUSIBEL] (mit benannter Lücke)
+oder [VERMUTUNG] markiert.
+
+Abschnitt 0: Prüfung von Behauptung B2 (Fassung 2, Glieder 0–
+14)
+Gesamtbefund [BEWIESEN]: Die Beweiskette B2 (Fassung 2, Glieder 0–14) ist schlüssig und
+frei von logischen oder rechnerischen Fehlern. Beide Ergänzungen aus Fassung 2 (Glied 3: x' ≥
+0 und e' ≥ 0 aus Glied 1 am verkleinerten Array; Glied 5: Achsengeraden der freien Richtungen
+durch Punkte von F liegen ganz in F) schließen die zuvor offenen Lücken vollständig.
+
+Kritische Übergänge [BEWIESEN]
+●​ Monotonie und Restklassenwechsel (Glied 2): P(u+1) − P(u) = s − 2v − 1 ≤ s − 1 greift
+auch am Umbruch v = s − 1 sowie im Binärfall s = 1 (q = 2). Mit q − (s − 1) = 2 folgt
+G(u+1) − G(u) ≥ 2J − ns = n(n − q) ≥ n.
+●​ Rückführung auf verschiedene Zeilen (Glied 3): Die Monotonie der rechten Seite von
+(2) über G(e) − e (Zuwachs mindestens n − 1 ≥ 2) ist sauber. Das Gegenbeispiel in Glied
+6 (000, 000, 111 für n = 3, q = 2 mit rechter Seite −1 statt H = 0) zeigt die Notwendigkeit
+von Glied 3.
+●​ Geraden- und Flächenrechnung (Glieder 4–6): 1_{d>0} ≥ d − C(d, 2) gilt für alle
+ganzen d ≥ 0. Jede besetzte Gerade liegt in genau n − 1 Flächen, also ∑_F (2m_F − a_F
+− b_F) = (n − 1)L. Für n − 1 ≥ q und L ≥ 0 erlaubt dies qL ≤ (n − 1)L und erzeugt im
+Flächensummanden exakt (a_F − 1)(b_F − 1) + m_F − 1.
+●​ Glättung je Orientierung (Glieder 7–8): Zerlegung jedes z_F in volle s-Blöcke plus Rest
+dominiert min(z_F, s)² und liefert je Orientierung höchstens se − P(e) + e = qe − P(e),
+also Ungleichung (2).
+●​ Symbolschnitt und Belastung außerhalb des Schnitts (Glieder 9–11): T_j = R \ {j} hat
+Stärke t genau wegen k = t + 2. Die Fallunterscheidung in Glied 10 behandelt Duplikate
+korrekt (höchstens H unbelastete Indizes, da je Lochwort nur das erste Vorkommen
+unbelastet bleibt). Einsetzen von (2) in N − M − H ≤ nx und G(e) ≤ G(y) liefert (1).
+ Rechenprüfung der Glieder 12–14 [BEWIESEN]
+
+Kritischer Übergang A(x_0−1) →
+Zelle (t,k,q) J qJ − ns D/q Schranke q^t + x_0 Befund
+A(x_0)
+
+(4,6,4) 10 25 192 A(21) = 189 → A(22) = 193 278 korrekt
+
+(5,7,5) 15 51 2500 A(169) = 2483 → A(170) = 2524 3295 korrekt
+
+(2,4,2) 3 3 2 A(0) = 0 → A(1) = 2 5 korrekt
+
+(3,5,2) 6 8 8 A(1) = 3 → A(2) = 14 10 korrekt
+
+(4,6,2) 10 15 24 A(2) = 23 → A(3) = 27 19 korrekt
+
+(5,7,2) 15 24 64 A(3) = 39 → A(4) = 68 36 korrekt
+
+(3,5,3) 6 10 18 A(4) = 16 → A(5) = 19 32 korrekt
+
+Zwei nicht tragende Hygiene-Hinweise [BEWIESEN]
+●​ Leichte Redundanz in Glied 3: Die Rückführung auf verschiedene Zeilen wird dort
+sowohl für (1) als auch für (2) bewiesen; Glied 10 arbeitet bereits mit wiederholten
+Zeilen, sodass nur Glied 8 (der Symbolschnitt) Glied 3 tatsächlich benötigt.
+●​ Implizite Bedingung n − 2 ≥ 1 in Glied 0: Sie folgt aus n − 1 ≥ q ≥ 2, wird aber nicht
+explizit genannt.
+
+Abschnitt 1: Übertragbarkeit auf k = t + 3 und Paritäts-Dichotomie
+(Frage 1)
+
+1.1 Wo das ursprüngliche B2-Zählargument bei k = t + 3 scheitert [BEWIESEN]
+Sei ein CA(N; t, t+3, q) mit N = q^t + x gegeben. Ein 1-Spalten-Schnitt in einem seltensten
+Symbol α liefert ein CA(M; t−1, n, q) mit n = t + 2 Restspalten R, Stärke n − 3 und M = q^(t−1) +
+e (0 ≤ e ≤ y = ⌊x/q⌋). Die 1:1-Übertragung von B2 scheitert an vier Stellen:
+
+1.​ Spaltenlücke in Glied 10 (Radius 1 reicht nicht): Für t-Spalten-Projektionen T_{i,j} = R \
+{i,j} müssen zwei Spalten gestrichen werden. Ein Nicht-Schnittwort belastet T_{i,j}
+genau bei Hamming-Abstand ≤ 2 zu einem Schnittwort. Statt H tritt die Zahl der
+Radius-2-Löcher H_2 auf, mit N − M − H_2 ≤ C(n, 2)·x. (Ein 2-Spalten-Schnitt hält die
+Differenz n − Stärke = 3 unverändert.)
+2.​ Überlappung der Radius-2-Kugeln schon bei e = 0: Stärke n − 3 erzwingt nur
+Minimalabstand d_min(U) ≥ 4, nicht ≥ 5. Die Radius-2-Sphären S_2(u) überlappen daher
+bereits bei e = 0 stark (bei (4,7,5) fallen 30 000 Inzidenzen auf 12 500 Punkte außerhalb
+der Radius-1-Zone, Durchschnittsgrad 2,4).
+ 3.​ Versagen der Standard-Bonferroni-Ungleichung aus Glied 4: Für d_2(w) ≥ 3 verliert
+1_{d=0} ≤ 1 − d + C(d, 2) mindestens 1 pro Punkt. Bei (4,7,5) mit e = 0 ergibt sich nur
+H_2 ≤ 12 500 − 30 000 + 22 500 = 5 000 gegenüber N − M = 500 (kein Widerspruch).
+4.​ Verlust der linearen Deckelung (Glied 7) bei e > 0: Fasern über (n−3)- bzw. (n−4)-
+Projektionen liegen in 3D-/4D-Räumen; einfache Projektionsschranken liefern
+quadratische Terme O(e²).
+
+1.2 Drei zusätzliche Bausteine und die Paritäts-Dichotomie bei t = q − 1, k = q
++ 2 [BEWIESEN]
+Für t = q − 1, k = q + 2 (n = q + 1, s = q − 1) schließt man die Lücke durch:
+
+1.​ Abtrennung der Radius-1-Zone: W_1 = ⋃_{u ∈ U} B_1(u) und V = Q^n \ W_1.
+2.​ Verschobenes Quadrat-Polynom: Für ganzes m ≥ 1 und d ≥ 0 gilt 1_{d=0} ≤ (d − m)(d
+− m − 1) / (m(m+1)) = 1 − (2/(m+1))·d + (2/(m(m+1)))·C(d, 2).
+3.​ Zweistufige Projektionsrechnung für P_1, P_2, P_3, P_4: Bei e = 0 gilt P_1 = P_2 = P_3 =
+0, und die (n−4)-Projektionen bestimmen P_4 = C(q+1, 4)·M·s/2 exakt. Damit gilt |V| =
+M·q²·s, S_1 = M·((q+1)q/2)·s² und S_2 = M·((q+1)q(q−2)/8)·s².
+
+Einsetzen liefert für jedes q ≥ 3:​
+H_2 / M ≤ s · [ q² − q(q² − 1)(4m − q + 2) / (4m(m+1)) ].
+
+Parität von q Optimales m Obere Schranke an H_2 bei e = 0 Vergleich mit N − M = sM
+
+N − M − H_2 ≥ sM > 0 ⇒
+q = 2m + 1 ungerade m = (q−1)/2 H_2 ≤ 0
+Widerspruch (OA unmöglich)
+
+N − M − H_2 ≥ 0 ⇒ kein
+q = 2m gerade m = q/2 (oder q/2 − 1) H_2 ≤ sM
+Widerspruch
+
+Erklärung für (3,6,4) [BEWIESEN]: Für q = 4, n = 5, M = 16 gilt |V| = 768, S_1 = 1440, S_2 = 720
+und H_2 ≤ 768 − (2/3)·1440 + (1/3)·720 = 48 = N − M. Im perfekten OA(64; 3, 6, 4) bilden die
+48 Nicht-Schnittzeilen exakt die 3 Cosets (= 48 Wörter) im Abstand 3 zum [5,2,4]_4-MDS-
+Schnittcode. Ein reines 2.-Moment-Argument darf bei geradem q daher keinen Widerspruch
+liefern.
+
+1.3 Weiterführende Anforderungen
+●​ Schärfere Schranken bei ungeradem q [PLAUSIBEL]: Lücke ist die noch fehlende
+Kopplung von Q_2 und Q_3 für verschiedene Zeilen sowie Mehrfachbelastung in Glied
+10 (Wörter in W_1 belasten mindestens n − 1 Projektionen T_{i,j}).
+●​ Gerades q ≥ 6 (z. B. (5,8,6)) [BEWIESEN für das Scheitern des 2. Moments;
+VERMUTUNG für den Ersatz]: Erfordert höhere Strukturinformation wie das 3. Moment
+(Tripel-Schnitte) oder endliche Geometrie (Nichtexistenz bestimmter Bogen-/MOLS-
+Konfigurationen).
+Abschnitt 2: Verschärfungshebel für B2 bei k = t + 2 (Frage 2,
+Schritte 1–8)
+Messlatte: B2 liefert 19, 36, 32 für (4,6,2), (5,7,2), (3,5,3) (wahre Werte: 21, 42, 33) sowie 278
+für (4,6,4) (bester bekannter Wert: 340).
+
+Schritt 1 — Übersicht der Hebel
+1.​ Hebel A (Verschobenes Polynom in Glied 4): Ersetzt 1_{d=0} ≤ 1 − d + C(d, 2) durch
+1_{d=0} ≤ (d − m)(d − m − 1)/(m(m+1)) (1.1) — [PLAUSIBEL → in Schritt 2–3 BEWIESEN,
+aber wirkungslos].
+2.​ Hebel B (Mehrfachbelastung in Glied 10): Nutzt aus, dass ein Nicht-Schnittwort mit
+d(w) besetzten Geraden auf d(w) Projektionen T_j kein Erstauftreten ist: κ(N − M) −
+∑_{w ∉ U} max(0, κ − d(w)) ≤ nx (1.2) — [PLAUSIBEL → in Schritt 4–5 BEWIESEN,
+wirksam für q = 2].
+3.​ Hebel C (Exakter Faktor q/(n−1) in Glied 6): Setzt bei n − 1 > q direkt qL = (q/
+(n−1))·∑_F(2m_F − a_F − b_F) (1.3) statt qL ≤ (n−1)L ein — [PLAUSIBEL → in Schritt 6
+BEWIESEN, aber wirkungslos].
+4.​ Hebel D (Kopplung der Orientierungen und Symbolmittelung): Vermeidet die
+unabhängige Maximierung der J Orientierungen in Glied 7–8 oder mittelt über alle q
+Symbole in Glied 9 — [VERMUTUNG].
+
+Schritt 2 — Hebel A (Herleitung) [BEWIESEN]
+1.​ Neue Ungleichung in Glied 4: Für ganze m ≥ 1 und d ≥ 0 gilt​
+1_{d=0} ≤ (d − m)(d − m − 1) / (m(m+1)) = 1 − (2/(m+1))·d + (2/(m(m+1)))·C(d, 2). (2.1)​
+Mit ∑_{w ∉ U} d(w) = nsM − qL und |U| = M folgt statt (3):​
+H ≤ q^n − (1 + 2ns/(m+1))·M + (2/(m(m+1))) · [ mqL + ∑_{w ∉ U} C(d(w), 2) ]. (2.2)
+2.​ Änderungen in Gliedern 5–7: Setze c := mq/(n−1).
+○​ Fall mq ≤ n − 1 (c ≤ 1): Wegen mqL ≤ (n−1)L bleiben Flächensumme und Glied 7
+unverändert (Obergrenze J[qe − P(e)]).
+○​ Fall mq > n − 1 (c > 1): Mit α = a_F − 1, β = b_F − 1, z = m_F − 1, μ = min(z, s) gilt​
+c(2m_F − a_F − b_F) + (a_F b_F − m_F) = αβ − (c−1)(α+β) + (2c−1)z ≤ φ_c(μ) +
+(2c−1)z, (2.3)​
+mit φ_c(u) := max(0, u(u − 2c + 2)). Die Blockzerlegung liefert je Orientierung
+höchstens Φ_c(e) + (2c−1)e mit​
+Φ_c(e) := ⌊e/s⌋·φ_c(s) + φ_c(e mod s). (2.4)
+3.​ Neue Lochschranke (Glied 8) und Rückführung (Glied 3): Für mq ≤ n − 1 gilt​
+H ≤ R_m(e) := q^n − (1 + 2ns/(m+1))·(q^(n−2) + e) + (2J/(m(m+1)))·[qe − P(e)]. (2.5)​
+Die Differenz erfüllt​
+R_m(e+1) − R_m(e) ≥ (4J − 2mns − m(m+1)) / (m(m+1)) ≥ (2n − m − 1) / (m+1) > 0, (2.6)​
+womit Glied 3 auch für wiederholte Zeilen greift. Für mq > n − 1 gilt bei verschiedenen
+Zeilen​
+H ≤ R_m(e) := q^n − (1 + 2ns/(m+1))·(q^(n−2) + e) + (2J/(m(m+1)))·[Φ_c(e) + (2c−1)e]
+(2.7)​
+(bei wiederholten Zeilen: max_{0 ≤ e' ≤ e} R_m(e')).
+ 4.​ Anschluss an Glied 10–11 (für mq ≤ n − 1):​
+tx + (2qJ/(m(m+1)) − 2ns/(m+1))·y − (2J/(m(m+1)))·P(y) ≥ q^(t−1)·s·(2n/(m+1) − q). (2.8)
+
+Schritt 3 — Hebel A (Auswertung) [BEWIESEN]
+Trivialitätsgrenze: Gilt​
+2n/(m+1) ≤ q, (3.1)​
+so ist x = 0 bereits zulässig (x_0 = 0). Für alle Diagonalzellen t = q (n = q + 1) gilt (3.1) für jedes
+m ≥ 2.
+
+Mit A_m(x) = tx + c_y·y − c_P·P(y), c_y = 2qJ/(m(m+1)) − 2ns/(m+1), c_P = 2J/(m(m+1)) und RS
+= q^(t−1)·s·(2n/(m+1) − q) (3.2):
+
+Zelle (t,k,q) m c_y c_P RS A_m(x_0−1) ; A_m(x_0) x_0 q^t + x_0
+
+(4,6,2) 1 (bestes) 15 10 24 23 ; 27 3 19
+
+(4,6,2) 2 10/3 10/3 32/3 4 ; 34/3 2 18
+
+(5,7,2) 1 (bestes) 24 15 64 39 ; 68 4 36
+
+(5,7,2) 2 (gleich) 6 5 32 21 ; 32 4 36
+
+(6,8,2) 1 (bestes) 35 21 160 147 ; 188 8 72
+
+(6,8,2) 2 (gleich) 28/3 7 256/3 210/3 ; 256/3 8 72
+
+(3,5,3) 1 (bestes) 10 6 18 16 ; 19 5 32
+
+(4,6,4) 1 (bestes) 25 10 192 189 ; 193 22 278
+
+(5,7,5) 1 (bestes) 51 15 2500 2483 ; 2524 170 3295
+
+Weitere m ≥ 3 bei q = 2 sind schwächer: (4,6,2) m=3 → 17; (5,7,2) m=3 → 35, m=4 → 34;
+(6,8,2) m=3 → 71, m=4 → 68, m=5 → 66.​
+Fazit: Hebel A erfüllt die Messlatte, verbessert B2 aber auf keiner Zelle.
+
+Schritt 4 — Hebel B (Herleitung) [BEWIESEN]
+Sei I_out die Menge der N − M Zeilenindizes außerhalb des Schnitts und ν(w) die Häufigkeit
+des Restworts w ∈ Q^R in I_out (∑ ν(w) = N − M). Die Schnittzeilen stehen vorn.
+
+●​ Das erste Vorkommen von w in I_out ist auf mindestens d(w) Projektionen T_j kein
+Erstauftreten (für w ∈ U ist d(w) = n).
+●​ Jedes der ν(w) − 1 weiteren Vorkommen stimmt auf allen n Projektionen T_j mit dem
+ersten überein.
+ Summation über alle i ∈ I_out und alle j ∈ R ergibt:​
+∑_{w ∈ Q^R : ν(w) ≥ 1} [ d(w) + n(ν(w) − 1) ] ≤ n·x. (4.1)
+
+Für ganzes κ ∈ {1, ..., n} gilt wegen n ≥ κ:​
+d(w) + n(ν(w) − 1) ≥ d(w) + κ(ν(w) − 1) ≥ κ·ν(w) − max(0, κ − d(w)). (4.2)​
+Summation über ν(w) ≥ 1 und Ausdehnung der Subtraktion auf ganz Q^R \ U liefert die neue
+Verrechnungsungleichung:​
+κ(N − M) − H_κ ≤ n·x, mit H_κ := ∑_{w ∉ U} max(0, κ − d(w)). (4.3)
+
+Für ganzes m ≥ κ definiert man​
+Q_{κ,m}(d) := γ_{κ,m} · [ C(m+1, 2) − md + C(d, 2) ], γ_{κ,m} := max_{0 ≤ d ≤ κ−1} [ 2(κ − d) /
+((m − d)(m + 1 − d)) ]. (4.4)​
+Es gilt max(0, κ − d) ≤ Q_{κ,m}(d) für alle ganzen d ≥ 0. Bei mq ≤ n − 1 liefert Einsetzen in
+Glieder 4–8 (mit strenger Monotonie in e, womit Glied 3 und e ≤ y greifen):​
+(n − κ)·x + [ γ_{κ,m}·(qJ − mns − C(m+1, 2)) + κ ]·y − γ_{κ,m}·J·P(y) ≥ q^(t−1)·s·[ κ + γ_{κ,m}·(mn
+− C(m+1, 2)·(q+1)) ]. (4.5)​
+Für mq > n − 1 wird qe − P(e) analog zu (2.7) durch Φ_c(e) + (2c−1)e ersetzt.
+
+Schritt 5 — Hebel B und A+B (Auswertung) [BEWIESEN]
+Diagonalsperre: Für Diagonalzellen t = q (n = q + 1, q ≥ 3) liefert d = 0 stets γ_{κ,m} ≥ 2κ/
+(m(m+1)), und damit für alle m ≥ 2:​
+κ + γ_{κ,m}·(mn − C(m+1, 2)·(q+1)) = κ − γ_{κ,m}·(q+1)·C(m, 2) ≤ κ·(1 − (q+1)(m−1)/(m+1)) ≤ −κ/3
+< 0. (5.1)​
+Somit bleibt auf allen Diagonalzellen (κ, m) = (1, 1) (B2) optimal.
+
+Auswertung Hebel B allein (m = κ, γ_{κ,κ} = 1):
+
+Zelle (t,k,q) bestes (κ,m) c_x c_y c_P RS A(x_0−1) ; A(x_0) x_0 q^t + x_0
+
+(4,6,2) (2, 2) 3 9 10 24 18 ; 30 4 20
+
+(5,7,2) (2, 2) 4 17 15 80 79 ; 100 8 40
+
+(6,8,2) (3, 3) 4 18 21 192 186 ; 208 16 80
+
+(3,5,3) (1, 1) 3 10 6 18 16 ; 19 5 32
+
+(4,6,4) (1, 1) 4 25 10 192 189 ; 193 22 278
+
+(5,7,5) (1, 1) 5 51 15 2500 2483 ; 2524 170 3295
+
+Weitere m = κ bei q = 2: (4,6,2) (3,3) → 16; (5,7,2) (3,3) → 39; (6,8,2) (2,2) → 77, (4,4) → 74.​
+Kombination A+B (m > κ): Keine Verbesserung gegenüber m = κ: (4,6,2) (2,3) → 18; (5,7,2)
+(2,3) → 38; (6,8,2) (3,4) → 77, (2,3) → 76.​
+Fazit: Hebel B verbessert alle Binärzellen deutlich (19 → 20, 36 → 40, 72 → 80) und respektiert
+überall die Messlatte.
+ Schritt 6 — Hebel C: Faktor q gegenüber n − 1 in Glied 6 [BEWIESEN]
+Befund: Hebel C verbessert B2 im gesamten Bereich e ≤ s·q^(n−2) nicht — insbesondere auf
+keiner der fünf Zellen mit n − 1 > q.​
+Beweis: Mit λ := q/(n−1) < 1 lautet der exakte Flächensummand​
+S_F = α_F β_F + (1 − λ)(α_F + β_F) + (2λ − 1)z_F. (6.1)​
+Wegen 1 − λ > 0 wird (6.1) bei α_F = β_F = μ_F = min(z_F, s) maximiert:​
+S_F ≤ f_λ(z_F) = z_F² + z_F (für 0 ≤ z_F ≤ s), bzw. s² + s + (2λ − 1)(z_F − s) (für z_F > s). (6.2)​
+Für 0 ≤ z_F ≤ s fällt λ identisch heraus (Diagonalpunkte liefern L = 0). Über eine feste
+Orientierung mit ∑ z_F = e folgt:​
+∑_{F fest} f_λ(z_F) ≤ qe − P(e) (für e ≤ s·q^(n−2)), bzw. q·s·q^(n−2) + (2λ − 1)(e − s·q^(n−2))
+(für e > s·q^(n−2)). (6.3)​
+Für (4,6,2) mit e = 2 realisiert ein konkretes CA(10; 3, 5, 2) mit Minimalabstand 2 exakt L = 0
+und ∑_F(a_F b_F − m_F) = 40 = J[qe − P(e)].
+
+Zelle (t,k,q) λ = q/(n−1) s·q^(n−2) D/q A(x_0−1) ; A(x_0) x_0 y_0 q^t + x_0 (Hebel C = B2)
+
+(4,6,2) 1/2 8 24 23 ; 27 3 1 19
+
+(5,7,2) 2/5 16 64 39 ; 68 4 2 36
+
+(6,8,2) 1/3 32 160 147 ; 188 8 4 72
+
+(4,6,3) 3/4 54 108 94 ; 128 12 4 93
+
+(5,7,4) 4/5 768 1536 1535 ; 1582 104 26 1128
+
+Schritt 7 — Die 302-Obergrenze für (4,6,4) [BEWIESEN]
+Familie der Argumente: Jede Beweiskette zu (4,6,4) (t = 4, n = 5, q = 4), die ausschließlich
+kombiniert: (1) einen einzelnen Symbolschnitt mit M = 64 + e und 0 ≤ e ≤ ⌊x/4⌋, (2) eine
+beliebige gültige obere Schranke H ≤ B(e) für die Löcherzahl dieses Schnitts, und (3) die
+Einfachbelastung aus Glied 10:​
+N − M − H ≤ 5x. (7.1)​
+Beweis: Da für alle e ≥ 0 ein CA(64+e; 3, 5, 4) existiert und H ≥ 0 gilt, muss B(e) ≥ 0 sein.
+Selbst im Idealwert B(e) ≡ 0 liefert (7.1):​
+N − M ≤ 5x ⇔ (256 + x) − (64 + e) ≤ 5x ⇔ 4x + e ≥ 192. (7.2)​
+Mit e ≤ ⌊x/4⌋ folgt:​
+x = 45 (e ≤ 11): 4·45 + 11 = 191 < 192; x = 46 (e ≤ 11): 4·46 + 11 = 195 ≥ 192. (7.3)​
+Kein Beweis dieser Familie kann x = 46, also N = 256 + 46 = 302, ausschließen.​
+Weg über 302 hinaus [PLAUSIBEL]: Erfordert das Verlassen von Einzelschnitt + Glied 10 (z. B.
+Kopplung aller q Symbole oder mehrerer Spalten; Lücke: konkrete Kopplungsungleichung noch
+offen).
+ Schritt 8 — Zusammenfassung der bewiesenen Schranken für k = t + 2
+[BEWIESEN]
+
+Zelle (t,k,q) B2 Bester BEWIESENER Wert Benutzter Hebel Messlatte Offene Lücken
+
+(4,6,2) 19 20 Hebel B (κ = m = 2) 21 (wahr) Hebel D [VERMUTUNG]
+
+(5,7,2) 36 40 Hebel B (κ = m = 2) 42 (wahr) Hebel D [VERMUTUNG]
+
+(6,8,2) 72 80 Hebel B (κ = m = 3) — Hebel D [VERMUTUNG]
+
+(3,5,3) 32 32 B2 33 (wahr) Diagonalsperre (5.1); Hebel …
+
+(4,6,3) 93 93 B2 99…111 Hebel B wirkungslos (Teil II);…
+
+(4,6,4) 278 278 B2 340 (bekannt) Diagonalsperre (5.1); Barrier…
+
+(5,7,4) 1128 1128 B2 ≤ 1408 Hebel B wirkungslos (Teil II);…
+
+(5,7,5) 3295 3295 B2 — Diagonalsperre (5.1); Einzels…
+
+Abschnitt 3 (Teil I): Beweiskette für t = q − 1, k = q + 2, q ungerade
+(Schritte I.1–I.5)
+
+Schritt I.1 — Satz I, Übersicht und Glied 0 [BEWIESEN]
+Satz I (Radius-2-Symbolschnitt-Schranke für ungerades q) [BEWIESEN].​
+Sei q ≥ 3 eine ungerade ganze Zahl, t = q − 1 und k = q + 2. Für jedes CA(N; t, k, q), auch mit
+wiederholten Zeilen, gilt N = q^t + x mit ganzem x ≥ 0. Setze n = k − 1 = q + 1, s = q − 1 und y =
+⌊x/q⌋. Dann gilt:​
+(C(n, 2) − 1)·x + q(3q − 4)·y² − (2q − 1)·y ≥ q^(q−2)·(q − 1). (I.1)​
+Die linke Seite ist auf den ganzen x ≥ 0 streng steigend. Insbesondere gilt CAN(4, 7, 5) ≥ 640
+und CAN(6, 9, 7) ≥ 117 852.
+
+Übersicht der Glieder: Glied 0 (Definitionen), Glied 1 (Symbolschnitt und Radius-2-
+Verrechnung), Glied 2 (Verschobenes Polynom, Kugelschnitte, Momente auf V), Glieder 3a–3d
+(Projektionsgleichungen, Lochschranke, Monotonie, Rückführung, Schlussungleichung), Glied
+4 (Auswertung).
+
+Glied 0 — Definitionen: Alphabet Q = {0, ..., q−1}, q ≥ 3 ungerade, t = q − 1, k = q + 2, n = q + 1,
+s = q − 1. Symbolschnitt in fester Spalte c zu seltenstem Symbol α liefert CA(M; n−3, n, q) auf R
+= {1,...,k} \ {c} mit M = q^(n−3) + e, 0 ≤ e ≤ y. U ⊆ Q^n ist die Menge der Schnittwörter; B_1(u) =
+{w : δ(w,u) ≤ 1}, S_2(u) = {w : δ(w,u) = 2}, V := Q^n \ ⋃_{u ∈ U} B_1(u), d_2(w) := |{u ∈ U : δ(w,u)
+= 2}| für w ∈ V, H_2 := |{w ∈ V : d_2(w) = 0}|, P_δ := |{{u,u'} ⊂ U : δ(u,u') = δ}|. Bei
+verschiedenen Schnittzeilen seien m_{B,z} = 1 + z_{B,z} auf (n−3)-Spaltenmengen B und
+m_{A,z} = q + r_{A,z} auf (n−4)-Spaltenmengen A, sowie:​
+Q_3 := ∑_{|B|=n−3} ∑_{z ∈ Q^(n−3)} C(z_{B,z}, 2), Q_2 := ∑_{|A|=n−4} ∑_{z ∈ Q^(n−4)}
+C(r_{A,z}, 2). (I.2)
+
+Schritt I.2 — Glied 1: Symbolschnitt und Radius-2-Verrechnung [BEWIESEN]
+1.​ Der Symbolschnitt ist ein CA(M; n−3, n, q) mit​
+M = q^(t−1) + e, 0 ≤ e ≤ y = ⌊x/q⌋. (I.3)
+2.​ Für das ganze Array (auch mit wiederholten Zeilen) gilt​
+N − M − H_2 ≤ C(n, 2)·x. (I.4)
+
+Begründung: Ordne die N Zeilenindizes so um, dass die M Schnittzeilen zuerst stehen. Für
+jedes Paar E = {i, j} ⊂ R sei​
+T_E := R \ E = {1, ..., k} \ {c, i, j}, |T_E| = n − 2 = t. (I.5)​
+Jede der C(n, 2) Projektionen T_E hat genau x Nicht-Erstauftreten. Verarbeite die N − M Indizes
+außerhalb des Schnitts:
+
+●​ Ist das Restwort w kein Radius-2-Loch (δ(w, u) ≤ 2 für ein u ∈ U), wähle das
+lexikographisch kleinste Paar E ⊂ R mit w|{T_E} = u|{T_E} und belaste T_E (kein
+Erstauftreten, da u früher steht).
+●​ Ist w ein Radius-2-Loch, bleibt nur das erste Vorkommen von w unbelastet; jedes
+weitere Vorkommen belastet T_{E_0} (kleinstes Paar E_0).​
+Höchstens H_2 Indizes bleiben unbelastet; alle übrigen mindestens N − M − H_2
+verteilen sich auf die C(n, 2) Projektionen mit jeweils höchstens x Belastungen.
+
+Schritt I.3 — Glied 2: Verschobenes Polynom, Kugelschnitte und Momente
+auf V [BEWIESEN]
+Für verschiedene Schnittzeilen (|U| = M = q^(q−2) + e) und m := (q − 1)/2 gilt für alle ganzen d
+≥ 0:​
+1_{d=0} ≤ (d − m)(d − m − 1) / (m(m+1)) = 1 − (4/(q+1))·d + (8/(q²−1))·C(d, 2). (I.6)​
+Summation über V liefert:​
+H_2 ≤ |V| − (4/(q+1))·∑_{w ∈ V} d_2(w) + (8/(q²−1))·∑_{w ∈ V} C(d_2(w), 2). (I.7)
+
+Kugelgrößen und Kugelschnitte (allgemein in q): |B_1(u)| = q², |S_2(u)| = (q(q+1)/2)·s².
+
+| Abstand δ | |B_1(u) ∩ B_1(u')| | |B_1(u) ∩ S_2(u')| | |S_2(u) ∩ S_2(u')| |​
+|---:|---:|---:|---:|​
+| 1 | q | q(q−1) | q(q−1)(q−2) |​
+| 2 | 2 | 2q − 3 | 3q² − 8q + 6 |​
+| 3 | 0 | 3 | 6(q−2) |​
+| 4 | 0 | 0 | 6 |​
+|≥5|0|0|0|
+
+Daraus folgen die drei Summen über V (allgemein für jedes ungerade q ≥ 3, nichts auf q = 5
+beschränkt):
+ ●​ |V| ≤ q^q·s − q²·e + q·P_1 + 2·P_2. (I.8)
+●​ ∑_{w ∈ V} d_2(w) ≥ (q(q+1)/2)·s²·(q^(q−2) + e) − 2q(q−1)·P_1 − 2(2q−3)·P_2 − 6·P_3.
+(I.9)
+●​ ∑_{w ∈ V} C(d_2(w), 2) ≤ q(q−1)(q−2)·P_1 + (3q²−8q+6)·P_2 + 6(q−2)·P_3 + 6·P_4. (I.10)
+
+Schritt I.4 — Glieder 3a–3d: Projektionen, Lochschranke, Rückführung und
+Schlussungleichung [BEWIESEN]
+Glied 3a (Projektionsgleichungen):​
+C(q, 2)·P_1 + (q−1)·P_2 + P_3 = C(q+1, 3)·e + Q_3, Q_3 ≤ C(q+1, 3)·C(e, 2), (I.11)​
+C(q, 3)·P_1 + C(q−1, 2)·P_2 + (q−2)·P_3 + P_4 = C(q+1, 4)·[ q^(q−3)·C(q, 2) + q·e ] + Q_2, Q_2 ≤
+C(q+1, 4)·C(e, 2). (I.12)
+
+Glied 3b (Lochschranke und Monotonie): Mit F(e) := 3q(q−2)·e + 2q(3q−4)·C(e, 2) =
+q(3q−4)·e² − 2q·e gilt für verschiedene Schnittzeilen:​
+H_2 ≤ F(e), F(e+1) − F(e) = 3q(q−2) + 2q(3q−4)·e ≥ 9 > 0. (I.13)​
+Beweis: Einsetzen von (I.8)–(I.10) in (I.7) und Elimination von P_4 über (I.12) lässt die konstanten
+Terme sowie P_1 und P_3 im S_2-Anteil exakt wegfallen und ergibt:​
+H_2 ≤ −q(q+2)·e + (48/(q²−1))·Q_2 + (q(9q−7)/(q+1))·P_1 + ((18q²−32q+22)/(q²−1))·P_2 + (24/
+(q+1))·P_3. (I.14)​
+Für q ≥ 3 dominieren die Koeffizienten von (24/(q+1))·(I.11) die Koeffizienten von P_1, P_2, P_3;
+Einsetzen der Schranken an Q_3, Q_2 liefert F(e).
+
+Glied 3c (Rückführung auf verschiedene Schnittzeilen): Streichen von Duplikaten im Schnitt
+lässt U, V, H_2 unverändert, erhält Stärke n − 3 (0 ≤ e' ≤ e) und liefert wegen Monotonie von F:
+H_2 ≤ F(e') ≤ F(e).
+
+Glied 3d (Schlussungleichung): Einsetzen von H_2 ≤ F(e) und N − M = q^(q−2)·(q−1) + x − e in
+(I.4) ergibt​
+(C(n, 2) − 1)·x + F(e) + e ≥ q^(q−2)·(q − 1). (I.15)​
+Wegen Monotonie von F(e) + e und e ≤ y folgt (I.1).
+
+Schritt I.5 (inkl. bereinigtem Nachtrag) — Glied 4: Auswertung [BEWIESEN]
+Mit L(x) := (C(n, 2) − 1)·x + q(3q − 4)·y² − (2q − 1)·y und RS = q^(q−2)·(q − 1):
+
+Zelle (t,k,q) n C(n,2)−1 q(3q−4) 2q−1 RS L(x_0−1) ; L(x_0) x_0 Schranke q^t + x_0 Vergleich
+
+(2,5,3) 4 5 15 5 6 L(1) = 5 ; L(2) = 10 2 11 exakt gleich bekanntem Wert 11
+
+innerhalb 626…825 (+14 über
+(4,7,5) 6 14 55 9 500 L(14) = 398 ; L(15) = 678 15 640
+626)
+
+L(202) = 98 386 ; L(203) = 105 +203 Zeilen (+0,17 %) über 7^6 =
+(6,9,7) 8 27 119 13 100 842 203 117 852
+183 117 649
+ Zwischenrechnungen:
+
+●​ (2,5,3): q^t = 9; L(1) = 5 < 6, L(2) = 10 ≥ 6 ⇒ CAN(2,5,3) ≥ 11.
+●​ (4,7,5): q^t = 625; L(14) = 196 + 220 − 18 = 398 < 500, L(15) = 210 + 495 − 27 = 678 ≥
+500 ⇒ CAN(4,7,5) ≥ 640.
+●​ (6,9,7): q^t = 117 649, RS = 7^5 · 6 = 16 807 · 6 = 100 842; L(202) = 27·202 + 119·28² −
+13·28 = 5454 + 93 296 − 364 = 98 386 < 100 842; L(203) = 27·203 + 119·29² − 13·29 =
+5481 + 100 079 − 377 = 105 183 ≥ 100 842 ⇒ CAN(6,9,7) ≥ 117 852. (Hinweis: Ein
+vorübergehender Zahlendreher im ersten Entwurf von Schritt I.5 mit RS = 7^7 = 823
+542 wurde im Nachtrag vollständig korrigiert.)
+
+Abschnitt 4 (Teil II): Hebel B an Zellen mit q ≥ 3 und n − 1 > q
+(Schritt II.1) [BEWIESEN]
+Für Hebel B allein (m = κ ≥ 1, γ_{κ,κ} = 1) lautet (4.5):​
+(n − κ)·x + [ qJ − κns − C(κ+1, 2) ]·y − J·P(y) ≥ q^(t−1)·s·[ κ(n+1) − C(κ+1, 2)·(q+1) ]. (II.1)​
+In allen vier Zielzellen gilt n − 1 ∈ {4, 5, 6} < 2q, sodass für κ ≥ 2 der Fall mq > n − 1 (c = mq/
+(n−1) > 1) greift. Der Klammerausdruck Δ_κ := κ(n+1) − C(κ+1, 2)·(q+1) der rechten Seite (bei e =
+0 unverändert) liefert:
+
+●​ (4,6,3): Δ_2 = 0 (x_0 = 0), Δ_3 = −6.
+●​ (5,7,4): Δ_2 = −1 (x_0 = 0).
+●​ (6,8,4): Δ_2 = +1 > 0, Δ_3 = −6. Für κ = 2 (c = 4/3, s = 3, φ_{4/3}(1) = 1/3, φ_{4/3}(2) =
+8/3, φ_{4/3}(3) = 7) gilt:​
+H_2 ≤ R_{2,2}(e) = 4^7 − 6(256 + e) + 21·[ Φ_{4/3}(e) + (5/3)·e ] = 14 848 + 29e +
+21·Φ_{4/3}(e). (II.2)​
+Einsetzen in 2(N − M) − H_2 ≤ 7x ergibt 5x + 31y + 21·Φ_{4/3}(y) ≥ 768. Bei x = 33 (y =
+8, Φ = 50/3) ergibt sich 165 + 248 + 350 = 763 < 768, bei x = 34 (y = 8) ergibt sich 768
+≥ 768 ⇒ x_0 = 34, also 4096 + 34 = 4130 < 4524 (schwächer als B2).
+●​ (6,8,5): Δ_2 = −2 (x_0 = 0).
+
+Zelle (t,k,q) q^t B2 bestes κ Δ_κ (für κ = 2) x_0 (Hebel B) q^t + x_0 Bekannt
+
+(4,6,3) 81 93 1 (B2) 0 12 93 99…111
+
+(5,7,4) 1024 1128 1 (B2) −1 104 1128 ≤ 1408
+
+(6,8,4) 4096 4524 1 (B2) +1 (κ=2: 4130) 428 4524 —
+
+(6,8,5) 15 625 16 800 1 (B2) −2 1175 16 800 —
+
+Fazit [BEWIESEN]: Auf allen vier Zellen bleibt κ = 1 (B2) optimal; die Verschärfung durch Hebel
+B ist ein reines Binärphänomen (q = 2, n ≥ 5).
+
