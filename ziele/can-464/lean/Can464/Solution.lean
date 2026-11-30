@@ -15,6 +15,7 @@ repeated here word for word, in the namespace `Can464.Solution`. The `example`s 
 * Glied 14: the five comparison cells; only the bounds from B2 are stated, not the true values.
 
 All numerical values are computed by the kernel (`decide +kernel`), without native code.
+The statements and axioms are printed by the build workflow (round 13), not by this file.
 -/
 module
 
@@ -176,25 +177,3 @@ theorem glied14_3_5_3 (N : ℕ) (A : Fin N → Fin 5 → Fin 3)
   exact h
 
 end Can464.Solution
-
-/-! ### Statements and axioms (written into the build log) -/
-
-set_option pp.letVarTypes true
-set_option pp.coercions.types true
-set_option pp.numericTypes true
-
-#check @Can464.Solution.b2_bound
-#check @Can464.Solution.ca_4_6_4_ge_278
-#check @Can464.Solution.ca_5_7_5_ge_3295
-
-#print axioms Can464.Solution.b2_bound
-#print axioms Can464.Solution.lhsB2_strictMonoOn
-#print axioms Can464.Solution.ca_4_6_4_ge_278
-#print axioms Can464.Solution.ca_5_7_5_ge_3295
-#print axioms Can464.Solution.ca_4_6_4_ge_264
-#print axioms Can464.Solution.ca_5_7_5_ge_3150
-#print axioms Can464.Solution.glied14_2_4_2
-#print axioms Can464.Solution.glied14_3_5_2
-#print axioms Can464.Solution.glied14_4_6_2
-#print axioms Can464.Solution.glied14_5_7_2
-#print axioms Can464.Solution.glied14_3_5_3

@@ -5,8 +5,8 @@ Since round 8 (decision of Justus, 30.11.2026) the statements follow the prose c
 `ziele/can-464/behauptungen/b2-symbolschnitt-t-t2-q.md` (version 2): Glied 0 (definitions),
 Satz B2 with inequality (1) for `t ≥ q ≥ 2`, its monotonicity claim, and the bounds 278 (Glied 12)
 and 3295 (Glied 13). The old bounds 264 and 3150 of B1 follow from 278 and 3295.
-The inequality (F) of B1 (`count_bound`) is kept only so that the existing build workflow keeps
-working; it is **not pursued** any more (see its docstring).
+The inequality (F) of B1 (`count_bound`) was removed in round 13 together with the workflow
+change (decision of Justus, 30.11.2026); it was never proved and is not pursued.
 This file is not copied from formal-conjectures; the statement is our own formalisation.
 
 Proofs of the B2 statements are intentionally left open (`sorry`). Nothing here is claimed to be
@@ -101,21 +101,5 @@ Follows from `ca_5_7_5_ge_3295`. -/
 theorem ca_5_7_5_ge_3150 (N : ℕ) (A : Fin N → Fin 7 → Fin 5)
     (hA : IsCoveringArray N 5 7 5 A) : 3150 ≤ N :=
   le_trans (by norm_num) (ca_5_7_5_ge_3295 N A hA)
-
-/-- **Not pursued** (decision of Justus, 30.11.2026: stage 3 switched from B1 to B2).
-Kept only because the build workflow prints it; it is not part of the B2 statements and will
-not be proved. To be removed together with the workflow change of round 13.
-
-B1, Satz together with Folgerung 1, inequality (F): for `t ≥ 1`, `2 ≤ q ≤ t + 1`,
-`b = 1 + (t + 2)(q − 1)`, `C = C(t + 2, t)`, `x = N − q ^ t`:
-`q ^ t ≤ N` and `b (q ^ t + x) − q ^ (t + 2) ≤ C x (x + 1)`, all in `ℤ`. -/
-theorem count_bound (t q N : ℕ) (ht : 1 ≤ t) (hq : 2 ≤ q) (hqt : q ≤ t + 1)
-    (A : Fin N → Fin (t + 2) → Fin q) (hA : IsCoveringArray N t (t + 2) q A) :
-    q ^ t ≤ N ∧
-      let b : ℤ := 1 + ((t : ℤ) + 2) * ((q : ℤ) - 1)
-      let C : ℤ := ((t + 2).choose t : ℕ)
-      let x : ℤ := (N : ℤ) - (q : ℤ) ^ t
-      b * ((q : ℤ) ^ t + x) - (q : ℤ) ^ (t + 2) ≤ C * x * (x + 1) := by
-  sorry
 
 end Can464
