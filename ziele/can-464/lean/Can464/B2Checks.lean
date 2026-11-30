@@ -94,6 +94,13 @@ set_option pp.numericTypes true
 #print axioms Can464.B2.glied3_lhs
 #print axioms Can464.B2.holeRhs_eq
 #print axioms Can464.B2.glied3_holeRhs
+#print axioms Can464.B2.glied4
+#print axioms Can464.B2.glied5
+#print axioms Can464.B2.glied6
+#print axioms Can464.B2.glied7_faces
+#print axioms Can464.B2.glied7_sq
+#print axioms Can464.B2.glied8_inj
+#print axioms Can464.B2.glied8
 #print axioms Can464.B2Checks.lhs_4_4_22
 #print axioms Can464.B2Checks.lhs_5_5_170
 #print axioms Can464.B2Checks.holes_row000
