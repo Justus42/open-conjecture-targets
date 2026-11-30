@@ -284,7 +284,7 @@ theorem b2_bound_of_glieder (t q N : ℕ) (hq : 2 ≤ q) (hqt : q ≤ t)
   obtain ⟨T, -, hT⟩ :=
     (univ : Finset (Fin (t + 2))).exists_subset_card_eq (n := t) (by simp)
   refine ⟨(glied1 A hA T hT).2.2.2, ?_⟩
-  haveI : Nonempty (Fin q) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin q) := ⟨⟨0, by omega⟩⟩
   obtain ⟨α, hα⟩ := Finite.exists_min (symCount A ⟨0, by omega⟩)
   exact glied11_y hq hqt A hA ⟨0, by omega⟩ α hα
 
