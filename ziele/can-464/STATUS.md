@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 15b; Entscheidung Justus 30.11.2026). Ältere Fassungen:
+Zuletzt geändert: 30.11.2026 (nach Runde 15c; Entscheidung Justus 30.11.2026). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
@@ -17,7 +17,9 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15b; Entscheidung Justus 30.11.2026). 
   Korollar 1). Überschuss dort und in arXiv 2012.02183 nicht gefunden. JCTA-Fassung ungelesen. Kein Wort zu Neuheit.
   Kounias–Petros liefert nur das +1 und wird nicht besorgt (`versuche/r15-03-literaturabgleich-bespalov.md`).
 - **Runde 15b** (`versuche/r15b-01-nachtrag.md`): Teil d) mit lokaler Suche: Positivkontrolle `q = 3` bestanden,
-  Lauf `q = 5` ohne Ergebnis (Startfehler, Budget verbraucht), Lochschranke `q = 5`, `e > 0` weiter ungetestet; LP aus Runde 14 enthält
+  Lauf `q = 5` ohne Ergebnis (Startfehler). Runde 15c (`versuche/r15c-01-vermerke.md`): zweiter Lauf ab OA,
+  `H_2 = 0` für alle `e = 1..12`, Suche verlässt das OA nicht; Lochschranke `q = 5`, `e > 0` bleibt ungetestete Lücke,
+  kein dritter Versuch (Justus). A3 geparkt; Paar-LP nicht weiter; SDP über Tripel offen, nicht begonnen; LP aus Runde 14 enthält
   die Delsarte-Ungleichungen; A3 eingeschätzt; Zelle `(6,9,7)`: 117650 folgt aus der Literatur (Bespalov) und fehlt in
   ca-tools (dort 117649), nicht gemeldet.
 - **Nächster Schritt:** wartet auf Justus (Lean für B3 erst nach seiner Entscheidung). Nichts nach außen.
@@ -65,5 +67,6 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15b; Entscheidung Justus 30.11.2026). 
 | Runde 14 | 0 | 0; Dauer 11:51–12:35 UTC, LP unter 2 s je Zelle, IP `(4,6,4)` 30 Minuten |
 | Runde 15 | 1 (Prüfer H, 12 Minuten) | 0; Dauer 17:11–17:35 UTC, Rechnungen zusammen unter 3 Minuten auf einem Kern |
 | Runde 15b | 0 | 0; Dauer 18:12–18:45 UTC, Rechnung 25 Minuten auf einem Kern (davon 25 ohne Ergebnis) |
+| Runde 15c | 0 | 0; Dauer 19:57–20:20 UTC, Rechnung 18 Minuten auf einem Kern |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.

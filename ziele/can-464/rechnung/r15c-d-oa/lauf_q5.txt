@@ -1,0 +1,14 @@
+q=5 n=6 strength=3 seed=20261130 seconds_per_e=90 restarts=3 vortest=False
+  e= 1 M=126 max H2=0 F(e)=45 max H2/F=0.0000 starts=3 moves=612267 overlap with RS at end: [125, 125, 125]
+  e= 2 M=127 max H2=0 F(e)=200 max H2/F=0.0000 starts=3 moves=681203 overlap with RS at end: [125, 125, 125]
+  e= 3 M=128 max H2=0 F(e)=465 max H2/F=0.0000 starts=3 moves=730387 overlap with RS at end: [125, 125, 125]
+  e= 4 M=129 max H2=0 F(e)=840 max H2/F=0.0000 starts=3 moves=751776 overlap with RS at end: [125, 125, 125]
+  e= 5 M=130 max H2=0 F(e)=1325 max H2/F=0.0000 starts=3 moves=820291 overlap with RS at end: [125, 125, 125]
+  e= 6 M=131 max H2=0 F(e)=1920 max H2/F=0.0000 starts=3 moves=857083 overlap with RS at end: [125, 125, 125]
+  e= 7 M=132 max H2=0 F(e)=2625 max H2/F=0.0000 starts=3 moves=887621 overlap with RS at end: [125, 125, 125]
+  e= 8 M=133 max H2=0 F(e)=3440 max H2/F=0.0000 starts=3 moves=932380 overlap with RS at end: [125, 125, 125]
+  e= 9 M=134 max H2=0 F(e)=4365 max H2/F=0.0000 starts=3 moves=951552 overlap with RS at end: [125, 125, 125]
+  e=10 M=135 max H2=0 F(e)=5400 max H2/F=0.0000 starts=3 moves=1045061 overlap with RS at end: [125, 125, 125]
+  e=11 M=136 max H2=0 F(e)=6545 max H2/F=0.0000 starts=3 moves=1104435 overlap with RS at end: [125, 125, 125]
+  e=12 M=137 max H2=0 F(e)=7800 max H2/F=0.0000 starts=3 moves=1158703 overlap with RS at end: [125, 124, 125]
+exit=0 ende=20:15:36
