@@ -1,0 +1,36 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+highspy ?
+(2,4,2): LP alone first feasible x = 1 (N = 5); B2 (1) first x = 1 (N = 5); [0.0s]
+  exact vertex at x=1: all rows hold exactly; S = 32/7
+  exact Farkas certificate at x=0: valid, 58 rows with nonzero weight, combined rhs -1; file lp_2_4_2_x0.txt
+  above x_LP: 
+  RESULT with prefilter: x* = 1, N >= 5; bar 5: ok
+(3,5,2): LP alone first feasible x = 2 (N = 10); B2 (1) first x = 2 (N = 10); [0.0s]
+  exact vertex at x=2: all rows hold exactly; S = 64/7
+  exact Farkas certificate at x=1: valid, 70 rows with nonzero weight, combined rhs -1; file lp_3_5_2_x1.txt
+  above x_LP: 
+  RESULT with prefilter: x* = 2, N >= 10; bar 10: ok
+(4,6,2): LP alone first feasible x = 4 (N = 20); B2 (1) first x = 3 (N = 19); [0.0s]
+  exact vertex at x=4: all rows hold exactly; S = 96/5
+  exact Farkas certificate at x=3: valid, 83 rows with nonzero weight, combined rhs -1; file lp_4_6_2_x3.txt
+  above x_LP: x=5: Optimal
+  RESULT with prefilter: x* = 4, N >= 20; bar 21: ok
+(3,5,3): LP alone first feasible x = 3 (N = 30); B2 (1) first x = 5 (N = 32); [0.0s]
+  exact vertex at x=3: all rows hold exactly; S = 30
+  exact Farkas certificate at x=2: valid, 148 rows with nonzero weight, combined rhs -1; file lp_3_5_3_x2.txt
+  above x_LP: x=4: Optimal, x=5: Optimal, x=6: Optimal
+  RESULT with prefilter: x* = 5, N >= 32; bar 33: ok
+  certificate at x=4 is (1) of B2: lhs 16 < 18
+(4,6,3): LP alone first feasible x = 11 (N = 92); B2 (1) first x = 12 (N = 93); [0.1s]
+  exact vertex at x=11: all rows hold exactly; S = 92
+  exact Farkas certificate at x=10: valid, 127 rows with nonzero weight, combined rhs -1; file lp_4_6_3_x10.txt
+  above x_LP: x=12: Optimal, x=13: Optimal, x=20: Optimal, x=30: Optimal
+  RESULT with prefilter: x* = 12, N >= 93; bar 111: ok
+  certificate at x=11 is (1) of B2: lhs 94 < 108
+(4,6,4): LP alone first feasible x = 19 (N = 275); B2 (1) first x = 22 (N = 278); [0.2s]
+  exact vertex at x=19: all rows hold exactly; S = 275
+  exact Farkas certificate at x=18: valid, 214 rows with nonzero weight, combined rhs -1; file lp_4_6_4_x18.txt
+  above x_LP: x=20: Optimal, x=21: Optimal, x=51: Optimal, x=84: Optimal
+  RESULT with prefilter: x* = 22, N >= 278; bar 340: ok
+  certificate at x=21 is (1) of B2: lhs 189 < 192

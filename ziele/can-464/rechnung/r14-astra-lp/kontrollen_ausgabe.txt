@@ -1,0 +1,44 @@
+ca-tools commit 7f522b458093adc09eda22310bd6a417fa0a7f74
+== (2,4,2) table/arrays/CA_5_2_4_2.txt sha256 097b8e7c131a6c18 cols all N=5
+   original             N=   5 S=   5 x=  1  full:    970 rows,   1129 vars, violated 0, neg 0, unknown 0 | averaged: 117 rows, 121 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N=   5 S=   5 x=  1  full:    970 rows,   1129 vars, violated 0, neg 0, unknown 0 | averaged: 117 rows, 121 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N=   8 S=   8 x=  4  full:    970 rows,   1129 vars, violated 0, neg 0, unknown 0 | averaged: 117 rows, 121 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N=   7 S=   5 x=  3  full:    970 rows,   1129 vars, violated 0, neg 0, unknown 0 | averaged: 117 rows, 121 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (3,5,2) table/arrays/CA_10_3_5_2_fa048d2c.txt sha256 fa048d2c03b1d181 cols all N=10
+   original             N=  10 S=  10 x=  2  full:   1674 rows,   2080 vars, violated 0, neg 0, unknown 0 | averaged: 132 rows, 160 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N=  10 S=  10 x=  2  full:   1674 rows,   2080 vars, violated 0, neg 0, unknown 0 | averaged: 132 rows, 160 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N=  13 S=  12 x=  5  full:   1674 rows,   2080 vars, violated 0, neg 0, unknown 0 | averaged: 132 rows, 160 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N=  12 S=  10 x=  4  full:   1674 rows,   2080 vars, violated 0, neg 0, unknown 0 | averaged: 132 rows, 160 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (4,6,2) table/arrays/CA_21_4_6_2_2c6505cd.txt sha256 2c6505cdd7719c76 cols all N=21
+   original             N=  21 S=  21 x=  5  full:   2648 rows,   3443 vars, violated 0, neg 0, unknown 0 | averaged: 149 rows, 207 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N=  21 S=  21 x=  5  full:   2648 rows,   3443 vars, violated 0, neg 0, unknown 0 | averaged: 149 rows, 207 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N=  24 S=  22 x=  8  full:   2648 rows,   3443 vars, violated 0, neg 0, unknown 0 | averaged: 149 rows, 207 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N=  23 S=  21 x=  7  full:   2648 rows,   3443 vars, violated 0, neg 0, unknown 0 | averaged: 149 rows, 207 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (3,5,3) table/arrays/CA_33_3_6_3.txt sha256 cd9d6a6893fac3a1 cols [0, 1, 2, 3, 4] N=33
+   original             N=  33 S=  33 x=  6  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N=  33 S=  33 x=  6  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N=  36 S=  35 x=  9  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N=  35 S=  33 x=  8  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (3,5,3) table/arrays/CA_33_3_6_3.txt sha256 cd9d6a6893fac3a1 cols [1, 2, 3, 4, 5] N=33
+   original             N=  33 S=  33 x=  6  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N=  33 S=  33 x=  6  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N=  36 S=  36 x=  9  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N=  35 S=  33 x=  8  full:   4584 rows,  10601 vars, violated 0, neg 0, unknown 0 | averaged: 243 rows, 400 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (4,6,3) table/arrays/CA_111_4_6_3.txt sha256 0bb2494c9189f192 cols all N=111
+   original             N= 111 S= 111 x= 30  full:   7310 rows,  17589 vars, violated 0, neg 0, unknown 0 | averaged: 272 rows, 509 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N= 111 S= 111 x= 30  full:   7310 rows,  17589 vars, violated 0, neg 0, unknown 0 | averaged: 272 rows, 509 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N= 114 S= 114 x= 33  full:   7310 rows,  17589 vars, violated 0, neg 0, unknown 0 | averaged: 272 rows, 509 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N= 113 S= 111 x= 32  full:   7310 rows,  17589 vars, violated 0, neg 0, unknown 0 | averaged: 272 rows, 509 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+== (4,6,4) table/arrays/CA_340_4_6_4.txt sha256 dd10b6b78b2e7c07 cols all N=340
+   original             N= 340 S= 340 x= 84  full:  19304 rows,  66901 vars, violated 0, neg 0, unknown 0 | averaged: 519 rows, 1081 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   permuted             N= 340 S= 340 x= 84  full:  19304 rows,  66901 vars, violated 0, neg 0, unknown 0 | averaged: 519 rows, 1081 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   plus 3 random rows   N= 343 S= 343 x= 87  full:  19304 rows,  66901 vars, violated 0, neg 0, unknown 0 | averaged: 519 rows, 1081 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+   2 rows duplicated    N= 342 S= 340 x= 86  full:  19304 rows,  66901 vars, violated 0, neg 0, unknown 0 | averaged: 519 rows, 1081 vars, violated 0, neg 0, unknown 0  families F1,F2,F3,F4,F5,F6
+
+NEGATIVE CONTROLS (falsified row, violated rows per real array):
+   F2-Zv (2,4,2):9 (3,5,2):11 (4,6,2):13 (3,5,3):16 (3,5,3):16 (4,6,3):19 (4,6,4):25 -> fires
+   F3-root (2,4,2):6 (3,5,2):0 (4,6,2):0 (3,5,3):0 (3,5,3):0 (4,6,3):0 (4,6,4):0 -> fires
+   F6-eq (2,4,2):8 (3,5,2):10 (4,6,2):12 (3,5,3):15 (3,5,3):15 (4,6,3):18 (4,6,4):24 -> fires
+   F6-budget (2,4,2):24 (3,5,2):40 (4,6,2):60 (3,5,3):0 (3,5,3):0 (4,6,3):0 (4,6,4):0 -> fires
+
+POSITIVE CONTROL: PASSED (no violated row at any real array)
