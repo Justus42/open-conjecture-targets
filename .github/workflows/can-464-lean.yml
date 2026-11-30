@@ -45,32 +45,78 @@ jobs:
       - name: Build
         run: lake build 2>&1 | tee build.txt
 
-      - name: List open proofs (sorry)
-        run: grep -n 'declaration uses' build.txt || echo "no sorry"
+      - name: Fail on sorry outside the statement file
+        run: |
+          # Challenge.lean holds only the statements and keeps its sorry on purpose; the proofs are in
+          # Solution.lean. Every other file must be free of sorry. Lean 4.35.0 writes
+          # "declaration uses `sorry`"; only the prefix is matched.
+          grep -n "declaration uses" build.txt || true
+          if grep "declaration uses" build.txt | grep -v 'Can464/Challenge.lean:'; then
+            echo "FAIL: sorry outside Challenge.lean"; exit 1
+          fi
+          echo "sorry in Challenge.lean: $(grep -c 'Can464/Challenge.lean:.*declaration uses' build.txt || true)"
 
-      - name: Print statements (as elaborated by Lean)
+      - name: Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms
+        run: |
+          sha256sum Can464/Challenge.lean Can464/Solution.lean
+          # every theorem of the statement file, taken from the file itself
+          names=$(grep -oP '^theorem \K[A-Za-z0-9_]+' Can464/Challenge.lean)
+          if [ -z "$names" ]; then echo "FAIL: no theorem found in Challenge.lean"; exit 1; fi
+          echo "statements: $(echo $names)"
+          {
+            echo "import Can464.Challenge"
+            echo "import Can464.Solution"
+            for n in $names; do
+              # fails (unknown identifier or type mismatch) if Solution.$n is missing or states
+              # something else than Challenge.$n
+              echo "example : type_of% @Can464.Solution.$n = type_of% @Can464.$n := rfl"
+            done
+            for n in $names; do echo "#print axioms Can464.Solution.$n"; done
+          } > /tmp/Final.lean
+          cat /tmp/Final.lean
+          lake env lean /tmp/Final.lean 2>&1 | tee axioms.txt
+          want=$(echo "$names" | wc -l)
+          got=$(grep -c "depends on axioms\|does not depend on any axioms" axioms.txt || true)
+          if [ "$got" -ne "$want" ]; then
+            echo "FAIL: expected $want axiom lines, got $got"; exit 1
+          fi
+          if grep "depends on axioms" axioms.txt \
+              | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
+              | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
+            echo "FAIL: axiom other than propext, Classical.choice, Quot.sound (see above)"; exit 1
+          fi
+          echo "OK: $want statements bound by rfl, axioms only propext, Classical.choice, Quot.sound"
+
+      - name: Print statements and definitions (as elaborated by Lean)
         run: |
           cat > /tmp/Statements.lean <<'LEAN'
-          import Can464.Challenge
+          import Can464.Solution
           set_option pp.letVarTypes true
           set_option pp.coercions.types true
           set_option pp.numericTypes true
           #print Can464.IsCoveringArray
-          #print Can464.count_bound
-          #print Can464.ca_4_6_4_ge_264
-          #print Can464.ca_5_7_5_ge_3150
+          #print Can464.lhsB2
+          #print Can464.dB2
+          #check @Can464.b2_bound
+          #check @Can464.lhsB2_strictMonoOn
+          #check @Can464.ca_4_6_4_ge_278
+          #check @Can464.ca_5_7_5_ge_3295
+          #check @Can464.ca_4_6_4_ge_264
+          #check @Can464.ca_5_7_5_ge_3150
           LEAN
           lake env lean /tmp/Statements.lean
 
-      - name: Print axioms
+      - name: Print axioms of the controls (information only)
         run: |
-          cat > /tmp/Axioms.lean <<'LEAN'
-          import Can464.Challenge
+          cat > /tmp/Controls.lean <<'LEAN'
           import Can464.DefinitionChecks
-          #print axioms Can464.count_bound
-          #print axioms Can464.ca_4_6_4_ge_264
-          #print axioms Can464.ca_5_7_5_ge_3150
+          import Can464.B2Checks
+          import Can464.LemmaChecks
           #print axioms Can464.DefinitionChecks.ca5_isCoveringArray
           #print axioms Can464.DefinitionChecks.ca5Minus_not_isCoveringArray
+          #print axioms Can464.B2Checks.lhs_4_4_21
+          #print axioms Can464.B2Checks.d_4_4
+          #print axioms Can464.B2Checks.lhs_5_5_169
+          #print axioms Can464.B2Checks.d_5_5
           LEAN
-          lake env lean /tmp/Axioms.lean
+          lake env lean /tmp/Controls.lean
