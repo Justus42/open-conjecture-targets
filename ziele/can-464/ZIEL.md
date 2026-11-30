@@ -67,6 +67,23 @@ Justus.
 | 6 | 2 | Lesesitzung: Johnson–Entringer 1989, Beweis von CKRS Satz 8.1, `q`-äre Fassungen; Einschätzung ohne Beweisversuch, ob der Schluss (Glieder 10, 11) im selben Rahmen verschärfbar ist |
 | 7, 8 | 3 | Schluss und Abschluss; welcher Schluss formalisiert wird, entscheidet Justus nach Runde 6 |
 
+**Umstellung auf B2 ab Runde 8** (Entscheidung Justus 30.11.2026): Stufe 3 formalisiert B2
+(`behauptungen/b2-symbolschnitt-t-t2-q.md`), nicht mehr den Schluss von B1. Die Hilfssätze aus Runde 5 bleiben
+liegen. Die Aussage (F) von B1 (`count_bound`) wird nicht verfolgt. Budget Stufe 3 ab hier: höchstens 6 Runden
+(8 bis 13); nach jeder Runde anhalten und berichten, weiter nur auf Go von Justus. Kein `native_decide`.
+
+| Runde | Stufe | Inhalt |
+|---|---|---|
+| 8 | 3 | Vortest B2: Stand-Wache; Aussage-Datei ((1) für `t >= q`, 278, 3295; 264 und 3150 folgen daraus); Gerüst je Glied 1 bis 11; B2 Fassung 2 (nur Form); Prüfer E; Build in Actions |
+| 9 | 3 | Glieder 1 bis 3 |
+| 10 | 3 | Glieder 4 bis 8 (Lochschranke) |
+| 11 | 3 | Glieder 9 bis 11 (Symbolschnitt) |
+| 12 | 3 | Glieder 12 bis 14 |
+| 13 | 3 | Abschluss: Workflow schlägt bei `sorry` und bei Axiomen außer `propext`, `Classical.choice`, `Quot.sound` fehl; Prüfer bestätigt 5.1 Punkte 1, 2, 4 |
+
+**Rückfallregel:** Ist nach Runde 10 die Lochschranke (Glied 8) nicht ohne `sorry` bewiesen, anhalten. Justus
+entscheidet dann, ob stattdessen der Schluss für 264 fertig gemacht wird.
+
 Ist das Zählargument bekannt, ist 264 nur die Startlinie und Stufe 1 entfällt bis auf die
 Positivkontrollen.
 
@@ -85,6 +102,7 @@ Positivkontrollen.
 7. **Ersatz für Protokoll 5.1 Punkt 3** (Entscheidung Justus 29.11.2026, Punkt 2): Die Aussage stammt nicht
    aus formal-conjectures. Statt des wörtlichen Vergleichs vergleicht ein eigener Prüfer die Aussage-Datei
    (`lean/Can464/Challenge.lean`) mit Glied 0, Satz und Folgerungen von B1 und mit dem Steckbrief oben.
+   Ab Runde 8 (Umstellung auf B2): Vergleich mit Glied 0, Satz B2 und Gliedern 12, 13 von B2.
    Punkte 1, 2 und 4 von 5.1 gelten unverändert.
 8. **Lean:** kein `native_decide`. Abschluss erst ohne `sorry`, `#print axioms` nur mit `propext`,
    `Classical.choice`, `Quot.sound`, Build in GitHub Actions. Builds über 10 Minuten nach Actions.
