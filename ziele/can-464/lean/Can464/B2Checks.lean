@@ -6,8 +6,7 @@ and Glied 13 of B2, and small cases of the scaffold definitions, computed by the
 (`decide +kernel`, no native code evaluation). Negative controls: the same cases with a wrong
 value are refuted by the kernel.
 
-The `#print` and `#print axioms` commands at the end write the elaborated statements and their
-axioms into the build log.
+Since round 13 the statements and axioms are printed by the build workflow, not by this file.
 -/
 module
 
@@ -62,50 +61,3 @@ theorem cutRows_ca5 : (cutRows ca5 0 0).card = 2 := by decide +kernel
 theorem cutRows_ca5_ne : (cutRows ca5 0 0).card ≠ 3 := by decide +kernel
 
 end Can464.B2Checks
-
-/-! ### Statements and axioms (written into the build log) -/
-
-set_option pp.letVarTypes true
-set_option pp.coercions.types true
-set_option pp.numericTypes true
-
-#print Can464.lhsB2
-#print Can464.dB2
-#print Can464.b2_bound
-#print Can464.lhsB2_strictMonoOn
-#print Can464.ca_4_6_4_ge_278
-#print Can464.ca_5_7_5_ge_3295
-#print Can464.ca_4_6_4_ge_264
-#print Can464.ca_5_7_5_ge_3150
-
-#print axioms Can464.b2_bound
-#print axioms Can464.lhsB2_strictMonoOn
-#print axioms Can464.ca_4_6_4_ge_278
-#print axioms Can464.ca_5_7_5_ge_3295
-#print axioms Can464.ca_4_6_4_ge_264
-#print axioms Can464.ca_5_7_5_ge_3150
-#print axioms Can464.B2.b2_bound_of_glieder
-#print axioms Can464.B2.glied1
-#print axioms Can464.B2.glied2_step
-#print axioms Can464.B2.lhsB2_eq
-#print axioms Can464.B2.glied2_lhs
-#print axioms Can464.B2.glied3_dedup
-#print axioms Can464.B2.glied3_holes
-#print axioms Can464.B2.glied3_lhs
-#print axioms Can464.B2.holeRhs_eq
-#print axioms Can464.B2.glied3_holeRhs
-#print axioms Can464.B2.glied4
-#print axioms Can464.B2.glied5
-#print axioms Can464.B2.glied6
-#print axioms Can464.B2.glied7_faces
-#print axioms Can464.B2.glied7_sq
-#print axioms Can464.B2.glied8_inj
-#print axioms Can464.B2.glied8
-#print axioms Can464.B2.glied9
-#print axioms Can464.B2.glied10
-#print axioms Can464.B2.glied11_e
-#print axioms Can464.B2.glied11_y
-#print axioms Can464.B2Checks.lhs_4_4_22
-#print axioms Can464.B2Checks.lhs_5_5_170
-#print axioms Can464.B2Checks.holes_row000
-#print axioms Can464.B2Checks.cutRows_ca5

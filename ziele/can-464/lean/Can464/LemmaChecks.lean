@@ -1,11 +1,11 @@
 /-
-Controls for the definitions in `Can464.Lemmas` (round 5), and the axioms of the round-5 lemmas.
+Controls for the definitions in `Can464.Lemmas` (round 5).
 
 Positive controls: small cases computed by the kernel (`decide +kernel`, no native code evaluation)
 agree with the formulas of Glied 1, 4 and 5. Negative controls: the same small cases with a
 wrong value are refuted by the kernel.
 
-The `#print axioms` commands at the end write the axioms of every lemma into the build log.
+Since round 13 the axioms are printed by the build workflow, not by this file.
 -/
 module
 
@@ -43,26 +43,3 @@ theorem agree_dist_one_ne : (agreeSets 1 (![0, 0, 0] : Fin 3 → Fin 3) ![0, 0, 
   decide +kernel
 
 end Can464.LemmaChecks
-
-#print axioms Can464.Lemmas.card_pairs_filter
-#print axioms Can464.Lemmas.card_ball1
-#print axioms Can464.Lemmas.bonferroni
-#print axioms Can464.Lemmas.bonferroni_int
-#print axioms Can464.Lemmas.card_biUnion_le_card
-#print axioms Can464.Lemmas.card_ball1_inter_of_dist_eq_zero
-#print axioms Can464.Lemmas.card_ball1_inter_of_dist_eq_one
-#print axioms Can464.Lemmas.card_ball1_inter_of_dist_eq_two
-#print axioms Can464.Lemmas.card_ball1_inter_of_three_le_dist
-#print axioms Can464.Lemmas.agree_add_dist
-#print axioms Can464.Lemmas.card_agreeSets
-#print axioms Can464.Lemmas.card_agreeSets_of_dist_eq_zero
-#print axioms Can464.Lemmas.card_agreeSets_of_dist_eq_one
-#print axioms Can464.Lemmas.card_agreeSets_of_dist_eq_two
-#print axioms Can464.Lemmas.card_agreeSets_of_three_le_dist
-#print axioms Can464.Lemmas.double_count
-#print axioms Can464.LemmaChecks.ball1_two_three
-#print axioms Can464.LemmaChecks.ball1_two_three_ne
-#print axioms Can464.LemmaChecks.inter_dist_two
-#print axioms Can464.LemmaChecks.inter_dist_one
-#print axioms Can464.LemmaChecks.agree_dist_one
-#print axioms Can464.LemmaChecks.agree_dist_one_ne
