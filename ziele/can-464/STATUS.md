@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (Runde 8, Stufe 3: Vortest B2). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 30.11.2026 (Runde 9, Stufe 3: Glieder 1–3). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). **Seit 30.11.2026 auf B2
   umgestellt** (Entscheidung Justus 30.11.2026): Budget Stufe 3 höchstens 6 Runden (8 bis 13), Plan und Rückfallregel in
@@ -36,7 +36,12 @@ Zuletzt geändert: 30.11.2026 (Runde 8, Stufe 3: Vortest B2). Fassung nach Runde
   Gerüst `lean/Can464/B2Chain.lean` (19 offene Sätze zu Gliedern 1–11, Verkettung `b2_bound_of_glieder` ausgeführt);
   Kontrollen `B2Checks.lean` (`versuche/r8-02-lean-vortest-b2.md`). Build in Actions: Lauf 6 grün (`dfe97ca`, mit
   Linter-Warnung), **Lauf 7 grün** (Zweig `claude/project-thread-ddne1w` @ `331d8be`, 01:28:30–01:30:24 UTC, ohne Linter-Warnung, nur `sorry`-Warnungen: 5 in Challenge, 19 in B2Chain; https://github.com/Justus42/open-conjecture-targets/actions/runs/46335099935). Lean 4.35.0, Mathlib `56a0058` (`v4.35.0`), Cache vom normalen Server. Prüfer E steht aus.
-- **Nächster Schritt:** Prüfer E (eigene Sitzung), dann Bericht an Justus. Runde 9 nur auf Go von Justus.
+- **Runde 8, Prüfer E:** `pruefvermerke/pe-b2-lean.md` (PR #37), Abweichungen A1–A7, Formfehler F1. PR #35–#37 gemergt.
+- **Runde 9 (Stufe 3, Runde 2 von 6, Glieder 1–3; Go Justus 30.11.2026):** Stand-Wache ohne Fund
+  (`versuche/r9-01-stand-wache.md`). Glieder 1–3 ohne `sorry` (9 Sätze), Aussagen und `Challenge.lean` unverändert
+  (`versuche/r9-02-lean-glieder-1-3.md`). **Lauf 8 grün** (`e23ac15`, https://github.com/Justus42/open-conjecture-targets/actions/runs/46358306548).
+  Offen: 10 Sätze in B2Chain, 5 in Challenge. Bedingungen für Runde 10 (Punkt 2) erfüllt.
+- **Nächster Schritt:** Runde 10 (Glieder 4–8), danach anhalten und berichten.
 - **Vormerkung Runde 13:** Workflow soll bei `sorry` und bei Axiomen außer `propext`, `Classical.choice`, `Quot.sound`
   fehlschlagen; dabei `count_bound` entfernen.
 
@@ -88,6 +93,7 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | Workflow-Schritt „List open proofs“ meldete in Lauf 2 „no sorry“ | Suchmuster falsch (Lean schreibt `` `sorry` ``); ab Lauf 3 richtig, drei `sorry` | Lauf 2 und 3 |
 | Status nach Runde 3: „Beide PRs [#19, #20] noch nicht gemergt“ | beide gemergt (`f026b5d`, `64bb0b7`) | `git log main` |
 | B2 Fassung 1 (`297e032`), Glieder 3 und 5: zwei Kleinschritte stillschweigend | Fassung 2: zwei Sätze eingefügt, nur Form | Prüfer D, Befund 2; Entscheidung Justus 30.11.2026, Punkt 2 d |
+| B2 Fassung 2, Zeile 31: verwaistes Bruchstück ``<!-- Beginn Entwurf -->$/,$p' … (keine Ausgabe).`` | entfernt (mit Leerzeile), sonst unverändert; SHA-256 jetzt `25350f77…74c` | Prüfer E, F1; Entscheidung Justus 30.11.2026, Punkt 6 |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
 ## Verbrauch
@@ -110,4 +116,5 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | 7, Sitzung Stand-Wache, Übernahme, Glied-Kontrolle, Status | 0 | 00:33 UTC bis Commit dieses Eintrags (Commits `a2cfbf2` 00:37:12, `297e032` 00:37:38 UTC; Läufe 00:40–Ende siehe `versuche/r7-03-glied-kontrolle.md`) | 0 |
 | 7, Prüfer D (eigene Sitzung) | 0 | Läufe 00:40:50–00:41:08 UTC, Commit `6c7bb55` 00:42:17 UTC (eigene Angaben in `pd-b2.md`) | 0 |
 | 8, Sitzung Stand-Wache, Vortest B2 | 0 | 01:08 UTC bis Commit dieses Eintrags (Commits `a58f6e1` 01:11, `dfe97ca` 01:25, `331d8be` 01:28 UTC; Läufe 6 und 7, je etwa 2 Minuten) | 0 |
+| 9, Sitzung Stand-Wache, Glieder 1–3 | 0 | 05:04 UTC bis Commit dieses Eintrags (Commits `57a0f45` 05:09, `e23ac15` 05:14 UTC; Lauf 8 etwa 2 Minuten) | 0 |
 | Fremdmodell-Anfragen gesamt bis Runde 7 | — | — | 3 abgerechnet: GPT 6.2 Sol 0,03 US-$; GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,53 US-$); dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402; Abbruch nach 230 s, Berechnung unbekannt) |
