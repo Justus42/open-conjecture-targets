@@ -1,0 +1,13 @@
+mode=positive neg=False
+  one row in [2]^3: ell = 3, L = 0 (via G4 identity count, no violation): PASS
+  repetition code: H = 0 and rhs(2) = 0: PASS
+  ternary Hamming code: CA(9;2,4,3), H = 0, rhs(2) = 0: PASS
+  example of link 6: H = 0, face sum 3, rhs(4) = -1: PASS
+  CA(5;2,4,2): (S) is tight for some cut (as found in round 6): PASS
+  A(21) = 189, A(22) = 193, D/q = 192 for (4,6,4): PASS
+  A(169) = 2483, A(170) = 2524, D/q = 2500 for (5,7,5): PASS
+  CA_340_4_6_4.txt: 340 rows, is a CA: PASS
+  CA_4250_5_7_5.txt: 4250 rows, is a CA: PASS
+  enumerator: CA(5;2,4,2) sets = 16: PASS
+  enumerator: CA(4;2,4,2) multisets = 0: PASS
+  ALL PASS

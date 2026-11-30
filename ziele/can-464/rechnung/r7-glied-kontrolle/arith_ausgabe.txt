@@ -1,0 +1,10 @@
+mode=arith neg=False
+Arithmetic (q = 2..11, n = q+1..15, u, e, x = 0..399):
+  G11 q^t + ns q^(t-1) - q^n = D/q (arith)                       tested       85  violations 0
+  G2 2J - ns <= G(u+1) - G(u)                                    tested    34000  violations 0
+  G2 2J - ns = n(n-q)                                            tested       85  violations 0
+  G2 A(x+1) - A(x) >= t                                          tested    34000  violations 0
+  G2 n <= n(n-q)                                                 tested       85  violations 0
+  G3 rhs(2) = q^n-(1+ns)q^(n-2)+G(e)-e                           tested    34000  violations 0
+  G3 rhs(2) step in e >= n - 1                                   tested    34000  violations 0
+  G7 floor(e/s)s^2 + r_e^2 = se - P(e)                           tested    34000  violations 0

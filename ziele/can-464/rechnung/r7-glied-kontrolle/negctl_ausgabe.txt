@@ -1,0 +1,8 @@
+mode=negctl neg=False
+  G1 'm_{T,u} >= 1' on CA(5;2,4,2) minus a row: fired
+  G9 'cut is CA' on CA(340;4,6,4) minus last row (some cut fails): fired
+  G3 'dedup keeps strength' rejects [(0,0,0),(0,0,0)] as CA(.;1,3,2): fired
+  G4 'ball <=> occupied line' fails when balls have radius 2: fired
+  G4 'L >= 0' fails for sum (c_g - 2): fired
+  G10 'a matching j exists' fails for the hole 110 of the cut {000}: fired
+  6 of 6 fired

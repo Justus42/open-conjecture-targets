@@ -1,0 +1,70 @@
+mode=random neg=False
+  cell (2,4,2): 60 arrays, N 5..6
+  cell (3,5,2): 60 arrays, N 10..13
+  cell (4,6,2): 50 arrays, N 21..27
+  cell (5,7,2): 30 arrays, N 42..57
+  cell (2,4,3): 40 arrays, N 9..13
+  cell (3,5,3): 40 arrays, N 33..42
+  cell (4,6,3): 20 arrays, N 111..138
+  cell (3,5,4): 15 arrays, N 64..98
+  cell (4,6,4): 13 arrays, N 340..434
+  G1 m_{T,u} >= 1 for all u                                      tested     6470  violations 0
+  G1 non-first indices = P - q^v                                 tested     6470  violations 0
+  G1 sum (m-1) = P - q^v                                         tested     6470  violations 0
+  G10 (S) N - M - H <= n x                                       tested     6744  violations 0
+  G10 N - M - H <= total charges                                 tested     6744  violations 0
+  G10 charges on T_j <= x                                        tested     6744  violations 0
+  G10 charges per j are distinct indices                         tested     6744  violations 0
+  G10 every charged index is not a first occurrence on T_j       tested     6744  violations 0
+  G10 for w in a cut ball a j with matching T_j-tuple exists     tested     6744  violations 0
+  G10 unloaded indices <= H                                      tested     6744  violations 0
+  G11 (1) D/q <= tx + G(y)                                       tested      546  violations 0
+  G11 D/q <= tx + G(e) [other symbol]                            tested     3848  violations 0
+  G11 D/q <= tx + G(e) [rarest]                                  tested     2896  violations 0
+  G11 G(e) <= G(y) (rarest)                                      tested     2896  violations 0
+  G11 q^t + ns q^(t-1) - q^n = D/q                               tested      546  violations 0
+  G3 dedup keeps H                                               tested     2592  violations 0
+  G3 dedup keeps strength n-2                                    tested     2592  violations 0
+  G3 rhs(2) at e' <= rhs(2) at e                                 tested     2592  violations 0
+  G4 (3) H <= q^n-(1+ns)M+qL+sum C(d,2)                          tested     4808  violations 0
+  G4 H = q^n - M - #{w notin U: d>0}                             tested     4808  violations 0
+  G4 L >= 0                                                      tested     4808  violations 0
+  G4 ell = nM - L                                                tested     4808  violations 0
+  G4 sum_{w notin U} d(w) = q(nM-L) - nM                         tested     4808  violations 0
+  G4 w in a ball <=> w on an occupied line                       tested     4808  violations 0
+  G5 every face has m_F >= 1                                     tested     4808  violations 0
+  G5 sum_{w notin U} C(d,2) = sum_F (ab - m)                     tested     4808  violations 0
+  G6 (4) H <= q^n-(1+ns)M+sum_F[(a-1)(b-1)+m-1]                  tested     4808  violations 0
+  G6 qL <= (n-1)L                                                tested     4808  violations 0
+  G6 sum_F (2m-a-b) = (n-1)L                                     tested     4808  violations 0
+  G7 (a-1)(b-1) <= min(z,s)^2                                    tested   837966  violations 0
+  G7 sum min(z,s)^2 <= se - P(e) (per orientation)               tested    40412  violations 0
+  G7 sum_F z_F = e (per orientation)                             tested    40412  violations 0
+  G8 (2) H <= q^n-(1+ns)M+J[qe-P(e)]                             tested     7400  violations 0
+  G9 M >= q^(t-1) [other symbol]                                 tested     3848  violations 0
+  G9 M >= q^(t-1) [rarest]                                       tested     2896  violations 0
+  G9 cut is CA(M; n-2, n, q) [other symbol]                      tested     3848  violations 0
+  G9 cut is CA(M; n-2, n, q) [rarest]                            tested     2896  violations 0
+  G9 e <= y (rarest)                                             tested     2896  violations 0
+  [dup] G4 (3) H <= q^n-(1+ns)M+qL+sum C(d,2)                    tested     2592  violations 0
+  [dup] G4 H = q^n - M - #{w notin U: d>0}                       tested     2592  violations 2592
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=0 lhs=0 rhs=-1
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=1 lhs=0 rhs=-1
+  [dup] G4 L >= 0                                                tested     2592  violations 0
+  [dup] G4 ell = nM - L                                          tested     2592  violations 0
+  [dup] G4 sum_{w notin U} d(w) = q(nM-L) - nM                   tested     2592  violations 2592
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=0 lhs=7 rhs=4
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=1 lhs=7 rhs=4
+  [dup] G4 w in a ball <=> w on an occupied line                 tested     2592  violations 0
+  [dup] G5 every face has m_F >= 1                               tested     2592  violations 0
+  [dup] G5 sum_{w notin U} C(d,2) = sum_F (ab - m)               tested     2592  violations 2592
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=0 lhs=2 rhs=-1
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=1 lhs=2 rhs=-1
+  [dup] G6 (4) H <= q^n-(1+ns)M+sum_F[(a-1)(b-1)+m-1]            tested     2592  violations 605
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=0 lhs=0 rhs=-1
+      e.g. random(2,4,2)#0 N=8 +dup cut c=0 a=1 lhs=0 rhs=-1
+  [dup] G6 qL <= (n-1)L                                          tested     2592  violations 0
+  [dup] G6 sum_F (2m-a-b) = (n-1)L                               tested     2592  violations 0
+  [dup] G7 (a-1)(b-1) <= min(z,s)^2                              tested   423114  violations 0
+  [dup] G7 sum min(z,s)^2 <= se - P(e) (per orientation)         tested    22158  violations 0
+  [dup] G7 sum_F z_F = e (per orientation)                       tested    22158  violations 0
