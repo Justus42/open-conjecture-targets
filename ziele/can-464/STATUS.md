@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 15, Behauptung B3; Entscheidung Justus 30.11.2026). Ältere Fassungen:
+Zuletzt geändert: 30.11.2026 (nach Runde 15b; Entscheidung Justus 30.11.2026). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
@@ -13,7 +13,13 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15, Behauptung B3; Entscheidung Justus
   zugelassen): B3 als Kette (`behauptungen/b3-radius2-q-ungerade.md`, Glieder 0–10, nur mit `F(e)`), Rechnertest
   (`versuche/r15-02-b3-rechnertest.md`, a–e ohne Verletzung; Negativkontrolle `q = 4` trifft genau Glied 3; d) schwach,
   Lochschranke `q = 5`, `e > 0` fern vom RS-Array ungetestet), Prüfer H (`pruefvermerke/ph-b3.md`: alle 11 Glieder
-  gelten, Belegart Herleitung plus Suche). Kein Wort zu Neuheit: Kounias–Petros 1975 ungelesen.
+  gelten, Belegart Herleitung plus Suche). +1 für ungerades q bekannt (Bespalov, arXiv 2008.13260,
+  Korollar 1). Überschuss dort und in arXiv 2012.02183 nicht gefunden. JCTA-Fassung ungelesen. Kein Wort zu Neuheit.
+  Kounias–Petros liefert nur das +1 und wird nicht besorgt (`versuche/r15-03-literaturabgleich-bespalov.md`).
+- **Runde 15b** (`versuche/r15b-01-nachtrag.md`): Teil d) mit lokaler Suche: Positivkontrolle `q = 3` bestanden,
+  Lauf `q = 5` ohne Ergebnis (Startfehler, Budget verbraucht), Lochschranke `q = 5`, `e > 0` weiter ungetestet; LP aus Runde 14 enthält
+  die Delsarte-Ungleichungen; A3 eingeschätzt; Zelle `(6,9,7)`: 117650 folgt aus der Literatur (Bespalov) und fehlt in
+  ca-tools (dort 117649), nicht gemeldet.
 - **Nächster Schritt:** wartet auf Justus (Lean für B3 erst nach seiner Entscheidung). Nichts nach außen.
 - **Letzte Stand-Wache:** 30.11.2026, 17:13–17:20 UTC (`versuche/r15-01-stand-wache.md`): ca-tools `main @ 4f06702`,
   Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)` 117649, `(4,6,4)` 257, `(5,7,5)` 3126 unverändert; covering-arrays-theory
@@ -47,6 +53,8 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15, Behauptung B3; Entscheidung Justus
 
 - Ob eine äußere Prüfstelle die Aufteilung `Challenge.lean` / `Solution.lean` annimmt, ist unbelegt (keine Einreichung).
 - A3 und A7 bleiben behauptet.
+- Ansatz „Bitrades und Eigenwerte für B2“: eingeschätzt, nicht versucht, wenig Aussicht (Bericht
+  `versuche/r15-03-literaturabgleich-bespalov.md`, Punkt 6).
 
 ## Verbrauch gesamt
 
@@ -56,5 +64,6 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15, Behauptung B3; Entscheidung Justus
 | Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 und 0,25 US-$ (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt); dazu Gemini-App (Entwurf B3, Aufträge C, D; Kosten nicht beziffert). Angaben von Justus 30.11.2026 |
 | Runde 14 | 0 | 0; Dauer 11:51–12:35 UTC, LP unter 2 s je Zelle, IP `(4,6,4)` 30 Minuten |
 | Runde 15 | 1 (Prüfer H, 12 Minuten) | 0; Dauer 17:11–17:35 UTC, Rechnungen zusammen unter 3 Minuten auf einem Kern |
+| Runde 15b | 0 | 0; Dauer 18:12–18:45 UTC, Rechnung 25 Minuten auf einem Kern (davon 25 ohne Ergebnis) |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.

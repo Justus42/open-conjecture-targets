@@ -1,0 +1,6 @@
+q=3 n=4 strength=1 seed=1 seconds_per_e=8 restarts=2
+  e= 0 M=3 max H2=0 F(e)=0 max H2/F=nan starts=2 moves=62582
+  e= 1 M=4 max H2=4 F(e)=9 max H2/F=0.4444 starts=2 moves=88581
+  e= 2 M=5 max H2=6 F(e)=48 max H2/F=0.1250 starts=2 moves=124686
+  e= 3 M=6 max H2=9 F(e)=117 max H2/F=0.0769 starts=2 moves=169465
+  e= 4 M=7 max H2=12 F(e)=216 max H2/F=0.0556 starts=2 moves=192687
