@@ -1,0 +1,13 @@
+q=5 n=6 strength=3 seed=20261130 seconds_per_e=0 restarts=1 vortest=True
+  e= 1: start set built=True size=126 H2=0 swap move possible=True (0.0s)
+  e= 2: start set built=True size=127 H2=0 swap move possible=True (0.0s)
+  e= 3: start set built=True size=128 H2=0 swap move possible=True (0.0s)
+  e= 4: start set built=True size=129 H2=0 swap move possible=True (0.0s)
+  e= 5: start set built=True size=130 H2=0 swap move possible=True (0.0s)
+  e= 6: start set built=True size=131 H2=0 swap move possible=True (0.0s)
+  e= 7: start set built=True size=132 H2=0 swap move possible=True (0.0s)
+  e= 8: start set built=True size=133 H2=0 swap move possible=True (0.0s)
+  e= 9: start set built=True size=134 H2=0 swap move possible=True (0.0s)
+  e=10: start set built=True size=135 H2=0 swap move possible=True (0.0s)
+  e=11: start set built=True size=136 H2=0 swap move possible=True (0.0s)
+  e=12: start set built=True size=137 H2=0 swap move possible=True (0.0s)
