@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (Runde 12, Stufe 3: Verbindung zur Aussage-Datei). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 30.11.2026 (Runde 13, Stufe 3 beendet: Abschluss, Prüfer F). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
 - **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). **Seit 30.11.2026 auf B2
   umgestellt** (Entscheidung Justus 30.11.2026): Budget Stufe 3 höchstens 6 Runden (8 bis 13), Plan und Rückfallregel in
@@ -56,8 +56,17 @@ Zuletzt geändert: 30.11.2026 (Runde 12, Stufe 3: Verbindung zur Aussage-Datei).
   **Lauf 12 grün** (`aec9daf`, https://github.com/Justus42/open-conjecture-targets/actions/runs/46373772292), Axiome nur
   `propext`, `Classical.choice`, `Quot.sound`. Lauf 11 rot (eigener Fehler, gesperrtes Wort im Kommentar). `sorry`: 5 in
   `Challenge.lean` (mit Absicht), sonst 0. Kein Prüfer. Anhalten und berichten (Punkt 4).
-- **Runde 13 vorbereitet, nicht aktiv** (Punkt 5): `versuche/r13-vorbereitung/` (Workflow-Entwurf, `Challenge.lean` ohne
-  `count_bound`, Diff gegen den Stand von Prüfer E).
+- **Runde 13 (Stufe 3, Runde 6 von 6, Abschluss; Go Justus 30.11.2026 nach PR #39):** Stand-Wache ohne Fund
+  (`versuche/r13-01-stand-wache.md`). `count_bound` aus `Challenge.lean` entfernt (PR #40); Workflow schlägt fehl bei `sorry`
+  außerhalb von `Challenge.lean`, bei fremden Axiomen und bei fehlender `rfl`-Bindung (PR #41, Merge durch Justus);
+  Negativkontrollen N1–N4 in Actions rot wie erwartet (`versuche/r13-02-aussage-und-workflow.md`). **Lauf 18 grün** am
+  endgültigen Commit `719427f` (https://github.com/Justus42/open-conjecture-targets/actions/runs/46381670382; Lean 4.35.0,
+  Mathlib `56a0058`, Cache `https://cache.mathlib.org/mathlib4-master`), Log `versuche/r13-lauf18-log.txt`.
+  **Prüfer F** (`pruefvermerke/pf-b2-lean-abschluss.md`, PR #42): Punkte a–f bestätigt. Sein Befund B2 (5.1 Punkt 3 nicht
+  erfüllt) ist für dieses Ziel durch `ZIEL.md` Nr. 7 ersetzt (Entscheidung Justus 29.11.2026, Punkt 2: eigener
+  Vergleichsprüfer); diesen Vergleich haben Prüfer E und F (Punkt f) geleistet. Sein Befund B1 (Log fehlte im Commit)
+  ist behoben (siehe Korrekturen). Damit 5.1 Punkte 1, 2, 4 und Ersatz für 3 erfüllt.
+- **Stufe 3 beendet, Budget verbraucht.** Anhalten (Entscheidung Justus, Punkt 5). Nichts nach außen, keine Einreichung.
 
 ## Stand-Wache
 
@@ -77,12 +86,14 @@ Zuletzt geändert: 30.11.2026 (Runde 12, Stufe 3: Verbindung zur Aussage-Datei).
 
 | Nr. | Aussage | Status | Belegart | Fundstelle |
 |---|---|---|---|---|
-| A1 | `CAN(4, 6, 4) >= 264` | behauptet | Herleitung; Prosa-Kette von Prüfer A bestätigt (`pruefvermerke/pa-b1.md`), Zahlen von Prüfer B wiederholt (`pruefvermerke/pb-zahlen.md`); kein Lean, daher nicht „geprüft“ | `behauptungen/b1-zaehlschranke-t-t2-q.md`, Folgerung 2 |
-| A2 | `CAN(5, 7, 5) >= 3150` | behauptet | wie A1 | ebenda, Folgerung 3 |
-| A3 | allgemeine Fassung für `CAN(t, t + 2, q)`, nichttrivial für `t >= q` | behauptet | wie A1 | ebenda, Satz und Folgerung 1 |
-| A4 | `CAN(4, 6, 4) >= 278` | behauptet | Herleitung; Prosa-Kette B2 von Prüfer D bestätigt (`pruefvermerke/pd-b2.md`, PR #34); Glied-Kontrolle 1–11 Belegart Suche; Zahlen in zwei Programmen (R6-P2, Prüfer D); kein Lean, daher nicht „geprüft“ | `behauptungen/b2-symbolschnitt-t-t2-q.md` @ `297e032`, Glied 12 |
-| A5 | `CAN(5, 7, 5) >= 3295` | behauptet | wie A4 | ebenda, Glied 13 |
-| A6 | allgemeine Fassung (1) für `CAN(t, t + 2, q)`, `t >= q >= 2` | behauptet | wie A4 | ebenda, Satz B2 |
+| A1 | `CAN(4, 6, 4) >= 264` | geprüft | Folgerung aus A4 in Lean (`Solution.ca_4_6_4_ge_264`, `le_trans`); Lauf 18, Prüfer F. Die Prosa-Kette B1 dafür ist nicht formalisiert | `lean/Can464/Solution.lean`; früher `behauptungen/b1-zaehlschranke-t-t2-q.md`, Folgerung 2 |
+| A2 | `CAN(5, 7, 5) >= 3150` | geprüft | Folgerung aus A5 in Lean (`Solution.ca_5_7_5_ge_3150`), sonst wie A1 | ebenda; früher B1, Folgerung 3 |
+| A3 | allgemeine Fassung für `CAN(t, t + 2, q)`, nichttrivial für `t >= q` (Formel (F) aus B1) | behauptet | Prosa wie bisher (Prüfer A, B); in Lean nicht bewiesen, `count_bound` in Runde 13 entfernt | `behauptungen/b1-zaehlschranke-t-t2-q.md`, Satz und Folgerung 1 |
+| A4 | `CAN(4, 6, 4) >= 278` | geprüft | Lean nach 5.1 mit Ersatz für Punkt 3 (`ZIEL.md` Nr. 7): `Solution.ca_4_6_4_ge_278` ohne `sorry`, per `rfl` an `Challenge.lean` gebunden, Axiome nur `propext`, `Classical.choice`, `Quot.sound`; Lauf 18 an `719427f`; Prüfer E und F (`pruefvermerke/pf-b2-lean-abschluss.md`) | `lean/Can464/Challenge.lean` (SHA-256 `2ba467f9…f0`), `lean/Can464/Solution.lean` |
+| A5 | `CAN(5, 7, 5) >= 3295` | geprüft | wie A4, `Solution.ca_5_7_5_ge_3295` | ebenda |
+| A6 | allgemeine Fassung (1) für `CAN(t, t + 2, q)`, `t >= q >= 2` | geprüft (in der Fassung von `b2_bound`) | wie A4, `Solution.b2_bound` und `Solution.lhsB2_strictMonoOn`. Gilt in der Lean-Fassung: alle Größen in `ℤ`, (1) mit `q` multipliziert, doppelte Zeilen erlaubt | ebenda |
+
+Status A1, A2, A4–A6 „geprüft“ seit 30.11.2026 (Entscheidung Justus, Runde 13, Punkt 4: nur bei Bestätigung aller Punkte a–f durch Prüfer F). Gilt erst als belegt, wenn PR #40, #41 und #42 gemergt sind.
 
 Kontrollen der Runde 2 (vom Autor der Kette selbst, keine Prüfung): Programm 1 an 124 Zellen von ca-tools
 und 39 Literaturwerten nie über dem wahren Wert; Glied-Kontrolle an 5 optimalen Arrays und dem 340er:
@@ -108,6 +119,7 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | Status nach Runde 3: „Beide PRs [#19, #20] noch nicht gemergt“ | beide gemergt (`f026b5d`, `64bb0b7`) | `git log main` |
 | B2 Fassung 1 (`297e032`), Glieder 3 und 5: zwei Kleinschritte stillschweigend | Fassung 2: zwei Sätze eingefügt, nur Form | Prüfer D, Befund 2; Entscheidung Justus 30.11.2026, Punkt 2 d |
 | B2 Fassung 2, Zeile 31: verwaistes Bruchstück ``<!-- Beginn Entwurf -->$/,$p' … (keine Ausgabe).`` | entfernt (mit Leerzeile), sonst unverändert; SHA-256 jetzt `25350f77…74c` | Prüfer E, F1; Entscheidung Justus 30.11.2026, Punkt 6 |
+| R13-02: Log von Lauf 18 als `versuche/r13-lauf18.log` (Commit `728723b`) | Datei war wegen `*.log` in `.gitignore` nicht committet; nachgereicht als `versuche/r13-lauf18-log.txt`, gleicher Inhalt (SHA-256 `b7349d4a…0413`) | Prüfer F, Befund B1 |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
 ## Verbrauch
@@ -134,4 +146,6 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | 10, Sitzung Stand-Wache, Glieder 4–8 | 0 (dieselbe Sitzung wie Runde 9) | 05:17 UTC bis Commit dieses Eintrags (Commits `6b3d2c2` 05:19, `7701082` 05:27 UTC; Lauf 9 etwa 2 Minuten) | 0 |
 | 11, Sitzung Stand-Wache, Glieder 9–11 | 0 | 07:04 UTC bis Commit dieses Eintrags (Commits `e49cc03` 07:08, `bb4f814` 07:19, `63ece96` 07:20 UTC; Lauf 10 etwa 2 Minuten) | 0 |
 | 12, Sitzung Stand-Wache, Verbindung, Vorbereitung 13 | 0 | 07:22 UTC bis Commit dieses Eintrags (Commits `7d56637` 07:24, `9bbaa36` 07:25, `aec9daf` 07:26 UTC; Läufe 11 und 12) | 0 |
+| 13, Sitzung Stand-Wache, Aussage-Datei, Workflow | 0 | 08:11 UTC bis Commit dieses Eintrags (Commits `91302af` 08:12, `5329602`, Workflow-Zweig bis `719427f`; Läufe 13–18, je etwa 2 Minuten) | 0 |
+| 13, Prüfer F (eigene Sitzung) | 0 | Angaben in `pruefvermerke/pf-b2-lean-abschluss.md` | 0 |
 | Fremdmodell-Anfragen gesamt bis Runde 7 | — | — | 3 abgerechnet: GPT 6.2 Sol 0,03 US-$; GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,53 US-$); dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402; Abbruch nach 230 s, Berechnung unbekannt) |

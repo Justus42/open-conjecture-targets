@@ -51,7 +51,7 @@ wird vor dem Prüfen zu einer Zeile zusammengefügt. N2b bestätigt die Korrektu
   08:26:10–08:28:21 UTC, https://github.com/Justus42/open-conjecture-targets/actions/runs/46381670382 (Job 141722000166).
 - Lean 4.35.0 (`eb6cafb`), Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` (`v4.35.0`), Cache von
   `https://cache.mathlib.org/mathlib4-master`.
-- Log als Datei: `versuche/r13-lauf18.log` (446 Zeilen, SHA-256 `b7349d4a…0413`; Zugangsdaten von GitHub maskiert).
+- Log als Datei: `versuche/r13-lauf18-log.txt` (446 Zeilen, SHA-256 `b7349d4a…0413`; Zugangsdaten von GitHub maskiert).
 - `sorry`: 4 in `Challenge.lean` (Z. 72, 79, 84, 89), sonst keine. Nur diese 4 Warnungen.
 - SHA-256 im Log: `Challenge.lean` `2ba467f9…f0`, `Solution.lean` `6b5e426d…51c3`.
 - Bindung und Axiome: „OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound“.
@@ -64,6 +64,8 @@ wird vor dem Prüfen zu einer Zeile zusammengefügt. N2b bestätigt die Korrektu
   geschnitten. Nicht committet.
 - Der erste Axiom-Parser war zeilenweise (siehe N2). Die grünen Läufe 16 (alter Parser, `06fff02`) und 18 (neuer Parser)
   haben dieselben Lean-Dateien.
+- Das Log lag zuerst als `versuche/r13-lauf18.log` vor und wurde wegen `*.log` in `.gitignore` stillschweigend nicht
+  committet (Prüfer F, Befund B1). Nachgereicht als `versuche/r13-lauf18-log.txt`, Inhalt gleich (SHA-256 `b7349d4a…0413`).
 - Die Negativkontrollen liegen als Commits mit Rücknahme in der Geschichte des Workflow-Zweigs.
 - Auftrag nennt „fünf Aussagen“; `Challenge.lean` enthält jetzt sechs Sätze (`b2_bound`, `lhsB2_strictMonoOn`, 278, 3295,
   264, 3150). Alle sechs sind gebunden.
