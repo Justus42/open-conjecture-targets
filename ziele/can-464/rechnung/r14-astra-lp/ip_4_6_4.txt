@@ -2,3 +2,7 @@ Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence t
 Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
 (4,6,4): LP averaged first feasible x = 19, LP full model first feasible x = 19 [82.1s]
   x=19 (N=275): HiGHS MIP status Infeasible [0.8s]
+  x=20 (N=276): HiGHS MIP status Infeasible [1091.5s]
+  x=21 (N=277): HiGHS MIP status Time limit reached [627.6s]
+  IP at x=21 not decided (Time limit reached); stop
+  total 1803.6s

@@ -7,8 +7,9 @@ Programm: `rechnung/r14-astra-lp/`. Kein Beweisversuch, keine neue Aussage.
 ## Ergebnis
 
 **Das Programm liefert für `(4, 6, 4)` nicht mehr als 278.** Das gemittelte LP allein ergibt `N >= 275`, mit (1) aus
-B2 als Vorfilter genau 278; das ganzzahlige Programm: siehe Tabelle. Nach der vorab festgelegten Regel (unter 285)
-endet damit Stufe 2, es folgt der Meldeweg mit 278. Keine Zelle verletzt die Messlatte.
+B2 als Vorfilter genau 278; das ganzzahlige Programm schließt in 30 Minuten nur 275 und 276 aus (HiGHS, ohne exaktes Zertifikat), bei 277 brach
+es am Zeitlimit ab. Ob das IP mit mehr Zeit über 278 oder gar 285 käme, ist **unbelegt**. Nach der vorab festgelegten
+Regel (unter 285) endet damit Stufe 2, es folgt der Meldeweg mit 278. Keine Zelle verletzt die Messlatte.
 
 | Zelle | Messlatte | LP allein | (1) aus B2 | LP mit Vorfilter | ganzzahlig (volles Modell) |
 |---|---|---|---|---|---|
@@ -17,7 +18,7 @@ endet damit Stufe 2, es folgt der Meldeweg mit 278. Keine Zelle verletzt die Mes
 | `(4,6,2)` | 21 | 20 | 19 | **20** | 20 |
 | `(3,5,3)` | 33 | 30 | 32 | **32** | 32 |
 | `(4,6,3)` | ≤ 111 | 92 | 93 | **93** | 93 |
-| `(4,6,4)` | ≤ 340 | 275 | 278 | **278** | IP44 |
+| `(4,6,4)` | ≤ 340 | 275 | 278 | **278** | offen: ≥ 277 (bei 275 und 276 unzulässig), 277 nach 30 Min. unentschieden |
 
 Einzige Zelle, an der das Programm über (1) aus B2 hinausgeht: `(4,6,2)` mit 20 statt 19 (wahrer Wert 21,
 Johnson–Entringer). Das Fremdmodell hatte wenig Gewinn erwartet; das trifft zu.
@@ -83,10 +84,10 @@ dafür einen Verzweigungsbaum; nicht gebaut).
 
 ## Offene Punkte
 
-- IP-Unzulässigkeit ohne exaktes Zertifikat.
+- IP-Unzulässigkeit ohne exaktes Zertifikat. IP `(4,6,4)` bei `x = 21` (277) offen; `x = 20` brauchte 18 Minuten.
 - Kounias–Petros 1975 nicht im Wortlaut gelesen (nur die Lesart von ca-tools, `r14-01-stand-wache.md`).
 - Nichts hiervon ist von einem unabhängigen Prüfer nachgerechnet (Protokoll 5.2 verlangt zwei Programme).
 
 ## Empfehlung
 
-Abbrechen: Das Programm erreicht 285 nicht. Nach der Entscheidungsregel endet Stufe 2; Meldeweg mit 278.
+Abbrechen: Das Programm erreicht 285 nicht (LP mit Vorfilter 278; IP in 30 Minuten nicht über 277 entschieden). Nach der Entscheidungsregel endet Stufe 2; Meldeweg mit 278.
