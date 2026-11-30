@@ -1,0 +1,1 @@
+q=3 e=1: sets=3440 maxH2=4 all links hold=True

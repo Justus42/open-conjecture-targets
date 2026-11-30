@@ -1,0 +1,11 @@
+(I.14) residual: 0
+  q=3 residual numeric: 0
+  q=5 residual numeric: 0
+  q=7 residual numeric: 0
+  q=9 residual numeric: 0
+  q=11 residual numeric: 0
+domination gaps P1,P2,P3: [-(9*q**2 - 7*q - 24*binomial(q, 2))/(q + 1), 2*(3*q**2 - 8*q + 1)/((q - 1)*(q + 1)), 0]
+  gaps >= 0 for odd q in 3..39
+F(e) residual: 0
+F(e) = 3q(q-2)e + 2q(3q-4)C(e,2) residual: 0
+(I.6) expansion residual: 0

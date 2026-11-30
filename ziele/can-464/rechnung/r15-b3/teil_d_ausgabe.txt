@@ -1,0 +1,19 @@
+seed=20261130 samples=112
+  G1 e= 1: samples=  6 max H2=   0 F(e)=   45 max H2/F=0
+  G1 e= 2: samples=  6 max H2=   0 F(e)=  200 max H2/F=0
+  G1 e= 3: samples=  6 max H2=   0 F(e)=  465 max H2/F=0
+  G1 e= 4: samples=  6 max H2=   0 F(e)=  840 max H2/F=0
+  G1 e= 5: samples=  6 max H2=   0 F(e)= 1325 max H2/F=0
+  G1 e= 6: samples=  6 max H2=   0 F(e)= 1920 max H2/F=0
+  G1 e= 7: samples=  6 max H2=   0 F(e)= 2625 max H2/F=0
+  G1 e= 8: samples=  6 max H2=   0 F(e)= 3440 max H2/F=0
+  G2 e= 3: samples= 13 max H2=   0 F(e)=  465 max H2/F=0
+  G2 e= 4: samples=  4 max H2=   0 F(e)=  840 max H2/F=0
+  G2 e= 6: samples=  9 max H2=   0 F(e)= 1920 max H2/F=0
+  G2 e= 7: samples=  6 max H2=   0 F(e)= 2625 max H2/F=0
+  G2 e= 8: samples=  5 max H2=   0 F(e)= 3440 max H2/F=0
+  G2 e= 9: samples=  8 max H2=   0 F(e)= 4365 max H2/F=0
+  G2 e=10: samples=  2 max H2=   0 F(e)= 5400 max H2/F=0
+  G2 e=11: samples=  3 max H2=   0 F(e)= 6545 max H2/F=0
+  G2 e=12: samples= 14 max H2=   1 F(e)= 7800 max H2/F=0.0001
+violations: none
