@@ -28,8 +28,6 @@ Datei `versuche/openrouter/r6-astra-b2-entwurf.md` auf `main @ 12b6378`, SHA-256
 Nachprüfbar mit: `diff <(tail -n +15 versuche/openrouter/r6-astra-b2-entwurf.md) <(sed -n '/^<!-- Beginn Entwurf -->$/,$p' behauptungen/b2-symbolschnitt-t-t2-q.md | tail -n +2)`. Die Ausgabe zeigt genau die zwei
 geänderten Zeilen (Glied 3 und Glied 5), jeweils nur um den eingefügten Satz verlängert.
 
-<!-- Beginn Entwurf -->$/,$p' behauptungen/b2-symbolschnitt-t-t2-q.md | tail -n +2)` (keine Ausgabe).
-
 <!-- Beginn Entwurf -->
 
 **Satz B2.** Seien \(t\ge q\ge2\) ganze Zahlen und \(k=t+2\). Für jedes \(CA(N;t,k,q)\), auch mit wiederholten Zeilen, gilt \(N=q^t+x\) mit einer ganzen Zahl \(x\ge0\). Setze
