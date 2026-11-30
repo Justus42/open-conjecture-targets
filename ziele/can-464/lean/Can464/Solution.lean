@@ -14,7 +14,7 @@ repeated here word for word, in the namespace `Can464.Solution`. The `example`s 
 * Glied 12 and 13: `278` and `3295`; then `264` and `3150` as corollaries.
 * Glied 14: the five comparison cells; only the bounds from B2 are stated, not the true values.
 
-All numerical values are computed by the kernel (`decide +kernel`); no `native_decide`.
+All numerical values are computed by the kernel (`decide +kernel`), without native code.
 -/
 module
 

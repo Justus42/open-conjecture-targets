@@ -1,0 +1,77 @@
+--- ../../../../.github/workflows/can-464-lean.yml	2026-11-30 05:03:49.190512880 +0000
++++ can-464-lean.yml.entwurf	2026-11-30 07:26:31.877311578 +0000
+@@ -45,32 +45,62 @@
+       - name: Build
+         run: lake build 2>&1 | tee build.txt
+ 
+-      - name: List open proofs (sorry)
+-        run: grep -n 'declaration uses' build.txt || echo "no sorry"
++      - name: Fail on sorry outside the statement file
++        run: |
++          # Challenge.lean keeps its sorry on purpose (statements only); every other file must be
++          # free of sorry. Lean 4.35.0 writes "declaration uses `sorry`"; only the prefix is matched.
++          grep -n "declaration uses" build.txt || true
++          if grep "declaration uses" build.txt | grep -v 'Can464/Challenge.lean:'; then
++            echo "sorry outside Challenge.lean"; exit 1
++          fi
++          n=$(grep -c "Can464/Challenge.lean:.*declaration uses" build.txt || true)
++          echo "sorry in Challenge.lean: $n"
+ 
+       - name: Print statements (as elaborated by Lean)
+         run: |
+           cat > /tmp/Statements.lean <<'LEAN'
+-          import Can464.Challenge
++          import Can464.Solution
+           set_option pp.letVarTypes true
+           set_option pp.coercions.types true
+           set_option pp.numericTypes true
+           #print Can464.IsCoveringArray
+-          #print Can464.count_bound
+-          #print Can464.ca_4_6_4_ge_264
+-          #print Can464.ca_5_7_5_ge_3150
++          #print Can464.lhsB2
++          #print Can464.dB2
++          #check @Can464.b2_bound
++          #check @Can464.lhsB2_strictMonoOn
++          #check @Can464.ca_4_6_4_ge_278
++          #check @Can464.ca_5_7_5_ge_3295
++          #check @Can464.Solution.b2_bound
++          #check @Can464.Solution.lhsB2_strictMonoOn
++          #check @Can464.Solution.ca_4_6_4_ge_278
++          #check @Can464.Solution.ca_5_7_5_ge_3295
+           LEAN
+           lake env lean /tmp/Statements.lean
+ 
+-      - name: Print axioms
++      - name: Check axioms (fail on anything but propext, Classical.choice, Quot.sound)
+         run: |
+           cat > /tmp/Axioms.lean <<'LEAN'
+-          import Can464.Challenge
++          import Can464.Solution
+           import Can464.DefinitionChecks
+-          #print axioms Can464.count_bound
+-          #print axioms Can464.ca_4_6_4_ge_264
+-          #print axioms Can464.ca_5_7_5_ge_3150
++          #print axioms Can464.Solution.b2_bound
++          #print axioms Can464.Solution.lhsB2_strictMonoOn
++          #print axioms Can464.Solution.ca_4_6_4_ge_278
++          #print axioms Can464.Solution.ca_5_7_5_ge_3295
++          #print axioms Can464.Solution.ca_4_6_4_ge_264
++          #print axioms Can464.Solution.ca_5_7_5_ge_3150
+           #print axioms Can464.DefinitionChecks.ca5_isCoveringArray
+           #print axioms Can464.DefinitionChecks.ca5Minus_not_isCoveringArray
+           LEAN
+-          lake env lean /tmp/Axioms.lean
++          lake env lean /tmp/Axioms.lean 2>&1 | tee axioms.txt
++          # every line must name only the three standard axioms
++          n=$(grep -c "depends on axioms" axioms.txt || true)
++          if [ "$n" -ne 8 ]; then echo "expected 8 axiom lines, got $n"; exit 1; fi
++          if grep "depends on axioms" axioms.txt \
++              | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
++              | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
++            echo "unexpected axiom (see above)"; exit 1
++          fi
++          if grep -q "does not depend on any axioms\|sorryAx" axioms.txt; then
++            grep "does not depend on any axioms\|sorryAx" axioms.txt
++            echo "check the line above"; exit 1
++          fi
