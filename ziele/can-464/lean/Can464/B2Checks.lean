@@ -101,6 +101,10 @@ set_option pp.numericTypes true
 #print axioms Can464.B2.glied7_sq
 #print axioms Can464.B2.glied8_inj
 #print axioms Can464.B2.glied8
+#print axioms Can464.B2.glied9
+#print axioms Can464.B2.glied10
+#print axioms Can464.B2.glied11_e
+#print axioms Can464.B2.glied11_y
 #print axioms Can464.B2Checks.lhs_4_4_22
 #print axioms Can464.B2Checks.lhs_5_5_170
 #print axioms Can464.B2Checks.holes_row000
