@@ -1,0 +1,8 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+(4,6,3): LP averaged first feasible x = 11, LP full model first feasible x = 11 [10.1s]
+  x=11 (N=92): HiGHS MIP status Infeasible [1.5s]
+  x=12 (N=93): HiGHS MIP status Optimal [6.1s]
+  integer point at x=12: rounding deviation 3.40e-12; exact check: all rows hold; S = 93
+  RESULT IP: smallest feasible x = 12 given infeasibility below (HiGHS), N >= 93; bar 111: ok
+  total 18.1s

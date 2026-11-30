@@ -1,0 +1,7 @@
+lp_2_4_2_x0.txt: (2,4,2) x=0: VALID (combined rhs -1); at x=1: invalid as expected (combined rhs 3/4 >= 0)
+lp_3_5_2_x1.txt: (3,5,2) x=1: VALID (combined rhs -1); at x=2: invalid as expected (combined rhs 6 >= 0)
+lp_3_5_3_x2.txt: (3,5,3) x=2: VALID (combined rhs -1); at x=3: invalid as expected (combined rhs 3/16 >= 0)
+lp_4_6_2_x3.txt: (4,6,2) x=3: VALID (combined rhs -1); at x=4: invalid as expected (combined rhs 4 >= 0)
+lp_4_6_3_x10.txt: (4,6,3) x=10: VALID (combined rhs -1); at x=11: invalid as expected (combined rhs 7 >= 0)
+lp_4_6_4_x18.txt: (4,6,4) x=18: VALID (combined rhs -1); at x=19: invalid as expected (combined rhs 11/30 >= 0)
+ALL CERTIFICATES OK
