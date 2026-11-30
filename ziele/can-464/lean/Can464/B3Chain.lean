@@ -16,6 +16,8 @@ module
 
 public import Can464.B3Challenge
 public import Can464.Challenge
+public import Can464.Lemmas
+public import Can464.B2Chain
 
 @[expose] public section
 
@@ -253,5 +255,261 @@ theorem glied7 (q : ℕ) (hq : 3 ≤ q) (e : ℕ) (H V D1 D2 P1 P2 P3 P4 Q2 Q3 :
     unfold Fb3; push_cast; ring
   have : (H : ℚ) ≤ ((Fb3 q e : ℤ) : ℚ) := by rw [hF]; exact this
   exact_mod_cast this
+
+/-! ### Glied 0: the numbers of the cut
+
+The cut is given by its rows `B : Fin M → Fin n → Fin q`; where the chain asks for distinct rows,
+the statements assume `Function.Injective B`, and then the set `U` of the chain is the image of
+`B`. Unordered pairs `{u, u'}` of distinct rows are the index pairs `i < j` (`Lemmas.pairs`). -/
+
+/-- `P_δ` (Glied 0): the number of pairs of rows `i < j` at Hamming distance `δ`. -/
+def Pd {M n q : ℕ} (B : Fin M → Fin n → Fin q) (δ : ℕ) : ℕ :=
+  ((Lemmas.pairs M).filter fun p => hammingDist (B p.1) (B p.2) = δ).card
+
+/-- `Q_3` (Glied 0): `Σ_B Σ_z C(m_{B,z} − 1, 2)` over the `(n − 3)`-sets `B` of columns. -/
+def Q3 {M n q : ℕ} (B : Fin M → Fin n → Fin q) : ℕ :=
+  ∑ T ∈ (univ : Finset (Finset (Fin n))).filter (fun T => T.card = n - 3),
+    ∑ z : T → Fin q, (Lemmas.mult B T z - 1).choose 2
+
+/-- `Q_2` (Glied 0): `Σ_A Σ_z C(m_{A,z} − q, 2)` over the `(n − 4)`-sets `A` of columns. -/
+def Q2 {M n q : ℕ} (B : Fin M → Fin n → Fin q) : ℕ :=
+  ∑ T ∈ (univ : Finset (Finset (Fin n))).filter (fun T => T.card = n - 4),
+    ∑ z : T → Fin q, (Lemmas.mult B T z - q).choose 2
+
+/-! ### Glied 6: projection equations -/
+
+/-- A sum over the pairs `i < j` of a function of the distance, sorted by the distance. -/
+theorem sum_pairs_dist {M n q : ℕ} (B : Fin M → Fin n → Fin q) (g : ℕ → ℕ) :
+    ∑ p ∈ Lemmas.pairs M, g (hammingDist (B p.1) (B p.2))
+      = ∑ d ∈ range (n + 1), g d * Pd B d := by
+  rw [← Finset.sum_fiberwise_of_maps_to' (t := range (n + 1))
+    (g := fun p : Fin M × Fin M => hammingDist (B p.1) (B p.2))]
+  · refine Finset.sum_congr rfl (fun d _ => ?_)
+    rw [Finset.sum_const, smul_eq_mul, Pd, mul_comm]
+  · intro p _
+    have := hammingDist_le_card_fintype (x := B p.1) (y := B p.2)
+    simp only [Fintype.card_fin] at this
+    exact mem_range.mpr (by omega)
+
+theorem Pd_zero {M n q : ℕ} (B : Fin M → Fin n → Fin q) (hB : Function.Injective B) :
+    Pd B 0 = 0 := by
+  rw [Pd, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro p hp h
+  simp only [Lemmas.pairs, mem_filter, mem_univ, true_and] at hp
+  exact hp.ne (hB (hammingDist_eq_zero.mp h))
+
+/-- The number of `t`-sets of columns. -/
+theorem card_tsets (n t : ℕ) :
+    ((univ : Finset (Finset (Fin n))).filter (fun T => T.card = t)).card = n.choose t := by
+  have : (univ : Finset (Finset (Fin n))).filter (fun T => T.card = t) =
+      (univ : Finset (Fin n)).powersetCard t := by
+    ext T; simp
+  rw [this, Finset.card_powersetCard, card_univ, Fintype.card_fin]
+
+/-- Every row has exactly one restriction to `T`: `Σ_z m_{T,z} = M`. -/
+theorem sum_mult {M n q : ℕ} (B : Fin M → Fin n → Fin q) (T : Finset (Fin n)) :
+    ∑ z : T → Fin q, Lemmas.mult B T z = M := by
+  classical
+  have h := Finset.card_eq_sum_card_fiberwise (s := (univ : Finset (Fin M))) (t := univ)
+    (f := fun i (c : T) => B i c) (by intro i _; simp)
+  rw [card_univ, Fintype.card_fin] at h
+  refine Eq.trans ?_ h.symm
+  refine Finset.sum_congr rfl (fun z _ => ?_)
+  unfold Lemmas.mult
+  congr 1
+
+/-- `C(a + b, 2) = C(a, 2) + a b + C(b, 2)`. -/
+theorem choose_two_add (a b : ℕ) : (a + b).choose 2 = a.choose 2 + a * b + b.choose 2 := by
+  have h1 := choose_two_mul (a + b)
+  have h2 := choose_two_mul a
+  have h3 := choose_two_mul b
+  have : (((a + b).choose 2 : ℕ) : ℤ) = ((a.choose 2 + a * b + b.choose 2 : ℕ) : ℤ) := by
+    push_cast at h1 ⊢; linarith
+  exact_mod_cast this
+
+/-- Superadditivity: `Σ C(z_i, 2) ≤ C(Σ z_i, 2)`. -/
+theorem sum_choose_two_le {ι : Type*} (S : Finset ι) (z : ι → ℕ) :
+    ∑ i ∈ S, (z i).choose 2 ≤ (∑ i ∈ S, z i).choose 2 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert a S ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, choose_two_add]
+    omega
+
+/-- In a `CA(M; v, n, q)` every tuple on a `(v − 1)`-set `T` with a column outside `T` occurs at
+least `q` times. -/
+theorem q_le_mult {M n q v : ℕ} (B : Fin M → Fin n → Fin q)
+    (hCA : Can464.IsCoveringArray M v n q B) (T : Finset (Fin n)) (hT : T.card + 1 = v)
+    (c : Fin n) (hc : c ∉ T) (z : T → Fin q) : q ≤ Lemmas.mult B T z := by
+  classical
+  have hT' : (insert c T).card = v := by rw [Finset.card_insert_of_notMem hc, hT]
+  let u : Fin q → {x // x ∈ insert c T} → Fin q := fun a x =>
+    if h : x.1 = c then a else z ⟨x.1, by
+      rcases Finset.mem_insert.mp x.2 with h' | h'
+      · exact absurd h' h
+      · exact h'⟩
+  have hex : ∀ a, ∃ i : Fin M, ∀ x : {x // x ∈ insert c T}, B i x = u a x :=
+    fun a => hCA _ hT' (u a)
+  choose f hf using hex
+  have hfc : ∀ a, B (f a) c = a := by
+    intro a
+    have := hf a ⟨c, Finset.mem_insert_self c T⟩
+    simpa [u] using this
+  have hinj : Function.Injective f := by
+    intro a b hab
+    rw [← hfc a, ← hfc b, hab]
+  have hmem : ∀ a, f a ∈ (univ.filter fun i => ∀ x : T, B i x = z x) := by
+    intro a
+    simp only [mem_filter, mem_univ, true_and]
+    intro x
+    have hx : x.1 ≠ c := fun h => hc (h ▸ x.2)
+    have := hf a ⟨x.1, Finset.mem_insert_of_mem x.2⟩
+    simpa [u, hx] using this
+  unfold Lemmas.mult
+  calc q = (univ.image f).card := by
+          rw [Finset.card_image_of_injective _ hinj, card_univ, Fintype.card_fin]
+    _ ≤ _ := Finset.card_le_card (by
+          intro i hi
+          obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hi
+          exact hmem a)
+
+/-- **Glied 6.** For a `CA(M; n − 3, n, q)` with distinct rows, `n = q + 1`, `q ≥ 3`,
+`M = q ^ (q − 2) + e`:
+(I.11) `C(q, 2) P_1 + (q − 1) P_2 + P_3 = C(q + 1, 3) e + Q_3`, `Q_3 ≤ C(q + 1, 3) C(e, 2)`,
+(I.12) `C(q, 3) P_1 + C(q − 1, 2) P_2 + (q − 2) P_3 + P_4
+  = C(q + 1, 4) (q ^ (q − 3) C(q, 2) + q e) + Q_2`, `Q_2 ≤ C(q + 1, 4) C(e, 2)`. -/
+theorem glied6 {M q : ℕ} (hq : 3 ≤ q) (B : Fin M → Fin (q + 1) → Fin q)
+    (hB : Function.Injective B) (hCA : Can464.IsCoveringArray M (q + 1 - 3) (q + 1) q B)
+    (e : ℕ) (hM : M = q ^ (q - 2) + e) :
+    q.choose 2 * Pd B 1 + (q - 1) * Pd B 2 + Pd B 3 = (q + 1).choose 3 * e + Q3 B ∧
+    Q3 B ≤ (q + 1).choose 3 * e.choose 2 ∧
+    q.choose 3 * Pd B 1 + (q - 1).choose 2 * Pd B 2 + (q - 2) * Pd B 3 + Pd B 4
+      = (q + 1).choose 4 * (q ^ (q - 3) * q.choose 2 + q * e) + Q2 B ∧
+    Q2 B ≤ (q + 1).choose 4 * e.choose 2 := by
+  classical
+  have hv3 : q + 1 - 3 = q - 2 := by omega
+  have hv4 : q + 1 - 4 = q - 3 := by omega
+  -- left-hand sides: pairs sorted by distance
+  have hagree : ∀ t, ∑ p ∈ Lemmas.pairs M, (Lemmas.agreeSets t (B p.1) (B p.2)).card
+      = ∑ d ∈ range (q + 2), (q + 1 - d).choose t * Pd B d := by
+    intro t
+    simp_rw [Lemmas.card_agreeSets]
+    exact sum_pairs_dist B (fun d => (q + 1 - d).choose t)
+  have hP0 := Pd_zero B hB
+  have hL3 : ∑ d ∈ range (q + 2), (q + 1 - d).choose (q - 2) * Pd B d
+      = q.choose 2 * Pd B 1 + (q - 1) * Pd B 2 + Pd B 3 := by
+    rw [← Finset.sum_range_add_sum_Ico _ (show 4 ≤ q + 2 by omega)]
+    rw [Finset.sum_eq_zero (s := Ico 4 (q + 2)) (fun d hd => by
+      rw [Finset.mem_Ico] at hd
+      rw [Nat.choose_eq_zero_of_lt (by omega), zero_mul])]
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, hP0]
+    rw [show q + 1 - 1 = (q - 2) + 2 by omega, show q + 1 - 2 = (q - 2) + 1 by omega,
+      show q + 1 - 3 = q - 2 by omega, Nat.choose_symm_add, Nat.choose_succ_self_right,
+      Nat.choose_self, show (q - 2) + 2 = q by omega, show q - 2 + 1 = q - 1 by omega]
+    ring
+  have hL4 : ∑ d ∈ range (q + 2), (q + 1 - d).choose (q - 3) * Pd B d
+      = q.choose 3 * Pd B 1 + (q - 1).choose 2 * Pd B 2 + (q - 2) * Pd B 3 + Pd B 4 := by
+    rw [← Finset.sum_range_add_sum_Ico _ (show 5 ≤ q + 2 by omega)]
+    rw [Finset.sum_eq_zero (s := Ico 5 (q + 2)) (fun d hd => by
+      rw [Finset.mem_Ico] at hd
+      rw [Nat.choose_eq_zero_of_lt (by omega), zero_mul])]
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, hP0]
+    rw [show q + 1 - 1 = (q - 3) + 3 by omega, show q + 1 - 2 = (q - 3) + 2 by omega,
+      show q + 1 - 3 = (q - 3) + 1 by omega, show q + 1 - 4 = q - 3 by omega,
+      Nat.choose_symm_add, Nat.choose_symm_add, Nat.choose_succ_self_right,
+      Nat.choose_self, show (q - 3) + 3 = q by omega, show q - 3 + 2 = q - 1 by omega,
+      show q - 3 + 1 = q - 2 by omega]
+    ring
+  -- right-hand sides: tuples on the column sets
+  have hdc : ∀ t, ∑ p ∈ Lemmas.pairs M, (Lemmas.agreeSets t (B p.1) (B p.2)).card
+      = ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = t),
+          ∑ z : T → Fin q, (Lemmas.mult B T z).choose 2 :=
+    fun t => Lemmas.double_count t B
+  -- sets of size q − 2
+  have hR3 : ∀ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 2),
+      ∑ z : T → Fin q, (Lemmas.mult B T z).choose 2
+        = e + ∑ z : T → Fin q, (Lemmas.mult B T z - 1).choose 2 ∧
+      ∑ z : T → Fin q, (Lemmas.mult B T z - 1).choose 2 ≤ e.choose 2 := by
+    intro T hT
+    simp only [mem_filter, mem_univ, true_and] at hT
+    obtain ⟨hpos, hsum, -, -⟩ := B2.glied1 B hCA T (by rw [hT, hv3])
+    have hpos' : ∀ z, 1 ≤ Lemmas.mult B T z := hpos
+    have hz : ∑ z : T → Fin q, (Lemmas.mult B T z - 1) = e := by
+      have : ((∑ z : T → Fin q, (Lemmas.mult B T z - 1) : ℕ) : ℤ) = e := by
+        push_cast [hpos']
+        have h' : ∑ u : T → Fin q, ((B2.mult B T u : ℤ) - 1) = (M : ℤ) - (q : ℤ) ^ (q + 1 - 3) :=
+          hsum
+        rw [hv3] at h'
+        simp only [B2.mult] at h'
+        simp only [Lemmas.mult]
+        rw [h', hM]; push_cast; ring
+      exact_mod_cast this
+    refine ⟨?_, ?_⟩
+    · rw [← hz, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun z _ => ?_)
+      obtain ⟨m, hm⟩ : ∃ m, Lemmas.mult B T z = m + 1 := ⟨_, (Nat.sub_add_cancel (hpos' z)).symm⟩
+      rw [hm, Nat.add_sub_cancel, Nat.choose_succ_succ, Nat.choose_one_right]
+    · rw [← hz]; exact sum_choose_two_le _ _
+  -- sets of size q − 3
+  have hR4 : ∀ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 3),
+      ∑ z : T → Fin q, (Lemmas.mult B T z).choose 2
+        = (q ^ (q - 3) * q.choose 2 + q * e) + ∑ z : T → Fin q, (Lemmas.mult B T z - q).choose 2 ∧
+      ∑ z : T → Fin q, (Lemmas.mult B T z - q).choose 2 ≤ e.choose 2 := by
+    intro T hT
+    simp only [mem_filter, mem_univ, true_and] at hT
+    obtain ⟨c, hc⟩ : ∃ c, c ∉ T := by
+      by_contra h
+      push Not at h
+      have : T = univ := Finset.eq_univ_iff_forall.mpr h
+      rw [this, card_univ, Fintype.card_fin] at hT; omega
+    have hge : ∀ z, q ≤ Lemmas.mult B T z :=
+      fun z => q_le_mult B hCA T (by rw [hT]; omega) c hc z
+    have hcardz : Fintype.card (T → Fin q) = q ^ (q - 3) := by
+      rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_coe, hT]
+    have hz : ∑ z : T → Fin q, (Lemmas.mult B T z - q) = e := by
+      have h1 := sum_mult B T
+      have h2 : ∑ z : T → Fin q, (Lemmas.mult B T z - q) + ∑ _z : T → Fin q, q = M := by
+        rw [← Finset.sum_add_distrib]
+        exact Eq.trans (Finset.sum_congr rfl (fun z _ => Nat.sub_add_cancel (hge z))) h1
+      rw [Finset.sum_const, card_univ, hcardz, smul_eq_mul] at h2
+      have : q ^ (q - 3) * q = q ^ (q - 2) := by
+        rw [← pow_succ]; congr 1; omega
+      rw [this] at h2
+      generalize q ^ (q - 2) = X at h2 hM
+      omega
+    refine ⟨?_, ?_⟩
+    · have hsplit : ∀ z : T → Fin q, (Lemmas.mult B T z).choose 2
+          = q.choose 2 + q * (Lemmas.mult B T z - q) + (Lemmas.mult B T z - q).choose 2 := by
+        intro z
+        rw [← choose_two_add, Nat.add_sub_cancel' (hge z)]
+      simp_rw [hsplit]
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hz, Finset.sum_const,
+        card_univ, hcardz, smul_eq_mul]
+    · rw [← hz]; exact sum_choose_two_le _ _
+  -- assemble
+  have hc3 : (q + 1).choose (q - 2) = (q + 1).choose 3 :=
+    Nat.choose_symm_of_eq_add (by omega)
+  have hc4 : (q + 1).choose (q - 3) = (q + 1).choose 4 :=
+    Nat.choose_symm_of_eq_add (by omega)
+  have hQ3 : Q3 B = ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 2),
+      ∑ z : T → Fin q, (Lemmas.mult B T z - 1).choose 2 := by
+    rw [Q3, hv3]
+  have hQ2 : Q2 B = ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 3),
+      ∑ z : T → Fin q, (Lemmas.mult B T z - q).choose 2 := by
+    rw [Q2, hv4]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [← hL3, ← hagree, hdc, Finset.sum_congr rfl (fun T hT => (hR3 T hT).1),
+      Finset.sum_add_distrib, Finset.sum_const, card_tsets, hc3, smul_eq_mul, hQ3]
+  · rw [hQ3]
+    calc _ ≤ ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 2),
+          e.choose 2 := Finset.sum_le_sum (fun T hT => (hR3 T hT).2)
+      _ = _ := by rw [Finset.sum_const, card_tsets, hc3, smul_eq_mul]
+  · rw [← hL4, ← hagree, hdc, Finset.sum_congr rfl (fun T hT => (hR4 T hT).1),
+      Finset.sum_add_distrib, Finset.sum_const, card_tsets, hc4, smul_eq_mul, hQ2]
+  · rw [hQ2]
+    calc _ ≤ ∑ T ∈ (univ : Finset (Finset (Fin (q + 1)))).filter (fun T => T.card = q - 3),
+          e.choose 2 := Finset.sum_le_sum (fun T hT => (hR4 T hT).2)
+      _ = _ := by rw [Finset.sum_const, card_tsets, hc4, smul_eq_mul]
 
 end Can464.B3
