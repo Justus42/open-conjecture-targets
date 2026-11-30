@@ -1,0 +1,162 @@
+# Build of the Lean project of the target can-464 (ziele/can-464/lean).
+# Manual start only (protocol section 11, rule 4).
+name: can-464 Lean build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        # explicit bash: runs with -eo pipefail, so `lake build | tee` fails when the build fails
+        shell: bash
+        working-directory: ziele/can-464/lean
+    steps:
+      - name: Fresh checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show versions
+        run: |
+          cat lean-toolchain
+          lean --version
+          lake --version
+
+      - name: Forbid native_decide
+        run: |
+          if grep -rn --include='*.lean' 'native_decide' Can464; then
+            echo "native_decide is not allowed"; exit 1
+          fi
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build
+        run: lake build 2>&1 | tee build.txt
+
+      - name: Fail on sorry outside the statement file
+        run: |
+          # Challenge.lean holds only the statements and keeps its sorry on purpose; the proofs are in
+          # Solution.lean. Every other file must be free of sorry. Lean 4.35.0 writes
+          # "declaration uses `sorry`"; only the prefix is matched.
+          grep -n "declaration uses" build.txt || true
+          if grep "declaration uses" build.txt | grep -v 'Can464/Challenge.lean:'; then
+            echo "FAIL: sorry outside Challenge.lean"; exit 1
+          fi
+          echo "sorry in Challenge.lean: $(grep -c 'Can464/Challenge.lean:.*declaration uses' build.txt || true)"
+
+      - name: Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms
+        run: |
+          sha256sum Can464/Challenge.lean Can464/Solution.lean
+          # every theorem of the statement file, taken from the file itself
+          names=$(grep -oP '^theorem \K[A-Za-z0-9_]+' Can464/Challenge.lean)
+          if [ -z "$names" ]; then echo "FAIL: no theorem found in Challenge.lean"; exit 1; fi
+          echo "statements: $(echo $names)"
+          {
+            echo "import Can464.Challenge"
+            echo "import Can464.Solution"
+            for n in $names; do
+              # fails (unknown identifier or type mismatch) if Solution.$n is missing or states
+              # something else than Challenge.$n
+              echo "example : type_of% @Can464.Solution.$n = type_of% @Can464.$n := rfl"
+            done
+            for n in $names; do echo "#print axioms Can464.Solution.$n"; done
+          } > /tmp/Final.lean
+          cat /tmp/Final.lean
+          lake env lean /tmp/Final.lean 2>&1 | tee axioms.txt
+          want=$(echo "$names" | wc -l)
+          # Lean may wrap a long axiom list over several lines: join all lines first
+          tr '\n' ' ' < axioms.txt > axioms1.txt
+          got=$(grep -o "depends on axioms: \[[^]]*\]\|does not depend on any axioms" axioms1.txt | wc -l)
+          if [ "$got" -ne "$want" ]; then
+            echo "FAIL: expected $want axiom lists, got $got"; exit 1
+          fi
+          if grep -o "depends on axioms: \[[^]]*\]" axioms1.txt \
+              | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
+              | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
+            echo "FAIL: axiom other than propext, Classical.choice, Quot.sound (see above)"; exit 1
+          fi
+          echo "OK: $want statements bound by rfl, axioms only propext, Classical.choice, Quot.sound"
+
+      - name: Print statements and definitions (as elaborated by Lean)
+        run: |
+          cat > /tmp/Statements.lean <<'LEAN'
+          import Can464.Solution
+          set_option pp.letVarTypes true
+          set_option pp.coercions.types true
+          set_option pp.numericTypes true
+          #print Can464.IsCoveringArray
+          #print Can464.lhsB2
+          #print Can464.dB2
+          #check @Can464.b2_bound
+          #check @Can464.lhsB2_strictMonoOn
+          #check @Can464.ca_4_6_4_ge_278
+          #check @Can464.ca_5_7_5_ge_3295
+          #check @Can464.ca_4_6_4_ge_264
+          #check @Can464.ca_5_7_5_ge_3150
+          LEAN
+          lake env lean /tmp/Statements.lean
+
+      - name: Print axioms of the controls (information only)
+        run: |
+          cat > /tmp/Controls.lean <<'LEAN'
+          import Can464.DefinitionChecks
+          import Can464.B2Checks
+          import Can464.LemmaChecks
+          #print axioms Can464.DefinitionChecks.ca5_isCoveringArray
+          #print axioms Can464.DefinitionChecks.ca5Minus_not_isCoveringArray
+          #print axioms Can464.B2Checks.lhs_4_4_21
+          #print axioms Can464.B2Checks.d_4_4
+          #print axioms Can464.B2Checks.lhs_5_5_169
+          #print axioms Can464.B2Checks.d_5_5
+          LEAN
+          lake env lean /tmp/Controls.lean
+
+      - name: B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements
+        run: |
+          sha256sum Can464/B3Challenge.lean Can464/B3Chain.lean Can464/B3Count.lean
+          cat > /tmp/B3Final.lean <<'LEAN'
+          import Can464.B3Challenge
+          import Can464.B3Chain
+          set_option pp.numericTypes true
+          example : Can464.B3.B3Bound := Can464.B3.b3Bound
+          example : Can464.B3.B3StrictMono := Can464.B3.b3StrictMono
+          example : Can464.B3.B3Cell253 := Can464.B3.b3Cell253
+          example : Can464.B3.B3Cell475 := Can464.B3.b3Cell475
+          example : Can464.B3.B3Cell697 := Can464.B3.b3Cell697
+          #print Can464.B3.IsCoveringArray
+          #print Can464.B3.lhsB3
+          #print Can464.B3.rhsB3
+          #print Can464.B3.B3Bound
+          #print Can464.B3.B3StrictMono
+          #print Can464.B3.B3Cell253
+          #print Can464.B3.B3Cell475
+          #print Can464.B3.B3Cell697
+          #print axioms Can464.B3.b3Bound
+          #print axioms Can464.B3.b3StrictMono
+          #print axioms Can464.B3.b3Cell253
+          #print axioms Can464.B3.b3Cell475
+          #print axioms Can464.B3.b3Cell697
+          LEAN
+          lake env lean /tmp/B3Final.lean 2>&1 | tee b3axioms.txt
+          if grep -q "error" b3axioms.txt; then echo "FAIL: error while binding B3"; exit 1; fi
+          tr '\n' ' ' < b3axioms.txt > b3axioms1.txt
+          got=$(grep -o "depends on axioms: \[[^]]*\]\|does not depend on any axioms" b3axioms1.txt | wc -l)
+          if [ "$got" -ne 5 ]; then echo "FAIL: expected 5 axiom lists, got $got"; exit 1; fi
+          if grep -o "depends on axioms: \[[^]]*\]" b3axioms1.txt \
+              | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
+              | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
+            echo "FAIL: axiom other than propext, Classical.choice, Quot.sound (see above)"; exit 1
+          fi
+          echo "OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound"
