@@ -1,9 +1,10 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (Runde 7, Stufe 2, Runde 2 von 6: B2). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
+Zuletzt geändert: 30.11.2026 (Runde 8, Stufe 3: Vortest B2). Fassung nach Runde 1: `archiv/STATUS-nach-R1.md`.
 
-- **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). Budget Stufe 3: 4 Runden
-  (4, 5, 7, 8); Runde 6 ist Lesesitzung für Stufe 2. Stufe 1 beendet (2 von 2 Runden).
+- **Stufe:** 3 (Lean) seit 29.11.2026 vor Stufe 2 (Entscheidung Justus 29.11.2026, Punkt 1). **Seit 30.11.2026 auf B2
+  umgestellt** (Entscheidung Justus 30.11.2026): Budget Stufe 3 höchstens 6 Runden (8 bis 13), Plan und Rückfallregel in
+  `ZIEL.md`. Schluss von B1 nicht formalisiert, Hilfssätze aus Runde 5 bleiben liegen. Stufe 1 beendet (2 von 2 Runden).
 - **Runde 4 (Vortest):** Stand-Wache ohne Fund; B1 Fassung 2 (nur Form); Lean-Projekt `lean/` baut lokal; Aussage-Datei
   `lean/Can464/Challenge.lean` mit offenen Beweisen; Kontrollen der Definition gelingen
   (`versuche/r4-02-lean-vortest.md`). Prüfer C: `pruefvermerke/pc-aussage.md`.
@@ -29,9 +30,15 @@ Zuletzt geändert: 30.11.2026 (Runde 7, Stufe 2, Runde 2 von 6: B2). Fassung nac
   `behauptungen/b2-symbolschnitt-t-t2-q.md` @ `297e032`, SHA-256 `220a5a5e…1e64` (PR #33). Prüfer D: alle Glieder 0–14 gelten
   (`pruefvermerke/pd-b2.md`, PR #34, Commit `6c7bb55`). Glied-Kontrolle 1–11 ohne Verstoß, Glieder 12–14 gleich Programm 2 aus R6
   (`versuche/r7-03-glied-kontrolle.md`). Runden 7 und 8 der Stufe 3 (Lean-Schluss für 264) bleiben aufgespart.
-- **Nächster Schritt:** Bericht an Justus. Weitere Runde nur auf Go von Justus.
-- **Vormerkung Runde 8** (Punkt 6): Workflow soll bei `sorry` und bei Axiomen außer `propext`,
-  `Classical.choice`, `Quot.sound` fehlschlagen.
+- **Runde 8 (Stufe 3, Runde 1 von 6, Vortest B2):** Stand-Wache ohne Fund (`versuche/r8-01-stand-wache.md`, Commit `a58f6e1`).
+  B2 Fassung 2 (nur Form, zwei Sätze nach Prüfer D). Aussage-Datei `lean/Can464/Challenge.lean` auf B2 umgestellt
+  (`b2_bound`, `lhsB2_strictMonoOn`, 278, 3295; 264 und 3150 daraus; `count_bound` als nicht verfolgt gekennzeichnet);
+  Gerüst `lean/Can464/B2Chain.lean` (19 offene Sätze zu Gliedern 1–11, Verkettung `b2_bound_of_glieder` ausgeführt);
+  Kontrollen `B2Checks.lean` (`versuche/r8-02-lean-vortest-b2.md`). Build in Actions: Lauf 6 grün (`dfe97ca`, mit
+  Linter-Warnung), **Lauf 7 grün** (Zweig `claude/project-thread-ddne1w` @ `331d8be`, 01:28:30–01:30:24 UTC, ohne Linter-Warnung, nur `sorry`-Warnungen: 5 in Challenge, 19 in B2Chain; https://github.com/Justus42/open-conjecture-targets/actions/runs/46335099935). Lean 4.35.0, Mathlib `56a0058` (`v4.35.0`), Cache vom normalen Server. Prüfer E steht aus.
+- **Nächster Schritt:** Prüfer E (eigene Sitzung), dann Bericht an Justus. Runde 9 nur auf Go von Justus.
+- **Vormerkung Runde 13:** Workflow soll bei `sorry` und bei Axiomen außer `propext`, `Classical.choice`, `Quot.sound`
+  fehlschlagen; dabei `count_bound` entfernen.
 
 ## Stand-Wache
 
@@ -45,6 +52,7 @@ Zuletzt geändert: 30.11.2026 (Runde 7, Stufe 2, Runde 2 von 6: B2). Fassung nac
 | 29.11.2026, 22:37–22:39 UTC (R5-01, allein und zuerst, Commit `9111db2`) | ca-tools `main @ 6e43245` **neu** (ein Commit, Einreichung `smolen-2026-11-cyclo-2`, `t = 3, 4`); `lower_bounds.csv` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250 unverändert; PR-Köpfe wie R4; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596) und 3 Websuchen ohne Neues. 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs |
 | 29.11.2026, 23:07–23:11 UTC (R6-01, allein und zuerst, Commits `73b362a`, `4649d81`) | ca-tools `main @ 6e43245` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250; PR-Köpfe #106–#113 wie R5; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596, 1111.0587) ohne Neues; `2611.05433` ohne Bezug (Kanten-Turánzahl im `k`-ären Torus). Zusätzlich gesucht: Ungleichungen (1)/(2) der Ideenanfrage (`versuche/openrouter/`) unter „surjective codes“, „partition matrices“, besetzte Geraden: nicht gefunden (Belegart Suche). 264 und Argument nicht gefunden | Palomar, Text von Issues/PRs; `combinatorics.org`, `uni-rostock.de` (Haas–Schlage-Puchta, „Codes via Partitions“) gesperrt, ungelesen. FQ 28-2 und Johnson–Entringer erst gesperrt, nach Upload gelesen (`versuche/r6-02-lesen.md`) |
 | 30.11.2026, 00:33–00:37 UTC (R7-01, allein und zuerst, Commit `a2cfbf2`) | ca-tools `main @ 7b924c6` **neu** (11 Merges, nur `submissions/` und Website), `table/` und `tools/lower_bounds.py` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250; covering-arrays-theory `5821cff` unverändert; arXiv (Positivkontrolle 2510.17596) und 2 Websuchen ohne Neues. EJC 16 R133 (Haas–Halupczok–Schlage-Puchta) und „Codes via Partitions“ (Haas–Schlage-Puchta–Quistorff) nach Upload ganz gelesen: nur Überdeckungscodes mit großem Radius. (1), (2), Zählung besetzter Geraden, 264, 278 nicht gefunden | Palomar, Text von Issues/PRs |
+| 30.11.2026, 01:08–01:12 UTC (R8-01, allein und zuerst, Commit `a58f6e1`) | ca-tools `main @ 7b924c6` unverändert, Positivkontrolle 257 / 3126, beste Werte 340 / 4250; neue PR-Köpfe #116, #117 nur `submissions/`, andere Zellen; covering-arrays-theory `@ 39789da` **neu** (nur Einreichung Paket 3); arXiv (Positivkontrolle 2510.17596) und 2 Websuchen ohne Neues, kein fremdes Lean-Projekt | Palomar, Text von Issues/PRs |
 
 ## Aussagen
 
@@ -79,6 +87,7 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | R4-02: „Build in Actions steht aus“; lokaler Build als Beleg genannt | lokale Builds sind kein Beleg; Beleg ist Lauf 3 in Actions (oben) | Entscheidung Justus 29.11.2026, Punkt 1 |
 | Workflow-Schritt „List open proofs“ meldete in Lauf 2 „no sorry“ | Suchmuster falsch (Lean schreibt `` `sorry` ``); ab Lauf 3 richtig, drei `sorry` | Lauf 2 und 3 |
 | Status nach Runde 3: „Beide PRs [#19, #20] noch nicht gemergt“ | beide gemergt (`f026b5d`, `64bb0b7`) | `git log main` |
+| B2 Fassung 1 (`297e032`), Glieder 3 und 5: zwei Kleinschritte stillschweigend | Fassung 2: zwei Sätze eingefügt, nur Form | Prüfer D, Befund 2; Entscheidung Justus 30.11.2026, Punkt 2 d |
 | Bericht Runde 2 an Justus: „etwa 30 Minuten“ | erster Teil 18:08–18:19 UTC, etwa 11 Minuten; Nachtrag siehe Verbrauch | Commit-Zeiten |
 
 ## Verbrauch
@@ -100,4 +109,5 @@ Justus, Runde 7, Punkt 5: nur weil Prüfer D alle Glieder bestätigt). Gilt erst
 | zwischen 6 und 7, Begleit-Chat | 0 | 30.11.2026, 00:58–01:11 MEZ (Batch) | 1 (GPT 6.2 Astra über OpenRouter, Entwurf B2, 0,21 US-$; `versuche/openrouter/r6-astra-b2-entwurf.md`). Abweichung von Protokoll 5.6, von Justus entschieden |
 | 7, Sitzung Stand-Wache, Übernahme, Glied-Kontrolle, Status | 0 | 00:33 UTC bis Commit dieses Eintrags (Commits `a2cfbf2` 00:37:12, `297e032` 00:37:38 UTC; Läufe 00:40–Ende siehe `versuche/r7-03-glied-kontrolle.md`) | 0 |
 | 7, Prüfer D (eigene Sitzung) | 0 | Läufe 00:40:50–00:41:08 UTC, Commit `6c7bb55` 00:42:17 UTC (eigene Angaben in `pd-b2.md`) | 0 |
+| 8, Sitzung Stand-Wache, Vortest B2 | 0 | 01:08 UTC bis Commit dieses Eintrags (Commits `a58f6e1` 01:11, `dfe97ca` 01:25, `331d8be` 01:28 UTC; Läufe 6 und 7, je etwa 2 Minuten) | 0 |
 | Fremdmodell-Anfragen gesamt bis Runde 7 | — | — | 3 abgerechnet: GPT 6.2 Sol 0,03 US-$; GPT 6.2 Astra 0,29 und 0,21 US-$ (zusammen 0,53 US-$); dazu 2 fehlgeschlagene Sofort-Versuche (HTTP 402; Abbruch nach 230 s, Berechnung unbekannt) |
