@@ -1,0 +1,50 @@
+sanity (2,4,2): sum of class sizes 560 == C(q^k,3) 560: True; 6 triple classes
+sanity (3,5,2): sum of class sizes 4960 == C(q^k,3) 4960: True; 10 triple classes
+sanity (3,5,3): sum of class sizes 2362041 == C(q^k,3) 2362041: True; 35 triple classes
+sanity (4,6,2): sum of class sizes 41664 == C(q^k,3) 41664: True; 16 triple classes
+sanity (4,6,3): sum of class sizes 64304604 == C(q^k,3) 64304604: True; 57 triple classes
+sanity (4,6,4): sum of class sizes 11444858880 == C(q^k,3) 11444858880: True; 57 triple classes
+== (2,4,2) table/arrays/CA_5_2_4_2.txt cols all N=5
+   original             N=   5 x=  1 rows 321 (new 204), vars 127: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+   permuted             N=   5 x=  1 rows 321 (new 204), vars 127: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+   plus 3 random rows   N=   8 x=  4 rows 324 (new 207), vars 127: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+   2 rows duplicated    N=   7 x=  3 rows 324 (new 207), vars 127: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+== (3,5,2) table/arrays/CA_10_3_5_2_fa048d2c.txt cols all N=10
+   original             N=  10 x=  2 rows 505 (new 373), vars 170: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+   permuted             N=  10 x=  2 rows 505 (new 373), vars 170: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+   plus 3 random rows   N=  13 x=  5 rows 505 (new 373), vars 170: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 2) [0s]
+   2 rows duplicated    N=  12 x=  4 rows 505 (new 373), vars 170: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [0s]
+== (4,6,2) table/arrays/CA_21_4_6_2_2c6505cd.txt cols all N=21
+   original             N=  21 x=  5 rows 770 (new 621), vars 223: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [1s]
+   permuted             N=  21 x=  5 rows 770 (new 621), vars 223: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [1s]
+   plus 3 random rows   N=  24 x=  8 rows 770 (new 621), vars 223: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 2) [1s]
+   2 rows duplicated    N=  23 x=  7 rows 770 (new 621), vars 223: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 0) [1s]
+== (3,5,3) table/arrays/CA_33_3_6_3.txt cols [0, 1, 2, 3, 4] N=33
+   original             N=  33 x=  6 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [1s]
+   permuted             N=  33 x=  6 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [2s]
+   plus 3 random rows   N=  36 x=  9 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 10) [1s]
+   2 rows duplicated    N=  35 x=  8 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [1s]
+== (3,5,3) table/arrays/CA_33_3_6_3.txt cols [1, 2, 3, 4, 5] N=33
+   original             N=  33 x=  6 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [1s]
+   permuted             N=  33 x=  6 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [1s]
+   plus 3 random rows   N=  36 x=  9 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 11) [1s]
+   2 rows duplicated    N=  35 x=  8 rows 1038 (new 795), vars 435: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 8) [1s]
+== (4,6,3) table/arrays/CA_111_4_6_3.txt cols all N=111
+   original             N= 111 x= 30 rows 1719 (new 1447), vars 566: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 42) [7s]
+   permuted             N= 111 x= 30 rows 1719 (new 1447), vars 566: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 42) [7s]
+   plus 3 random rows   N= 114 x= 33 rows 1719 (new 1447), vars 566: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 44) [7s]
+   2 rows duplicated    N= 113 x= 32 rows 1719 (new 1447), vars 566: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 42) [7s]
+== (4,6,4) table/arrays/CA_340_4_6_4.txt cols all N=340
+   original             N= 340 x= 84 rows 1966 (new 1447), vars 1138: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 193) [20s]
+   permuted             N= 340 x= 84 rows 1966 (new 1447), vars 1138: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 193) [20s]
+   plus 3 random rows   N= 343 x= 87 rows 1966 (new 1447), vars 1138: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 201) [19s]
+   2 rows duplicated    N= 342 x= 86 rows 1966 (new 1447), vars 1138: violated 0, neg 0, unknown 0; P8 per child violated 0 (min slack of P8b 193) [18s]
+
+NEGATIVE CONTROLS (falsified row, violated rows per real array):
+   face-lo (2,4,2):60 (3,5,2):113 (4,6,2):218 (3,5,3):235 (3,5,3):235 (4,6,3):468 (4,6,4):480 -> fires
+   ball (2,4,2):1 (3,5,2):1 (4,6,2):1 (3,5,3):1 (3,5,3):1 (4,6,3):1 (4,6,4):1 -> fires
+   P8a (2,4,2):1 (3,5,2):1 (4,6,2):1 (3,5,3):0 (3,5,3):0 (4,6,3):0 (4,6,4):0 -> fires
+   P8b (2,4,2):1 (3,5,2):1 (4,6,2):1 (3,5,3):1 (3,5,3):1 (4,6,3):0 (4,6,4):0 -> fires
+
+POSITIVE CONTROL: PASSED (no violated row at any real array)
+exit 0

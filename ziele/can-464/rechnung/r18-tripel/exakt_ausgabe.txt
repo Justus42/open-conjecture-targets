@@ -1,0 +1,6 @@
+(2,4,2) x=1 (N=5) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 5
+(3,5,2) x=2 (N=10) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 10
+(4,6,2) x=4 (N=20) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 20
+(3,5,3) x=3 (N=30) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 30
+(4,6,3) x=11 (N=92) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 92
+(4,6,4) x=19 (N=275) +P7+P8: HiGHS Optimal; exact vertex: all rows hold exactly; S = 275

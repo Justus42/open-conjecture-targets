@@ -1,0 +1,40 @@
+(2,4,2): (1) of B2 first holds at x = 1 (N = 5)
+  base   : without prefilter N >=    5 | with prefilter (1) N >=    5 | first feasible x = 1, checked x = 0..1 | rows 117, vars 121 [0.0s] 
+  +P7    : without prefilter N >=    5 | with prefilter (1) N >=    5 | first feasible x = 1, checked x = 0..1 | rows 319, vars 127 [0.1s] 
+  +P8    : without prefilter N >=    5 | with prefilter (1) N >=    5 | first feasible x = 1, checked x = 0..1 | rows 119, vars 127 [0.0s] 
+  +P8b   : without prefilter N >=    5 | with prefilter (1) N >=    5 | first feasible x = 1, checked x = 0..1 | rows 118, vars 121 [0.0s] 
+  +P7+P8 : without prefilter N >=    5 | with prefilter (1) N >=    5 | first feasible x = 1, checked x = 0..1 | rows 321, vars 127 [0.1s] 
+(3,5,2): (1) of B2 first holds at x = 2 (N = 10)
+  base   : without prefilter N >=   10 | with prefilter (1) N >=   10 | first feasible x = 2, checked x = 1..2 | rows 132, vars 160 [0.0s] 
+  +P7    : without prefilter N >=   10 | with prefilter (1) N >=   10 | first feasible x = 2, checked x = 1..2 | rows 503, vars 170 [0.4s] 
+  +P8    : without prefilter N >=   10 | with prefilter (1) N >=   10 | first feasible x = 2, checked x = 1..2 | rows 134, vars 170 [0.0s] 
+  +P8b   : without prefilter N >=   10 | with prefilter (1) N >=   10 | first feasible x = 2, checked x = 1..2 | rows 133, vars 160 [0.0s] 
+  +P7+P8 : without prefilter N >=   10 | with prefilter (1) N >=   10 | first feasible x = 2, checked x = 1..2 | rows 505, vars 170 [0.4s] 
+(4,6,2): (1) of B2 first holds at x = 3 (N = 19)
+  base   : without prefilter N >=   20 | with prefilter (1) N >=   20 | first feasible x = 4, checked x = 3..4 | rows 149, vars 207 [0.0s] 
+  +P7    : without prefilter N >=   20 | with prefilter (1) N >=   20 | first feasible x = 4, checked x = 3..4 | rows 768, vars 223 [1.5s] 
+  +P8    : without prefilter N >=   20 | with prefilter (1) N >=   20 | first feasible x = 4, checked x = 3..4 | rows 151, vars 223 [0.0s] 
+  +P8b   : without prefilter N >=   20 | with prefilter (1) N >=   20 | first feasible x = 4, checked x = 3..4 | rows 150, vars 207 [0.0s] 
+  +P7+P8 : without prefilter N >=   20 | with prefilter (1) N >=   20 | first feasible x = 4, checked x = 3..4 | rows 770, vars 223 [1.5s] 
+(3,5,3): (1) of B2 first holds at x = 5 (N = 32)
+  base   : without prefilter N >=   30 | with prefilter (1) N >=   32 | first feasible x = 3, checked x = 2..3 | rows 243, vars 400 [0.0s] 
+  +P7    : without prefilter N >=   30 | with prefilter (1) N >=   32 | first feasible x = 3, checked x = 2..3 | rows 1036, vars 435 [2.3s] 
+  +P8    : without prefilter N >=   30 | with prefilter (1) N >=   32 | first feasible x = 3, checked x = 2..3 | rows 245, vars 435 [0.0s] 
+  +P8b   : without prefilter N >=   30 | with prefilter (1) N >=   32 | first feasible x = 3, checked x = 2..3 | rows 244, vars 400 [0.0s] 
+  +P7+P8 : without prefilter N >=   30 | with prefilter (1) N >=   32 | first feasible x = 3, checked x = 2..3 | rows 1038, vars 435 [2.4s] 
+(4,6,3): (1) of B2 first holds at x = 12 (N = 93)
+  base   : without prefilter N >=   92 | with prefilter (1) N >=   93 | first feasible x = 11, checked x = 10..11 | rows 272, vars 509 [0.0s] 
+  +P7    : without prefilter N >=   92 | with prefilter (1) N >=   93 | first feasible x = 11, checked x = 10..11 | rows 1717, vars 566 [13.0s] 
+  +P8    : without prefilter N >=   92 | with prefilter (1) N >=   93 | first feasible x = 11, checked x = 10..11 | rows 274, vars 566 [0.0s] 
+  +P8b   : without prefilter N >=   92 | with prefilter (1) N >=   93 | first feasible x = 11, checked x = 10..11 | rows 273, vars 509 [0.0s] 
+  +P7+P8 : without prefilter N >=   92 | with prefilter (1) N >=   93 | first feasible x = 11, checked x = 10..11 | rows 1719, vars 566 [12.8s] 
+(4,6,4): (1) of B2 first holds at x = 22 (N = 278)
+  base   : without prefilter N >=  275 | with prefilter (1) N >=  278 | first feasible x = 19, checked x = 18..19 | rows 519, vars 1081 [0.0s] 
+  +P7    : without prefilter N >=  275 | with prefilter (1) N >=  278 | first feasible x = 19, checked x = 18..19 | rows 1964, vars 1138 [18.7s] 
+  +P8    : without prefilter N >=  275 | with prefilter (1) N >=  278 | first feasible x = 19, checked x = 18..19 | rows 521, vars 1138 [0.0s] 
+  +P8b   : without prefilter N >=  275 | with prefilter (1) N >=  278 | first feasible x = 19, checked x = 18..19 | rows 520, vars 1081 [0.0s] 
+  +P7+P8 : without prefilter N >=  275 | with prefilter (1) N >=  278 | first feasible x = 19, checked x = 18..19 | rows 1966, vars 1138 [18.7s] 
+
+real	1m12.428s
+user	1m12.136s
+sys	0m0.031s

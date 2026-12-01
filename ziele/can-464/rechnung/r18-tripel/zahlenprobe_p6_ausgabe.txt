@@ -1,0 +1,10 @@
+n=5 s=3 J=10 D/q=192
+N=278: x=22, y=floor(x/q)=5, rarest cut M <= floor(N/q) = 69 = q^(t-1)+5
+   Glied 11 (tx + G(e) >= D/q) per e: {0: (88, False), 1: (93, False), 2: (118, False), 3: (163, False), 4: (168, False), 5: (193, True)}
+   e = 5, M = 69;  (S): H >= N - M - n x = 99;  B2(4) Grundterm q^n - (1+ns)M = -80
+N=279: x=23, y=floor(x/q)=5, rarest cut M <= floor(N/q) = 69 = q^(t-1)+5
+   Glied 11 (tx + G(e) >= D/q) per e: {0: (92, False), 1: (97, False), 2: (122, False), 3: (167, False), 4: (172, False), 5: (197, True)}
+   e = 5, M = 69;  (S): H >= N - M - n x = 95;  B2(4) Grundterm q^n - (1+ns)M = -80
+partitions of e=5 with capped square sum sum min(z,3)^2: [((3, 2), 13), ((3, 1, 1), 11), ((4, 1), 10), ((5,), 9), ((2, 2, 1), 9), ((2, 1, 1, 1), 7), ((1, 1, 1, 1, 1), 5)]
+max per orientation = e + 13 = 18; Glied 7 bound s e - P(e) = 13
+needed over J=10 orientations for H >= 95: sum >= 95 + 80 = 175; maximum J * 18 = 180
