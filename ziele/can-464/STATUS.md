@@ -32,7 +32,9 @@ Zuletzt geändert: 01.12.2026 (nach Runde 17, Prüfer für B3 in Lean). Ältere 
   (`pruefvermerke/pi-b3-lean-aussage.md`, nur Positivliste): alle fünf Lean-Aussagen und drei Definitionen sagen dasselbe wie
   Satz B3, Glied 0, Glied 10; nur harmlose Formabweichungen; Zahlen von Glied 10 nachgerechnet; 5.1 Punkt 1 „gestützt, soweit
   die Abschrift reicht“, Punkt 2 erfüllt, Punkt 3 nicht (eigene Formalisierung) und durch `ZIEL.md` Nr. 7, sinngemäß für B3,
-  ersetzt (so im Auftrag von Justus angelegt). Daraufhin A7 **geprüft** (siehe Tabelle).
+  ersetzt. Daraufhin A7 **geprüft** (siehe Tabelle). Entscheidung Justus 01.12.2026: Ersatz für Punkt 3 gilt auch für B3
+  (`ZIEL.md` Nr. 7 ergänzt), A7 bleibt geprüft. Schritte von Lauf 21 auf `main @ 2cb8e99` alle grün (vom Begleit-Chat über
+  die GitHub-API nachgesehen, kein Prüfvermerk).
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
@@ -48,7 +50,7 @@ Zuletzt geändert: 01.12.2026 (nach Runde 17, Prüfer für B3 in Lean). Ältere 
 | A6 | Ungleichung (1) von B2 für `CAN(t, t + 2, q)`, `t >= q >= 2`, mit Monotonie | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (in der Fassung von `b2_bound`: alle Größen in `ℤ`, (1) mit `q` multipliziert, doppelte Zeilen erlaubt) | wie A4 | ebenda, `b2_bound`, `lhsB2_strictMonoOn` |
 | A1 | `CAN(4, 6, 4) >= 264` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A4) | wie A4; die Prosa-Kette B1 ist nicht formalisiert | ebenda, `ca_4_6_4_ge_264` |
 | A2 | `CAN(5, 7, 5) >= 3150` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A5) | wie A1 | ebenda, `ca_5_7_5_ge_3150` |
-| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade, mit Monotonie; daraus `CAN(2, 5, 3) >= 11`, `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer I** (in der Fassung von `B3Challenge.lean`: `x` und `L` in `ℤ`, wiederholte Zeilen erlaubt) | Lean, Protokoll 5.1 Punkte 1, 2, 4; Punkt 3 ersetzt nach `ZIEL.md` Nr. 7 sinngemäß (Auftrag Justus 01.12.2026); Lauf 21; Prosa Prüfer H | `lean/Can464/B3Challenge.lean` (SHA-256 `b8853fdd…83d4`), `B3Chain.lean`: `b3Bound`, `b3StrictMono`, `b3Cell253`, `b3Cell475`, `b3Cell697` |
+| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade, mit Monotonie; daraus `CAN(2, 5, 3) >= 11`, `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer I** (in der Fassung von `B3Challenge.lean`: `x` und `L` in `ℤ`, wiederholte Zeilen erlaubt) | Lean, Protokoll 5.1 Punkte 1, 2, 4; Punkt 3 ersetzt nach `ZIEL.md` Nr. 7 (Entscheidung Justus 01.12.2026); Lauf 21; Prosa Prüfer H | `lean/Can464/B3Challenge.lean` (SHA-256 `b8853fdd…83d4`), `B3Chain.lean`: `b3Bound`, `b3StrictMono`, `b3Cell253`, `b3Cell475`, `b3Cell697` |
 | A3 | Formel (F) aus B1 für `CAN(t, t + 2, q)` | behauptet | Prosa (Prüfer A, B); in Lean nicht bewiesen, `count_bound` in Runde 13 entfernt | `behauptungen/b1-zaehlschranke-t-t2-q.md` |
 
 **Belege für „geprüft“:**
