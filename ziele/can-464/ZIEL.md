@@ -103,6 +103,8 @@ Positivkontrollen.
    aus formal-conjectures. Statt des wörtlichen Vergleichs vergleicht ein eigener Prüfer die Aussage-Datei
    (`lean/Can464/Challenge.lean`) mit Glied 0, Satz und Folgerungen von B1 und mit dem Steckbrief oben.
    Ab Runde 8 (Umstellung auf B2): Vergleich mit Glied 0, Satz B2 und Gliedern 12, 13 von B2.
+   Ab Runde 17 (B3): Vergleich von `lean/Can464/B3Challenge.lean` mit Glied 0, Satz B3 und Glied 10 von B3.
+   Entscheidung Justus 01.12.2026.
    Punkte 1, 2 und 4 von 5.1 gelten unverändert.
 8. **Lean:** kein `native_decide`. Abschluss erst ohne `sorry`, `#print axioms` nur mit `propext`,
    `Classical.choice`, `Quot.sound`, Build in GitHub Actions. Builds über 10 Minuten nach Actions.
