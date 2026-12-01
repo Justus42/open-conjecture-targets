@@ -1,0 +1,44 @@
+--- ../../../../.github/workflows/can-464-lean.yml	2026-11-30 20:35:59.105808541 +0000
++++ can-464-lean.yml.entwurf	2026-11-30 21:05:40.421459104 +0000
+@@ -122,3 +122,41 @@
+           #print axioms Can464.B2Checks.d_5_5
+           LEAN
+           lake env lean /tmp/Controls.lean
++
++      - name: B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements
++        run: |
++          sha256sum Can464/B3Challenge.lean Can464/B3Chain.lean Can464/B3Count.lean
++          cat > /tmp/B3Final.lean <<'LEAN'
++          import Can464.B3Challenge
++          import Can464.B3Chain
++          set_option pp.numericTypes true
++          example : Can464.B3.B3Bound := Can464.B3.b3Bound
++          example : Can464.B3.B3StrictMono := Can464.B3.b3StrictMono
++          example : Can464.B3.B3Cell253 := Can464.B3.b3Cell253
++          example : Can464.B3.B3Cell475 := Can464.B3.b3Cell475
++          example : Can464.B3.B3Cell697 := Can464.B3.b3Cell697
++          #print Can464.B3.IsCoveringArray
++          #print Can464.B3.lhsB3
++          #print Can464.B3.rhsB3
++          #print Can464.B3.B3Bound
++          #print Can464.B3.B3StrictMono
++          #print Can464.B3.B3Cell253
++          #print Can464.B3.B3Cell475
++          #print Can464.B3.B3Cell697
++          #print axioms Can464.B3.b3Bound
++          #print axioms Can464.B3.b3StrictMono
++          #print axioms Can464.B3.b3Cell253
++          #print axioms Can464.B3.b3Cell475
++          #print axioms Can464.B3.b3Cell697
++          LEAN
++          lake env lean /tmp/B3Final.lean 2>&1 | tee b3axioms.txt
++          if grep -q "error" b3axioms.txt; then echo "FAIL: error while binding B3"; exit 1; fi
++          tr '\n' ' ' < b3axioms.txt > b3axioms1.txt
++          got=$(grep -o "depends on axioms: \[[^]]*\]\|does not depend on any axioms" b3axioms1.txt | wc -l)
++          if [ "$got" -ne 5 ]; then echo "FAIL: expected 5 axiom lists, got $got"; exit 1; fi
++          if grep -o "depends on axioms: \[[^]]*\]" b3axioms1.txt \
++              | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
++              | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
++            echo "FAIL: axiom other than propext, Classical.choice, Quot.sound (see above)"; exit 1
++          fi
++          echo "OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound"

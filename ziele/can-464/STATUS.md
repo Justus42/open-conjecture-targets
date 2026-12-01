@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 15c; Entscheidung Justus 30.11.2026). Ältere Fassungen:
+Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Lean für B3, gestuft). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
@@ -22,10 +22,17 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15c; Entscheidung Justus 30.11.2026). 
   kein dritter Versuch (Justus). A3 geparkt; Paar-LP nicht weiter; SDP über Tripel offen, nicht begonnen; LP aus Runde 14 enthält
   die Delsarte-Ungleichungen; A3 eingeschätzt; Zelle `(6,9,7)`: 117650 folgt aus der Literatur (Bespalov) und fehlt in
   ca-tools (dort 117649), nicht gemeldet.
-- **Nächster Schritt:** wartet auf Justus (Lean für B3 erst nach seiner Entscheidung). Nichts nach außen.
-- **Letzte Stand-Wache:** 30.11.2026, 17:13–17:20 UTC (`versuche/r15-01-stand-wache.md`): ca-tools `main @ 4f06702`,
-  Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)` 117649, `(4,6,4)` 257, `(5,7,5)` 3126 unverändert; covering-arrays-theory
-  `@ cb22114` ohne Bezug; arXiv und Websuche ohne Neues (Belegart Suche).
+- **Runde 16** (Lean für B3, Runde 1 von höchstens 4; `versuche/r16-02-lean-b3.md`): Aussage-Datei
+  `lean/Can464/B3Challenge.lean` für allgemeines ungerades `q` (Aussagen als `def … : Prop`, da der Workflow `sorry`
+  außerhalb `Challenge.lean` verbietet). Ganze Kette B3 (Glieder 0–10) in `B3Chain.lean`, `B3Count.lean` ohne `sorry`;
+  zuerst Glied 7 mit Gliedern 3–6, dann der Rest. Keine Aussage der Kette geändert (Abbruchregel nicht ausgelöst).
+  Lokal Axiome nur `propext`, `Classical.choice`, `Quot.sound`; Actions-Läufe 19 und 20 grün (Lauf 20 = Endstand `bed0ef4`,
+  runs/46512938964). Workflow prüft die B3-Axiome noch nicht (Entwurf `versuche/r16-vorbereitung/`, nur Justus).
+  Kein Prüfer. Teil d) bleibt ungetestete Lücke im Vermerk.
+- **Nächster Schritt:** wartet auf Justus (Workflow-Schritt für B3, Prüfrunde). Nichts nach außen.
+- **Letzte Stand-Wache:** 30.11.2026, 20:38–20:45 UTC (`versuche/r16-01-stand-wache.md`): ca-tools `main @ 911b6f4`,
+  `table/lower_bounds.csv` seit `4f06702` unverändert (Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)` 117649, `(4,6,4)` 257,
+  `(5,7,5)` 3126); covering-arrays-theory `@ 2300435` ohne Bezug; arXiv und Websuche ohne Neues (Belegart Suche).
 
 ## Aussagen
 
@@ -36,7 +43,7 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15c; Entscheidung Justus 30.11.2026). 
 | A6 | Ungleichung (1) von B2 für `CAN(t, t + 2, q)`, `t >= q >= 2`, mit Monotonie | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (in der Fassung von `b2_bound`: alle Größen in `ℤ`, (1) mit `q` multipliziert, doppelte Zeilen erlaubt) | wie A4 | ebenda, `b2_bound`, `lhsB2_strictMonoOn` |
 | A1 | `CAN(4, 6, 4) >= 264` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A4) | wie A4; die Prosa-Kette B1 ist nicht formalisiert | ebenda, `ca_4_6_4_ge_264` |
 | A2 | `CAN(5, 7, 5) >= 3150` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A5) | wie A1 | ebenda, `ca_5_7_5_ge_3150` |
-| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade; daraus `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | behauptet | Prosa (Prüfer H), Rechnertest; kein Lean, kein zweites Programm nach 5.2 | `behauptungen/b3-radius2-q-ungerade.md` |
+| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade; daraus `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | behauptet | Prosa (Prüfer H), Rechnertest; Lean-Kette vollständig (Runde 16), aber ohne Prüfer und ohne Axiom-Prüfung im Workflow | `behauptungen/b3-radius2-q-ungerade.md`; `lean/Can464/B3Chain.lean`, `b3Bound` |
 | A3 | Formel (F) aus B1 für `CAN(t, t + 2, q)` | behauptet | Prosa (Prüfer A, B); in Lean nicht bewiesen, `count_bound` in Runde 13 entfernt | `behauptungen/b1-zaehlschranke-t-t2-q.md` |
 
 **Belege für „geprüft“:**
@@ -63,10 +70,11 @@ Zuletzt geändert: 30.11.2026 (nach Runde 15c; Entscheidung Justus 30.11.2026). 
 | Bereich | Subagenten | Fremdmodell-Anfragen |
 |---|---|---|
 | Runden 1–14 und Prüfer A–F | 0 | 0 |
-| Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 und 0,25 US-$ (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt); dazu Gemini-App (Entwurf B3, Aufträge C, D; Kosten nicht beziffert). Angaben von Justus 30.11.2026 |
+| Begleit-Chat | 0 | 6 abgerechnet: GPT 6.2 Sol 0,03 und 0,04 US-$, GPT 6.2 Astra 0,29, 0,21, 0,31 und 0,25 US-$ (zusammen 1,13 US-$); dazu 2 fehlgeschlagene Versuche (Berechnung unbekannt); dazu Gemini-App (Entwurf B3, Aufträge C, D; Kosten nicht beziffert). Angaben von Justus 30.11.2026. Nachtrag: GPT 6.2 Sol 0,10 US-$ (Gegenlesen der Kette B3, 30.11.2026, kein Fehler gefunden; das ist kein Prüfvermerk nach Abschnitt 5) |
 | Runde 14 | 0 | 0; Dauer 11:51–12:35 UTC, LP unter 2 s je Zelle, IP `(4,6,4)` 30 Minuten |
 | Runde 15 | 1 (Prüfer H, 12 Minuten) | 0; Dauer 17:11–17:35 UTC, Rechnungen zusammen unter 3 Minuten auf einem Kern |
 | Runde 15b | 0 | 0; Dauer 18:12–18:45 UTC, Rechnung 25 Minuten auf einem Kern (davon 25 ohne Ergebnis) |
 | Runde 15c | 0 | 0; Dauer 19:57–20:20 UTC, Rechnung 18 Minuten auf einem Kern |
+| Runde 16 | 0 | 0; Dauer 20:36–21:10 UTC, lokale Lean-Builds je unter 1 Minute, 2 Actions-Läufe |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.
