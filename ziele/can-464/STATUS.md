@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Lean für B3, gestuft). Ältere Fassungen:
+Zuletzt geändert: 01.12.2026 (nach Runde 17, Prüfer für B3 in Lean). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
@@ -16,12 +16,9 @@ Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Le
   gelten, Belegart Herleitung plus Suche). +1 für ungerades q bekannt (Bespalov, arXiv 2008.13260,
   Korollar 1). Überschuss dort und in arXiv 2012.02183 nicht gefunden. JCTA-Fassung ungelesen. Kein Wort zu Neuheit.
   Kounias–Petros liefert nur das +1 und wird nicht besorgt (`versuche/r15-03-literaturabgleich-bespalov.md`).
-- **Runde 15b** (`versuche/r15b-01-nachtrag.md`): Teil d) mit lokaler Suche: Positivkontrolle `q = 3` bestanden,
-  Lauf `q = 5` ohne Ergebnis (Startfehler). Runde 15c (`versuche/r15c-01-vermerke.md`): zweiter Lauf ab OA,
-  `H_2 = 0` für alle `e = 1..12`, Suche verlässt das OA nicht; Lochschranke `q = 5`, `e > 0` bleibt ungetestete Lücke,
-  kein dritter Versuch (Justus). A3 geparkt; Paar-LP nicht weiter; SDP über Tripel offen, nicht begonnen; LP aus Runde 14 enthält
-  die Delsarte-Ungleichungen; A3 eingeschätzt; Zelle `(6,9,7)`: 117650 folgt aus der Literatur (Bespalov) und fehlt in
-  ca-tools (dort 117649), nicht gemeldet.
+- **Runde 15b, 15c** (`versuche/r15b-01-nachtrag.md`, `versuche/r15c-01-vermerke.md`): Teil d) lokale Suche; Lochschranke
+  `q = 5`, `e > 0` bleibt ungetestete Lücke. A3 geparkt, Paar-LP nicht weiter, SDP über Tripel nicht begonnen. Zelle `(6,9,7)`:
+  117650 folgt aus der Literatur (Bespalov) und fehlt in ca-tools (dort 117649), nicht gemeldet.
 - **Runde 16** (Lean für B3, Runde 1 von höchstens 4; `versuche/r16-02-lean-b3.md`): Aussage-Datei
   `lean/Can464/B3Challenge.lean` für allgemeines ungerades `q` (Aussagen als `def … : Prop`, da der Workflow `sorry`
   außerhalb `Challenge.lean` verbietet). Ganze Kette B3 (Glieder 0–10) in `B3Chain.lean`, `B3Count.lean` ohne `sorry`;
@@ -29,10 +26,18 @@ Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Le
   Lokal Axiome nur `propext`, `Classical.choice`, `Quot.sound`; Actions-Läufe 19 und 20 grün (Lauf 20 = Endstand `bed0ef4`,
   runs/46512938964). Workflow prüft die B3-Axiome noch nicht (Entwurf `versuche/r16-vorbereitung/`, nur Justus).
   Kein Prüfer. Teil d) bleibt ungetestete Lücke im Vermerk.
-- **Nächster Schritt:** wartet auf Justus (Workflow-Schritt für B3, Prüfrunde). Nichts nach außen.
-- **Letzte Stand-Wache:** 30.11.2026, 20:38–20:45 UTC (`versuche/r16-01-stand-wache.md`): ca-tools `main @ 911b6f4`,
-  `table/lower_bounds.csv` seit `4f06702` unverändert (Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)` 117649, `(4,6,4)` 257,
-  `(5,7,5)` 3126); covering-arrays-theory `@ 2300435` ohne Bezug; arXiv und Websuche ohne Neues (Belegart Suche).
+- **Runde 17** (Auftrag Justus 01.12.2026, nach Merge PR 54–56): Lauf 21 auf `main @ 2cb8e99` grün, frischer Checkout,
+  B3-Schritt bindet alle fünf Aussagen, Axiome nur `propext`, `Classical.choice`, `Quot.sound`; kein `sorry` außer den 4 in
+  `Challenge.lean` (runs/46581925351, Ausgabe `versuche/r17-lauf21-b3-schritt.txt`). **Prüfer I**
+  (`pruefvermerke/pi-b3-lean-aussage.md`, nur Positivliste): alle fünf Lean-Aussagen und drei Definitionen sagen dasselbe wie
+  Satz B3, Glied 0, Glied 10; nur harmlose Formabweichungen; Zahlen von Glied 10 nachgerechnet; 5.1 Punkt 1 „gestützt, soweit
+  die Abschrift reicht“, Punkt 2 erfüllt, Punkt 3 nicht (eigene Formalisierung) und durch `ZIEL.md` Nr. 7, sinngemäß für B3,
+  ersetzt (so im Auftrag von Justus angelegt). Daraufhin A7 **geprüft** (siehe Tabelle).
+- **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
+- **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
+  `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
+  117649, `(4,6,4)` 257, `(5,7,5)` 3126 unverändert; covering-arrays-theory `@ 2300435` unverändert; arXiv und Websuche ohne
+  Neues (Belegart Suche).
 
 ## Aussagen
 
@@ -43,7 +48,7 @@ Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Le
 | A6 | Ungleichung (1) von B2 für `CAN(t, t + 2, q)`, `t >= q >= 2`, mit Monotonie | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (in der Fassung von `b2_bound`: alle Größen in `ℤ`, (1) mit `q` multipliziert, doppelte Zeilen erlaubt) | wie A4 | ebenda, `b2_bound`, `lhsB2_strictMonoOn` |
 | A1 | `CAN(4, 6, 4) >= 264` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A4) | wie A4; die Prosa-Kette B1 ist nicht formalisiert | ebenda, `ca_4_6_4_ge_264` |
 | A2 | `CAN(5, 7, 5) >= 3150` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer C, E, F** (als Folgerung aus A5) | wie A1 | ebenda, `ca_5_7_5_ge_3150` |
-| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade; daraus `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | behauptet | Prosa (Prüfer H), Rechnertest; Lean-Kette vollständig (Runde 16), aber ohne Prüfer und ohne Axiom-Prüfung im Workflow | `behauptungen/b3-radius2-q-ungerade.md`; `lean/Can464/B3Chain.lean`, `b3Bound` |
+| A7 | Satz B3: (B3) für `CAN(q − 1, q + 2, q)`, `q >= 3` ungerade, mit Monotonie; daraus `CAN(2, 5, 3) >= 11`, `CAN(4, 7, 5) >= 640`, `CAN(6, 9, 7) >= 117852` | **geprüft; Punkt 3 ersetzt durch Vergleichsprüfer I** (in der Fassung von `B3Challenge.lean`: `x` und `L` in `ℤ`, wiederholte Zeilen erlaubt) | Lean, Protokoll 5.1 Punkte 1, 2, 4; Punkt 3 ersetzt nach `ZIEL.md` Nr. 7 sinngemäß (Auftrag Justus 01.12.2026); Lauf 21; Prosa Prüfer H | `lean/Can464/B3Challenge.lean` (SHA-256 `b8853fdd…83d4`), `B3Chain.lean`: `b3Bound`, `b3StrictMono`, `b3Cell253`, `b3Cell475`, `b3Cell697` |
 | A3 | Formel (F) aus B1 für `CAN(t, t + 2, q)` | behauptet | Prosa (Prüfer A, B); in Lean nicht bewiesen, `count_bound` in Runde 13 entfernt | `behauptungen/b1-zaehlschranke-t-t2-q.md` |
 
 **Belege für „geprüft“:**
@@ -61,7 +66,8 @@ Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Le
 ## Offen
 
 - Ob eine äußere Prüfstelle die Aufteilung `Challenge.lean` / `Solution.lean` annimmt, ist unbelegt (keine Einreichung).
-- A3 und A7 bleiben behauptet.
+- A3 bleibt behauptet. Bei A7 hat Prüfer I nur die Abschrift des B3-Schritts gesehen, nicht den ganzen Lauf; Build und
+  `sorry`-Freiheit hat der Koordinator im Log von Lauf 21 nachgesehen.
 - Ansatz „Bitrades und Eigenwerte für B2“: eingeschätzt, nicht versucht, wenig Aussicht (Bericht
   `versuche/r15-03-literaturabgleich-bespalov.md`, Punkt 6).
 
@@ -76,5 +82,6 @@ Zuletzt geändert: 30.11.2026 (nach Runde 16; Entscheidung Justus 30.11.2026: Le
 | Runde 15b | 0 | 0; Dauer 18:12–18:45 UTC, Rechnung 25 Minuten auf einem Kern (davon 25 ohne Ergebnis) |
 | Runde 15c | 0 | 0; Dauer 19:57–20:20 UTC, Rechnung 18 Minuten auf einem Kern |
 | Runde 16 | 0 | 0; Dauer 20:36–21:10 UTC, lokale Lean-Builds je unter 1 Minute, 2 Actions-Läufe |
+| Runde 17 | 1 (Prüfer I, 2,5 Minuten) | 0; Dauer 05:16–05:30 UTC, 1 Actions-Lauf (Lauf 21, etwa 3 Minuten) |
 
 Einzelheiten je Runde: `archiv/STATUS-bis-R13.md`, Abschnitt „Verbrauch“.
