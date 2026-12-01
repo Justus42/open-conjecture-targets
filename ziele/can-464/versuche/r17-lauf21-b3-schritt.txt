@@ -1,0 +1,74 @@
+GitHub-Actions-Lauf https://github.com/Justus42/open-conjecture-targets/actions/runs/46581925351 (Lauf 21, frischer Checkout von main @ 2cb8e99, Ergebnis success). Ausgabe des Schritts 12 'B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements', Zeitstempel und Farbcodes entfernt, sonst wörtlich:
+
+##[group]Run sha256sum Can464/B3Challenge.lean Can464/B3Chain.lean Can464/B3Count.lean
+sha256sum Can464/B3Challenge.lean Can464/B3Chain.lean Can464/B3Count.lean
+cat > /tmp/B3Final.lean <<'LEAN'
+import Can464.B3Challenge
+import Can464.B3Chain
+set_option pp.numericTypes true
+example : Can464.B3.B3Bound := Can464.B3.b3Bound
+example : Can464.B3.B3StrictMono := Can464.B3.b3StrictMono
+example : Can464.B3.B3Cell253 := Can464.B3.b3Cell253
+example : Can464.B3.B3Cell475 := Can464.B3.b3Cell475
+example : Can464.B3.B3Cell697 := Can464.B3.b3Cell697
+#print Can464.B3.IsCoveringArray
+#print Can464.B3.lhsB3
+#print Can464.B3.rhsB3
+#print Can464.B3.B3Bound
+#print Can464.B3.B3StrictMono
+#print Can464.B3.B3Cell253
+#print Can464.B3.B3Cell475
+#print Can464.B3.B3Cell697
+#print axioms Can464.B3.b3Bound
+#print axioms Can464.B3.b3StrictMono
+#print axioms Can464.B3.b3Cell253
+#print axioms Can464.B3.b3Cell475
+#print axioms Can464.B3.b3Cell697
+LEAN
+lake env lean /tmp/B3Final.lean 2>&1 | tee b3axioms.txt
+if grep -q "error" b3axioms.txt; then echo "FAIL: error while binding B3"; exit 1; fi
+tr '\n' ' ' < b3axioms.txt > b3axioms1.txt
+got=$(grep -o "depends on axioms: \[[^]]*\]\|does not depend on any axioms" b3axioms1.txt | wc -l)
+if [ "$got" -ne 5 ]; then echo "FAIL: expected 5 axiom lists, got $got"; exit 1; fi
+if grep -o "depends on axioms: \[[^]]*\]" b3axioms1.txt \
+    | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
+    | grep -v -x -e propext -e Classical.choice -e Quot.sound; then
+  echo "FAIL: axiom other than propext, Classical.choice, Quot.sound (see above)"; exit 1
+fi
+echo "OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound"
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+b8853fdd5bbeb57a3d9f6f521363c72437b4efcd64a9d8ce5a1eaa706e1e83d4  Can464/B3Challenge.lean
+47018ae6aca4aa8006c328562188736a3b1d13bf841db1e8dd90d7d4e9ad0c73  Can464/B3Chain.lean
+f8be9a409144e744dc56136ce832336532e2ac40adb00059fd9867c09a789f1f  Can464/B3Count.lean
+def Can464.B3.IsCoveringArray : (N : ℕ) → ℕ → (k q : ℕ) → (Fin N → Fin k → Fin q) → Prop :=
+fun N t k q A => ∀ (T : Finset (Fin k)), T.card = t → ∀ (u : ↥T → Fin q), ∃ i, ∀ (c : ↥T), A i ↑c = u c
+def Can464.B3.lhsB3 : ℕ → ℤ → ℤ :=
+fun q x =>
+  have y := x / ↑q;
+  (↑((q + (1 : ℕ)).choose (2 : ℕ)) - (1 : ℤ)) * x + ↑q * ((3 : ℤ) * ↑q - (4 : ℤ)) * y ^ (2 : ℕ) -
+    ((2 : ℤ) * ↑q - (1 : ℤ)) * y
+def Can464.B3.rhsB3 : ℕ → ℤ :=
+fun q => ↑q ^ (q - (2 : ℕ)) * (↑q - (1 : ℤ))
+def Can464.B3.B3Bound : Prop :=
+∀ (q N : ℕ),
+  (3 : ℕ) ≤ q →
+    Odd q →
+      ∀ (A : Fin N → Fin (q + (2 : ℕ)) → Fin q),
+        Can464.B3.IsCoveringArray N (q - (1 : ℕ)) (q + (2 : ℕ)) q A →
+          q ^ (q - (1 : ℕ)) ≤ N ∧ Can464.B3.rhsB3 q ≤ Can464.B3.lhsB3 q (↑N - ↑q ^ (q - (1 : ℕ)))
+def Can464.B3.B3StrictMono : Prop :=
+∀ (q : ℕ), (3 : ℕ) ≤ q → Odd q → StrictMonoOn (Can464.B3.lhsB3 q) (Set.Ici (0 : ℤ))
+def Can464.B3.B3Cell253 : Prop :=
+∀ (N : ℕ) (A : Fin N → Fin (5 : ℕ) → Fin (3 : ℕ)), Can464.B3.IsCoveringArray N (2 : ℕ) (5 : ℕ) (3 : ℕ) A → (11 : ℕ) ≤ N
+def Can464.B3.B3Cell475 : Prop :=
+∀ (N : ℕ) (A : Fin N → Fin (7 : ℕ) → Fin (5 : ℕ)), Can464.B3.IsCoveringArray N (4 : ℕ) (7 : ℕ) (5 : ℕ) A → (640 : ℕ) ≤ N
+def Can464.B3.B3Cell697 : Prop :=
+∀ (N : ℕ) (A : Fin N → Fin (9 : ℕ) → Fin (7 : ℕ)),
+  Can464.B3.IsCoveringArray N (6 : ℕ) (9 : ℕ) (7 : ℕ) A → (117852 : ℕ) ≤ N
+'Can464.B3.b3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Can464.B3.b3StrictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Can464.B3.b3Cell253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Can464.B3.b3Cell475' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Can464.B3.b3Cell697' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
