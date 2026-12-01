@@ -3,6 +3,7 @@
 Zuletzt geändert: 01.12.2026 (nach Runde 17, Prüfer für B3 in Lean). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
+- **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
 - **Stufe 3 abgeschlossen**, Budget verbraucht (6 von 6 Runden, 8 bis 13). Stufe 1 beendet. Stufe 2: Runde 14 = Runde 3
   von 6 (Entscheidung Justus).
 - **Runde 14** (`versuche/r14-02-astra-lp-rechnung.md`): LP-Entwurf von GPT 6.2 Astra umgesetzt, Kontrollen bestanden.
