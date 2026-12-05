@@ -14,6 +14,14 @@ What is formalised here:
   set depends only on the lines, not on the chosen representatives.
 * `ra1`: RA1 in representative form, for every field `K` (finiteness of `K` is not used, so the
   statement is stated without it; it contains the finite case).
+* `ra1_fails_for_dim_t_add_two_r`: control, the smallest case of RA1-max (`t = 0`, `r = 1`): with
+  `D = t + 2r` the conclusion fails.
+* `card_linearIndependent_eval`, `ra2_general`, `ra2`: RA2 of the source (§2), the averaging
+  bound, for a finite field `K`, stated without division:
+  `|A| · s^(D n) + |Q|^n · ∏_{j<n} (s^D − s^j) ≤ |Q|^n · s^(D n)` for some choice of the `T i`.
+  `Q` is any finite set of symbols with nonzero representatives `rep`; the lines of `K²` with
+  chosen representatives are a special case (that `|Q| = s + 1` for the lines is not formalised).
+  The count of linearly independent families is Mathlib's `card_linearIndependent`.
 
 Proof route (deviates in form from the source, same dimension count): the source splits into
 case I (fixed vectors dependent), case IIa (some reduced map not injective) and case IIb (the sum
@@ -154,5 +162,161 @@ theorem ra1_fails_for_dim_t_add_two_r :
   obtain ⟨u', hu', hli⟩ := h (fun _ => LinearMap.id)
   have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
   exact hli (linearIndependent_unique_iff.mpr (by rw [LinearMap.id_apply]; exact hu' _))
+
+/-! ### RA2: the averaging bound -/
+
+section RA2
+
+open Finset
+
+variable [Fintype K]
+
+omit [Fintype K] in
+/-- Evaluation at a nonzero vector of `K²` is onto: some linear map sends `v` to `y`. -/
+theorem exists_linearMap_apply_eq {W : Type*} [AddCommGroup W] [Module K W]
+    {v : Fin 2 → K} (hv : v ≠ 0) (y : W) : ∃ T : (Fin 2 → K) →ₗ[K] W, T v = y := by
+  obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one K hv
+  exact ⟨f.smulRight y, by simp [hf]⟩
+
+/-- For one word: if all `v i ≠ 0` and `n ≤ D`, the number of tuples of linear maps
+`T i : K² → K^D` with `(T i (v i))_i` linearly independent is `s^(D n) · ∏_{j<n} (s^D − s^j)`,
+`s = |K|`. Uses Mathlib's `card_linearIndependent` for the count of independent families. -/
+theorem card_linearIndependent_eval (n D : ℕ) (hnD : n ≤ D) (v : Fin n → Fin 2 → K)
+    (hv : ∀ i, v i ≠ 0) :
+    Nat.card {T : Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K) //
+        LinearIndependent K (fun i => T i (v i))}
+      = Fintype.card K ^ (D * n) *
+          ∏ j : Fin n, (Fintype.card K ^ D - Fintype.card K ^ (j : ℕ)) := by
+  classical
+  have : Finite (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) := Module.finite_of_finite K
+  let _ : Fintype (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) := Fintype.ofFinite _
+  -- `Φ T = (T i (v i))_i`, additive and onto
+  let Φ : (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) →+ (Fin n → Fin D → K) :=
+    AddMonoidHom.mk' (fun T i => T i (v i)) (fun T T' => by funext i; simp)
+  have hΦ : Function.Surjective Φ := by
+    intro y
+    choose T hT using fun i => exists_linearMap_apply_eq (hv i) (y i)
+    exact ⟨T, funext hT⟩
+  -- all fibres have the size `c` of the kernel
+  set c := #{T | Φ T = 0} with hc
+  have hfib : ∀ y, #{T | Φ T = y} = c := fun y =>
+    AddMonoidHom.card_fiber_eq_of_mem_range Φ (hΦ y) (hΦ 0)
+  have hcardM : Fintype.card (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K))
+      = Fintype.card K ^ (D * n) * Fintype.card K ^ (D * n) := by
+    rw [Module.card_eq_pow_finrank (K := K), Module.finrank_pi_fintype]
+    simp only [Module.finrank_linearMap, Module.finrank_fin_fun, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, smul_eq_mul, ← pow_add]
+    congr 1
+    ring
+  have hcardY : Fintype.card (Fin n → Fin D → K) = Fintype.card K ^ (D * n) := by
+    simp [← pow_mul, mul_comm]
+  have hcM : Fintype.card (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K))
+      = Fintype.card (Fin n → Fin D → K) * c := by
+    rw [← Finset.card_univ, Finset.card_eq_sum_card_fiberwise (f := Φ) (t := univ)
+      (fun _ _ => Finset.mem_coe.mpr (Finset.mem_univ _))]
+    simp only [hfib, Finset.sum_const, Finset.card_univ, smul_eq_mul]
+  have hcval : c = Fintype.card K ^ (D * n) := by
+    rw [hcardM, hcardY] at hcM
+    have hpos : 0 < Fintype.card K ^ (D * n) := pow_pos Fintype.card_pos _
+    exact (Nat.eq_of_mul_eq_mul_left hpos hcM).symm
+  -- count the independent ones fibre by fibre
+  have hLI : #{T | LinearIndependent K (Φ T)}
+      = #{w : Fin n → Fin D → K | LinearIndependent K w} * c := by
+    rw [Finset.card_eq_sum_card_fiberwise (f := Φ)
+      (t := univ.filter fun w : Fin n → Fin D → K => LinearIndependent K w)
+      (fun T hT => by simpa using hT)]
+    rw [Finset.sum_const_nat (m := c)]
+    intro y hy
+    rw [← hfib y]
+    congr 1
+    ext T
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_iff_right_iff_imp]
+    intro hT
+    rw [hT]
+    simpa using hy
+  have hcount := card_linearIndependent (K := K) (V := Fin D → K) (k := n)
+    (by rw [Module.finrank_fin_fun]; exact hnD)
+  rw [Module.finrank_fin_fun, Nat.card_eq_fintype_card, Fintype.card_subtype] at hcount
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  have hΦT : ∀ T, Φ T = fun i => T i (v i) := fun _ => rfl
+  rw [Finset.filter_congr (q := fun T => LinearIndependent K (Φ T))
+    (fun T _ => by rw [hΦT]), hLI, hcount, hcval, mul_comm]
+
+/-- **RA2** (general form, `n ≤ D`). For every family of nonzero representatives
+`rep : Q → K²` there are linear maps `T i : K² → K^D` such that the rank-loss set
+`A = {a : Q^n | (T i (rep (a i)))_i linearly dependent}` satisfies
+`|A| · s^(D n) + |Q|^n · ∏_{j<n} (s^D − s^j) ≤ |Q|^n · s^(D n)`,
+i.e. `|A| ≤ |Q|^n · (1 − ∏_{j<n} (1 − s^(j−D)))` (`s = |K|`); since `|A|` is an integer, also
+the floor. Proof: average of `|A|` over all tuples `T`. -/
+theorem ra2_general (n D : ℕ) (hnD : n ≤ D) {Q : Type*} [Fintype Q] (rep : Q → Fin 2 → K)
+    (hrep : ∀ a, rep a ≠ 0) :
+    ∃ T : Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K),
+      Nat.card {a : Fin n → Q // ¬ LinearIndependent K (fun i => T i (rep (a i)))}
+          * Fintype.card K ^ (D * n)
+        + Fintype.card Q ^ n * ∏ j : Fin n, (Fintype.card K ^ D - Fintype.card K ^ (j : ℕ))
+      ≤ Fintype.card Q ^ n * Fintype.card K ^ (D * n) := by
+  classical
+  have : Finite (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) := Module.finite_of_finite K
+  let _ : Fintype (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) := Fintype.ofFinite _
+  set S := Fintype.card K ^ (D * n) with hS
+  set P := ∏ j : Fin n, (Fintype.card K ^ D - Fintype.card K ^ (j : ℕ)) with hP
+  set N := Fintype.card (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) with hN
+  let bad : (Fin n → (Fin 2 → K) →ₗ[K] (Fin D → K)) → (Fin n → Q) → Prop :=
+    fun T a => ¬ LinearIndependent K (fun i => T i (rep (a i)))
+  -- per word: `#{T | bad T a} + S * P = N`
+  have hword : ∀ a : Fin n → Q, #{T | bad T a} + S * P = N := by
+    intro a
+    have h := card_linearIndependent_eval n D hnD (fun i => rep (a i)) (fun i => hrep (a i))
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype] at h
+    rw [← h, add_comm, Finset.card_filter_add_card_filter_not, Finset.card_univ]
+  -- `N = S * S`
+  have hNS : N = S * S := by
+    have h := card_linearIndependent_eval n D hnD (fun _ => (Pi.single 0 1 : Fin 2 → K))
+      (fun _ h => by simpa using congrFun h 0)
+    have hcardM : N = Fintype.card K ^ (D * n) * Fintype.card K ^ (D * n) := by
+      rw [hN, Module.card_eq_pow_finrank (K := K), Module.finrank_pi_fintype]
+      simp only [Module.finrank_linearMap, Module.finrank_fin_fun, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, smul_eq_mul, ← pow_add]
+      congr 1
+      ring
+    exact hcardM
+  -- double counting
+  have hswap : ∑ T, #{a | bad T a} = ∑ a, #{T | bad T a} := by
+    simp only [Finset.card_filter]
+    exact Finset.sum_comm
+  have htot : ∑ a : Fin n → Q, #{T | bad T a} + Fintype.card Q ^ n * (S * P)
+      = Fintype.card Q ^ n * N := by
+    have := Finset.sum_congr rfl (fun a (_ : a ∈ (univ : Finset (Fin n → Q))) => hword a)
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fun, Fintype.card_fin, smul_eq_mul, smul_eq_mul] at this
+    exact this
+  -- some `T` is at most average
+  obtain ⟨T, -, hT⟩ := Finset.exists_le_of_sum_le (s := univ)
+    (f := fun T => #{a | bad T a} * N) (g := fun _ => ∑ T', #{a | bad T' a})
+    Finset.univ_nonempty (by
+      rw [← Finset.sum_mul, Finset.sum_const, Finset.card_univ, smul_eq_mul, ← hN, mul_comm])
+  refine ⟨T, ?_⟩
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+  change #{a | bad T a} * S + Fintype.card Q ^ n * P ≤ Fintype.card Q ^ n * S
+  rw [hswap, hNS] at hT
+  rw [hNS] at htot
+  have hSpos : 0 < S := pow_pos Fintype.card_pos _
+  refine Nat.le_of_mul_le_mul_right ?_ hSpos
+  nlinarith [hT, htot]
+
+/-- **RA2** in the setting of the source: `n = t + r`, `D = t + 2r − 1`, `r ≥ 1`. With `Q` the
+`q = s + 1` lines of `K²` and `rep` a choice of nonzero representatives this is
+`|A| ≤ ⌊q^(t+r) · (1 − ∏_{h=r}^{t+2r−1} (1 − s^(−h)))⌋` (substitute `h = D − j`). -/
+theorem ra2 (t r : ℕ) (hr : 1 ≤ r) {Q : Type*} [Fintype Q] (rep : Q → Fin 2 → K)
+    (hrep : ∀ a, rep a ≠ 0) :
+    ∃ T : Fin (t + r) → (Fin 2 → K) →ₗ[K] (Fin (t + 2 * r - 1) → K),
+      Nat.card {a : Fin (t + r) → Q // ¬ LinearIndependent K (fun i => T i (rep (a i)))}
+          * Fintype.card K ^ ((t + 2 * r - 1) * (t + r))
+        + Fintype.card Q ^ (t + r) *
+            ∏ j : Fin (t + r), (Fintype.card K ^ (t + 2 * r - 1) - Fintype.card K ^ (j : ℕ))
+      ≤ Fintype.card Q ^ (t + r) * Fintype.card K ^ ((t + 2 * r - 1) * (t + r)) :=
+  ra2_general (t + r) (t + 2 * r - 1) (by omega) rep hrep
+
+end RA2
 
 end Can464.RangAllgemein
