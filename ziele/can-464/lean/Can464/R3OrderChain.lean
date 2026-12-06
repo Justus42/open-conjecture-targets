@@ -12,6 +12,13 @@ commissioned by `Justus42/covering-arrays-theory`, `docs/fernziel/AUFTRAG_LEAN_R
    with `q ⌊x/q⌋ ≤ x`, `r (s − r) ≥ 0` and `qJ − us ≥ 0`; at `u = 2q − 1` the factor `q − 1` cancels.
 4. `lower_all`: induction on `t ≥ 2q − 2` over the slices.
 
+(L2) upper bound (`upperBound`): `RangBruecke.exists_coveringArray` gives a finite set of words over
+the projective line `ℙ K (K²)`; a bijection `ℙ K (K²) ≃ Fin q` (`RangBruecke.card_lines`) and an
+enumeration `Fin N ≃ A` turn it into an array in the sense of `Challenge.lean`.
+
+(L3) explicit upper bound (`upperBoundExplicit`): from the inequality of (L2) by the union bound
+`1 − ∑ a j ≤ ∏ (1 − a j)` (`one_sub_sum_le_prod`) and the geometric sum (`explicit_of_rank`).
+
 Covering arrays are handled in the form `Cov` with an arbitrary finite index type (for the slices)
 and total assignments `u : Fin k → Fin q`; `cov_iff` shows it is the definition of
 `Challenge.lean` for `ι = Fin N` and `q > 0`.
@@ -225,5 +232,114 @@ theorem upperBound : UpperBound.{u} := by
     simp [hau c]
   · subst hs hq
     exact hcard
+
+/-! ### (L3) upper bound, explicit rational form -/
+
+/-- Union bound (Weierstrass product inequality): for `0 ≤ a i ≤ 1`,
+`1 − ∑ a i ≤ ∏ (1 − a i)`. -/
+theorem one_sub_sum_le_prod {ι : Type} (S : Finset ι) (a : ι → ℚ)
+    (h0 : ∀ i ∈ S, 0 ≤ a i) (h1 : ∀ i ∈ S, a i ≤ 1) :
+    1 - ∑ i ∈ S, a i ≤ ∏ i ∈ S, (1 - a i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert i S hi ih =>
+    rw [sum_insert hi, prod_insert hi]
+    have ih' := ih (fun j hj => h0 j (mem_insert_of_mem hj)) (fun j hj => h1 j (mem_insert_of_mem hj))
+    have hai0 := h0 i (mem_insert_self _ _)
+    have hai1 := h1 i (mem_insert_self _ _)
+    have hsum : 0 ≤ ∑ j ∈ S, a j := sum_nonneg fun j hj => h0 j (mem_insert_of_mem hj)
+    nlinarith [mul_le_mul_of_nonneg_left ih' (by linarith : (0 : ℚ) ≤ 1 - a i)]
+
+/-- From the inequality of (L2) to the explicit form of (L3): if `s ≥ 2`, `q = s + 1`, `r ≥ 1`,
+`n = t + r`, `D = t + 2r − 1` and `N · s^(D n) + q^n ∏_{j<n} (s^D − s^j) ≤ q^n s^(D n)` in `ℕ`, then
+`N − q^t ≤ q^t ((1 + 1/s)^r · s/(s − 1) − 1)` in `ℚ`. Route: `1 − ∏ (1 − s^(j−D)) ≤ ∑ s^(j−D)`
+(union bound) and `∑_{j<n} s^j ≤ s^n/(s − 1)` (geometric sum). -/
+theorem explicit_of_rank (s t r N : ℕ) (hs : 2 ≤ s) (hr : 1 ≤ r)
+    (h : N * s ^ ((t + 2 * r - 1) * (t + r))
+          + (s + 1) ^ (t + r) * ∏ j : Fin (t + r), (s ^ (t + 2 * r - 1) - s ^ (j : ℕ))
+        ≤ (s + 1) ^ (t + r) * s ^ ((t + 2 * r - 1) * (t + r))) :
+    (N : ℚ) - ((s + 1 : ℕ) : ℚ) ^ t ≤
+      ((s + 1 : ℕ) : ℚ) ^ t * ((1 + 1 / (s : ℚ)) ^ r * ((s : ℚ) / ((s : ℚ) - 1)) - 1) := by
+  set D := t + 2 * r - 1 with hD
+  set n := t + r with hn
+  have hnD : n ≤ D := by omega
+  set x : ℚ := (s : ℚ) with hx
+  have hx2 : (2 : ℚ) ≤ x := by rw [hx]; exact_mod_cast hs
+  have hx0 : 0 < x := by linarith
+  have hx1 : 0 < x - 1 := by linarith
+  have hxD : 0 < x ^ D := pow_pos hx0 D
+  let a : Fin n → ℚ := fun j => x ^ (j : ℕ) / x ^ D
+  have ha0 : ∀ j ∈ (univ : Finset (Fin n)), 0 ≤ a j := fun j _ => by positivity
+  have ha1 : ∀ j ∈ (univ : Finset (Fin n)), a j ≤ 1 := fun j _ => by
+    rw [div_le_one hxD]
+    exact pow_le_pow_right₀ (by linarith) (by omega)
+  -- the product in `ℚ`
+  have hprod : ((∏ j : Fin n, (s ^ D - s ^ (j : ℕ)) : ℕ) : ℚ)
+      = x ^ (D * n) * ∏ j : Fin n, (1 - a j) := by
+    rw [Nat.cast_prod]
+    have hpow : x ^ (D * n) = ∏ _j : Fin n, x ^ D := by
+      rw [prod_const, card_univ, Fintype.card_fin, pow_mul]
+    rw [hpow, ← prod_mul_distrib]
+    refine prod_congr rfl fun j _ => ?_
+    rw [Nat.cast_sub (Nat.pow_le_pow_right (by omega) (by omega))]
+    push_cast
+    rw [← hx]
+    simp only [a]
+    field_simp
+  -- the inequality of (L2) in `ℚ`, divided by `s^(D n)`
+  have hq : ((N : ℚ) + ((s + 1 : ℕ) : ℚ) ^ n * ∏ j : Fin n, (1 - a j)) * x ^ (D * n)
+      ≤ ((s + 1 : ℕ) : ℚ) ^ n * x ^ (D * n) := by
+    have hc : ((N * s ^ (D * n) + (s + 1) ^ n * ∏ j : Fin n, (s ^ D - s ^ (j : ℕ)) : ℕ) : ℚ)
+        ≤ (((s + 1) ^ n * s ^ (D * n) : ℕ) : ℚ) := by exact_mod_cast h
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_mul, hprod] at hc
+    push_cast at hc ⊢
+    linarith
+  have hq' : (N : ℚ) + ((s + 1 : ℕ) : ℚ) ^ n * ∏ j : Fin n, (1 - a j)
+      ≤ ((s + 1 : ℕ) : ℚ) ^ n := le_of_mul_le_mul_right hq (pow_pos hx0 _)
+  -- union bound and geometric sum
+  have hunion := one_sub_sum_le_prod univ a ha0 ha1
+  have hgeom : (∑ j : Fin n, x ^ (j : ℕ)) * (x - 1) = x ^ n - 1 := by
+    rw [Fin.sum_univ_eq_sum_range (fun j => x ^ j), geom_sum_mul]
+  have hsuma : ∑ j : Fin n, a j = (∑ j : Fin n, x ^ (j : ℕ)) / x ^ D := by
+    simp only [a, sum_div]
+  have hsum_le : (∑ j : Fin n, x ^ (j : ℕ)) ≤ x ^ n / (x - 1) := by
+    rw [le_div_iff₀ hx1, hgeom]; linarith
+  have hQn : (0 : ℚ) ≤ ((s + 1 : ℕ) : ℚ) ^ n := by positivity
+  -- `N ≤ q^n ∑ a j ≤ q^n s^n / ((s − 1) s^D)`
+  have hN : (N : ℚ) ≤ ((s + 1 : ℕ) : ℚ) ^ n * (x ^ n / (x - 1) / x ^ D) := by
+    have h1 : (N : ℚ) ≤ ((s + 1 : ℕ) : ℚ) ^ n * ∑ j : Fin n, a j := by nlinarith
+    refine h1.trans (mul_le_mul_of_nonneg_left ?_ hQn)
+    rw [hsuma]
+    exact div_le_div_of_nonneg_right hsum_le hxD.le
+  -- the right-hand side of (L3) is `q^n s^n / ((s − 1) s^D)`
+  have hrhs : ((s + 1 : ℕ) : ℚ) ^ t * ((1 + 1 / x) ^ r * (x / (x - 1)) - 1)
+      = ((s + 1 : ℕ) : ℚ) ^ n * (x ^ n / (x - 1) / x ^ D) - ((s + 1 : ℕ) : ℚ) ^ t := by
+    have hDr : D + 1 = n + r := by omega
+    have hpow : x ^ n * x ^ r = x * x ^ D := by
+      rw [← pow_add, ← pow_succ', hDr]
+    have h1x : 1 + 1 / x = (x + 1) / x := by field_simp
+    have hcast : ((s + 1 : ℕ) : ℚ) = x + 1 := by rw [hx]; push_cast; ring
+    rw [h1x, div_pow, hcast, hn, pow_add, ← hn]
+    have : x - 1 ≠ 0 := hx1.ne'
+    have : x ^ r ≠ 0 := (pow_pos hx0 r).ne'
+    have hfrac : x ^ n / ((x - 1) * x ^ D) = x / (x ^ r * (x - 1)) := by
+      rw [div_eq_div_iff (by positivity) (by positivity)]
+      linear_combination (x - 1) * hpow
+    rw [div_div, hfrac]
+    field_simp
+  rw [hrhs]
+  linarith
+
+open Projectivization in
+open scoped LinearAlgebra.Projectivization in
+/-- **(L3)** proved: the array of (L2) satisfies the explicit bound. -/
+theorem upperBoundExplicit : UpperBoundExplicit.{u} := by
+  intro K _ _ s q t r hs hq hr
+  obtain ⟨N, A, hA, hN⟩ := upperBound.{u} K s q t r hs hq hr
+  refine ⟨N, A, hA, ?_⟩
+  have hs2 : 2 ≤ s := hs ▸ Fintype.one_lt_card
+  subst hq
+  exact explicit_of_rank s t r N hs2 hr hN
 
 end Can464.R3Order
