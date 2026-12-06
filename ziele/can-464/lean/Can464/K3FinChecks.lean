@@ -60,6 +60,49 @@ example : LargeBound := largeBound
 example : Budgets := budgets
 example : K3FinBound := k3FinBound
 
+/-! ### Positive control: a known case
+
+For `d = 0` (an orthogonal array of index 1, `N = q³`) all budgets vanish, `L = A_q > 0`, and
+`K3FinBound` with `ε = 1/4`, `b = 1`, `Y = 0` gives `0 < 9 (1/4)³ A_q² ≤ 0`. So the statement
+reproduces the known non-existence of `OA(q³; 3, q + 2, q)` for odd `q ≥ 3` (Bush 1952). This
+checks that the hypotheses of `K3FinBound` are not contradictory in a way that would make the
+statement useless, and that the conclusion has content at `d = 0`. -/
+
+theorem no_index_one_array (q : ℕ) (hq : 3 ≤ q) (hodd : Odd q)
+    (A : Fin (q ^ 3) → Fin (q + 2) → Fin q) : ¬ IsCoveringArray (q ^ 3) 3 (q + 2) q A := by
+  intro hA
+  have hd : excessD q (q ^ 3) = 0 := by
+    unfold excessD
+    push_cast
+    ring
+  have hB : budgetB q (q ^ 3) 1 = 0 := by
+    unfold budgetB
+    rw [hd]
+    ring
+  have hR : budgetR q (q ^ 3) = 0 := by
+    unfold budgetR
+    rw [hd]
+    ring
+  have hS : budgetS q (q ^ 3) = 0 := by
+    unfold budgetS
+    rw [hd]
+    ring
+  have hq' : (3 : ℚ) ≤ q := by exact_mod_cast hq
+  have hA_pos : 0 < aQ q := by
+    unfold aQ
+    apply div_pos
+    · nlinarith
+    · linarith
+  have hL : marginL q (q ^ 3) (1 / 4) 0 = aQ q := by
+    unfold marginL
+    rw [hS]
+    ring
+  have h := k3FinBound q (q ^ 3) hq hodd A hA (1 / 4) 1 0 (by norm_num) (by norm_num) one_pos
+    le_rfl (by rw [hB, hR]; norm_num) (by rw [hL]; exact hA_pos)
+  rw [hL, hd] at h
+  have : 0 < 9 * (1 - 3 * (1 / 4 : ℚ)) ^ 3 * aQ q ^ 2 := by positivity
+  linarith
+
 /-! ### Axioms -/
 
 #print axioms weightedTriangle
@@ -69,5 +112,6 @@ example : K3FinBound := k3FinBound
 #print axioms largeBound
 #print axioms budgets
 #print axioms k3FinBound
+#print axioms no_index_one_array
 
 end Can464.K3Fin.Checks
