@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-RL-RG); davor 06.12.2026 (LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K3-A); davor 06.12.2026 (LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -44,6 +44,12 @@ Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-RL-RG); davor 06.12.2026 (L
   kein Statuswechsel): `lean/Can464/RankLabelChallenge.lean` mit (RL1) Überdeckung und (RL2) Größe des Rang-Arrays mit
   Labels, (RG) Klassengrenze `|A_T| ≥ q^t + (q − 1) q^(t−2)`; Beweise in `RankLabelChain.lean` ohne `sorry`, Axiome nur
   Standard, Lauf 26 grün (runs/47670114320). Kein Prüfer. Bericht `versuche/lean-rl-rg.md`.
+- **Auftrag LEAN-K3-A** (06.12.2026, Auftrag aus covering-arrays-theory, von Justus übergeben; außerhalb der
+  Runden, kein Statuswechsel; Runde 1 von höchstens 3): `lean/Can464/K3CouplingChallenge.lean` mit abstraktem
+  Paritätslemma, (2.4) und Kopplungsungleichung (4.1) `4q·H(r) + 2q·S(r) ≥ (q − 1)(q² − 1)`; Beweise in
+  `K3CouplingParity.lean`, `K3CouplingChain.lean` ohne `sorry`, Axiome nur Standard, Lauf 27 grün
+  (runs/47674961371). Negativkontrollen `q = 2` in Lean. Zeilengrenze Protokoll §10 laut Palomar je Datei. Kein
+  Prüfer. Bericht `versuche/lean-k3-stufe-a.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
