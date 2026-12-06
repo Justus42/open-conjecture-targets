@@ -158,6 +158,7 @@ theorem sum_pairDeg_ge (B : ι → Finset P)
   rw [sum_add_distrib, sum_const, nsmul_eq_mul] at this
   linarith
 
+omit [Fintype P] in
 /-- **`o ≤ 4T + D`** (§3.4 with `E ≥ 0`), `o` the number of blocks meeting `X` in an odd number
 of points. -/
 theorem odd_le (q : ℕ) (B : ι → Finset P) (hcov : ∀ p p' : P, p ≠ p' → ∃ b, p ∈ B b ∧ p' ∈ B b)
