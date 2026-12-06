@@ -45,6 +45,42 @@ jobs:
       - name: Build
         run: lake build 2>&1 | tee build.txt
 
+      - name: Axiom gate (every axiom list in build.txt)
+        run: |
+          # Every "#print axioms" result in the build log (the *Checks.lean files) may name only
+          # propext, Classical.choice, Quot.sound; anything else (sorryAx, an own axiom, ...) fails
+          # the run. "does not depend on any axioms" is allowed. Zero checked lines also fail.
+          # Lean may wrap a long axiom list over several lines: join all lines first.
+          tr '\n' ' ' < build.txt > build1.txt
+          grep -o "[^ ]*\.lean:[0-9]*:[0-9]*: [^ ]* \(depends on axioms: \[[^]]*\]\|does not depend on any axioms\)" build1.txt \
+            > axiomlines.txt || true
+          total=$( (grep -o "depends on axioms\|does not depend on any axioms" build1.txt || true) | wc -l)
+          n=$(wc -l < axiomlines.txt)
+          fail=0
+          while IFS= read -r line; do
+            case "$line" in *"does not depend on any axioms") echo "ok   $line"; continue ;; esac
+            bad=$(printf '%s\n' "$line" | sed -e 's/.*\[\(.*\)\]/\1/' | tr ',' '\n' | tr -d ' ' \
+              | grep -v -x -e propext -e Classical.choice -e Quot.sound || true)
+            if [ -n "$bad" ]; then
+              echo "FAIL $line   <- not allowed: $(echo $bad)"; fail=1
+            else
+              echo "ok   $line"
+            fi
+          done < axiomlines.txt
+          if [ "$total" -ne "$n" ]; then
+            echo "FAIL: $total axiom messages in build.txt, but only $n could be read"; fail=1
+          fi
+          if [ "$n" -eq 0 ]; then echo "FAIL: no axiom line in build.txt"; fail=1; fi
+          if [ "$fail" -ne 0 ]; then echo "axiom gate: FAIL ($n lines checked)"; exit 1; fi
+          echo "axiom gate: OK, $n lines checked, axioms only propext, Classical.choice, Quot.sound"
+
+      - name: Upload the full build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-txt
+          path: ziele/can-464/lean/build.txt
+
       - name: Fail on sorry outside the statement file
         run: |
           # Challenge.lean holds only the statements and keeps its sorry on purpose; the proofs are in

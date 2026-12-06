@@ -1,0 +1,34 @@
+Lauf 34 (Negativkontrolle), runs/47695273575, Zweig claude/lean-axiom-gate-negkontrolle-iq124a @ 74a6352 (geloescht).
+Auszug aus dem Job-Log, Zeitstempel belassen.
+
+Schritt Build (Ausschnitt):
+2026-12-06T20:05:48.6521904Z ⚠ [9046/9081] Built Can464.GateNegativeChecks (239ms)
+2026-12-06T20:05:48.6523090Z warning: Can464/GateNegativeChecks.lean:16:8: declaration uses `sorry`
+2026-12-06T20:05:48.6524081Z info: Can464/GateNegativeChecks.lean:18:0: 'Can464.GateNegative.usesOwnAxiom' depends on axioms: [bogus]
+2026-12-06T20:05:48.6525412Z info: Can464/GateNegativeChecks.lean:19:0: 'Can464.GateNegative.usesSorry' depends on axioms: [sorryAx]
+2026-12-06T20:07:28.7681352Z FAIL Can464/GateNegativeChecks.lean:18:0: 'Can464.GateNegative.usesOwnAxiom' depends on axioms: [bogus]   <- not allowed: bogus
+2026-12-06T20:07:28.7724053Z FAIL Can464/GateNegativeChecks.lean:19:0: 'Can464.GateNegative.usesSorry' depends on axioms: [sorryAx]   <- not allowed: sorryAx
+
+Schritt Axiom gate (Ende):
+2026-12-06T20:07:28.7681352Z FAIL Can464/GateNegativeChecks.lean:18:0: 'Can464.GateNegative.usesOwnAxiom' depends on axioms: [bogus]   <- not allowed: bogus
+2026-12-06T20:07:28.7724053Z FAIL Can464/GateNegativeChecks.lean:19:0: 'Can464.GateNegative.usesSorry' depends on axioms: [sorryAx]   <- not allowed: sorryAx
+2026-12-06T20:07:28.9160542Z axiom gate: FAIL (50 lines checked)
+2026-12-06T20:07:28.9186104Z ##[error]Process completed with exit code 1.
+
+Schritte:
+  Set up job: success
+  Fresh checkout: success
+  Install elan (toolchain from lean-toolchain): success
+  Show versions: success
+  Forbid native_decide: success
+  Get Mathlib cache: success
+  Build: success
+  Axiom gate (every axiom list in build.txt): failure
+  Upload the full build log: success
+  Fail on sorry outside the statement file: skipped
+  Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms: skipped
+  Print statements and definitions (as elaborated by Lean): skipped
+  Print axioms of the controls (information only): skipped
+  B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements: skipped
+  Post Fresh checkout: success
+  Complete job: success

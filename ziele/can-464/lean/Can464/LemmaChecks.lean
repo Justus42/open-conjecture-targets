@@ -5,7 +5,8 @@ Positive controls: small cases computed by the kernel (`decide +kernel`, no nati
 agree with the formulas of Glied 1, 4 and 5. Negative controls: the same small cases with a
 wrong value are refuted by the kernel.
 
-Since round 13 the axioms are printed by the build workflow, not by this file.
+Since the axiom gate (06.12.2026) the `#print axioms` lines below appear in the build log, and the
+build workflow fails on any axiom other than `propext`, `Classical.choice`, `Quot.sound`.
 -/
 module
 
@@ -41,5 +42,14 @@ theorem agree_dist_one : (agreeSets 1 (![0, 0, 0] : Fin 3 → Fin 3) ![0, 0, 1])
 /-- Negative control for Glied 5: they do not agree on 3 single columns. -/
 theorem agree_dist_one_ne : (agreeSets 1 (![0, 0, 0] : Fin 3 → Fin 3) ![0, 0, 1]).card ≠ 3 := by
   decide +kernel
+
+/-! ### Axioms -/
+
+#print axioms ball1_two_three
+#print axioms ball1_two_three_ne
+#print axioms inter_dist_two
+#print axioms inter_dist_one
+#print axioms agree_dist_one
+#print axioms agree_dist_one_ne
 
 end Can464.LemmaChecks

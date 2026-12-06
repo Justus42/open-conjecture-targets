@@ -4,6 +4,8 @@ Sanity checks for the definition `Can464.IsCoveringArray` (round 4, item e).
 Positive control: a known `CA(5; 2, 4, 2)` satisfies the definition.
 Negative control: the same array with one row removed does not.
 Both are decided by the kernel (`decide +kernel`); no native code evaluation is used.
+Since the axiom gate (06.12.2026) the `#print axioms` lines below appear in the build log, and the
+build workflow fails on any axiom other than `propext`, `Classical.choice`, `Quot.sound`.
 -/
 module
 
@@ -35,5 +37,10 @@ theorem ca5_isCoveringArray : IsCoveringArray 5 2 4 2 ca5 := by
 (no row shows `0, 0` in columns `0` and `1`). -/
 theorem ca5Minus_not_isCoveringArray : ¬ IsCoveringArray 4 2 4 2 ca5Minus := by
   decide +kernel
+
+/-! ### Axioms -/
+
+#print axioms ca5_isCoveringArray
+#print axioms ca5Minus_not_isCoveringArray
 
 end Can464.DefinitionChecks

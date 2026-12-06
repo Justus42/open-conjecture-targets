@@ -6,7 +6,9 @@ and Glied 13 of B2, and small cases of the scaffold definitions, computed by the
 (`decide +kernel`, no native code evaluation). Negative controls: the same cases with a wrong
 value are refuted by the kernel.
 
-Since round 13 the statements and axioms are printed by the build workflow, not by this file.
+Since round 13 the statements are printed by the build workflow, not by this file.
+Since the axiom gate (06.12.2026) the `#print axioms` lines below appear in the build log, and the
+build workflow fails on any axiom other than `propext`, `Classical.choice`, `Quot.sound`.
 -/
 module
 
@@ -59,5 +61,23 @@ def ca5 : Fin 5 → Fin 4 → Fin 2 :=
 theorem cutRows_ca5 : (cutRows ca5 0 0).card = 2 := by decide +kernel
 /-- Negative control. -/
 theorem cutRows_ca5_ne : (cutRows ca5 0 0).card ≠ 3 := by decide +kernel
+
+/-! ### Axioms -/
+
+#print axioms d_4_4
+#print axioms lhs_4_4_21
+#print axioms lhs_4_4_22
+#print axioms lhs_4_4_22_ne
+#print axioms d_5_5
+#print axioms lhs_5_5_169
+#print axioms lhs_5_5_170
+#print axioms lhs_5_5_170_ne
+#print axioms pfun_4_5
+#print axioms gfun_5_4_5
+#print axioms gfun_5_4_5_ne
+#print axioms holes_row000
+#print axioms holes_row000_ne
+#print axioms cutRows_ca5
+#print axioms cutRows_ca5_ne
 
 end Can464.B2Checks
