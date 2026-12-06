@@ -1,0 +1,43 @@
+Excerpt of GitHub Actions run 27 (can-464 Lean build), commit 374303b, branch claude/keen-fermat-9xgk23
+https://github.com/Justus42/open-conjecture-targets/actions/runs/47674961371
+Job log fetched via the GitHub API on 06.12.2026; lines selected with grep (versions, K3Coupling build lines, sorry check, step results).
+
+2026-12-06T16:45:45.1467895Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-06T16:45:45.2036258Z Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+2026-12-06T16:47:15.7547192Z ✔ [9049/9069] Built Can464.K3CouplingChallenge (4.6s)
+2026-12-06T16:47:24.6786450Z warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T16:47:24.6806423Z warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T16:47:24.6836302Z warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T16:47:24.6846453Z warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T16:47:28.1907155Z ✔ [9055/9069] Built Can464.K3CouplingParity (7.5s)
+2026-12-06T16:47:37.3124576Z ✔ [9061/9069] Built Can464.K3CouplingChain (8.5s)
+2026-12-06T16:47:42.9277100Z ℹ [9062/9069] Built Can464.K3CouplingChecks (5.6s)
+2026-12-06T16:47:42.9336989Z info: Can464/K3CouplingChecks.lean:106:0: 'Can464.K3Coupling.parityLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T16:47:42.9366961Z info: Can464/K3CouplingChecks.lean:107:0: 'Can464.K3Coupling.rowTripleIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T16:47:42.9396997Z info: Can464/K3CouplingChecks.lean:108:0: 'Can464.K3Coupling.couplingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T16:47:42.9456818Z info: Can464/K3CouplingChecks.lean:109:0: 'Can464.K3Coupling.Checks.parity_fails_for_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T16:47:42.9458638Z info: Can464/K3CouplingChecks.lean:110:0: 'Can464.K3Coupling.Checks.coupling_fails_for_q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T16:48:07.0718838Z Build completed successfully (9069 jobs).
+2026-12-06T16:48:07.1094858Z 21:warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T16:48:07.1095798Z 22:warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T16:48:07.1096769Z 23:warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T16:48:07.1097893Z 24:warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T16:48:07.1126317Z sorry in Challenge.lean: 4
+2026-12-06T16:48:11.3120284Z OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound
+2026-12-06T16:48:22.9005223Z OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
+
+Step results:
+  Set up job: success
+  Fresh checkout: success
+  Install elan (toolchain from lean-toolchain): success
+  Show versions: success
+  Forbid native_decide: success
+  Get Mathlib cache: success
+  Build: success
+  Fail on sorry outside the statement file: success
+  Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms: success
+  Print statements and definitions (as elaborated by Lean): success
+  Print axioms of the controls (information only): success
+  B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements: success
+  Post Fresh checkout: success
+  Complete job: success
