@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Auftrag LEAN-AXIOM-GATE); davor 06.12.2026 (LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 06.12.2026 (Auftrag LEAN-K4-REST); davor 06.12.2026 (LEAN-AXIOM-GATE, LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -74,6 +74,13 @@ Zuletzt geändert: 06.12.2026 (Auftrag LEAN-AXIOM-GATE); davor 06.12.2026 (LEAN-
   `sorryAx` (runs/47695273575). Ab jetzt je Lean-Auftrag volles `build.txt` als `versuche/<auftrag>-lauf<N>-build.txt.gz`
   mit SHA-256. Artefakt-Download hier gesperrt (Blob-Host), `build.txt` von Lauf 33 aus dem Job-Log rekonstruiert.
   Wegwerf-Zweig auf GitHub nicht löschbar (Justus). Kein Prüfer. Bericht `versuche/lean-axiom-gate.md`.
+- **Auftrag LEAN-K4-REST** (06.12.2026, Auftrag aus covering-arrays-theory, von Justus übergeben; außerhalb der Runden,
+  kein Statuswechsel): `lean/Can464/K4RestChallenge.lean` mit K4-fin `q³ < 9(N − q³)²` ab ungeradem `q ≥ 81`, Korollar
+  `q^(2t−3) < 9(N − q^t)²` für `t ≥ 3`, `k ≥ q + t − 1`, und Grenzwertform wurzelfrei (`∃ q₀`); Beweise in
+  `K4RestChain.lean` (K4-Kette über Konstanten parametrisiert), `K4RestCorollary.lean` (Fasern), `K4RestLimit.lean`,
+  ohne `sorry`, Axiome nur Standard, Lauf 35 grün, Gate 60 Zeilen (runs/47714264538); `build.txt` aus Job-Log
+  rekonstruiert (`versuche/lean-k4-rest-lauf35-build.txt.gz`). ℝ-Fassung nicht gebaut. Kein Prüfer. Bericht
+  `versuche/lean-k4-rest-bericht.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
