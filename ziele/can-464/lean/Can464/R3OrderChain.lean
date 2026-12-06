@@ -21,12 +21,15 @@ module
 public import Mathlib
 public import Can464.R3OrderChallenge
 public import Can464.Solution
+public import Can464.RangBruecke
 
 @[expose] public section
 
 namespace Can464.R3Order
 
 open Finset
+
+universe u
 
 /-- The covering-array predicate of the statement file is the one of `Challenge.lean`. -/
 theorem isCoveringArray_iff (N t k q : ℕ) (A : Fin N → Fin k → Fin q) :
@@ -195,5 +198,32 @@ theorem lowerBound : LowerBound := by
   have hcov : Cov t (t + 2) q (fun i c => A i (Fin.castLE (by omega) c)) :=
     cov_comp (by omega) _ (Fin.castLE_injective _) (cov_of_isCoveringArray hA)
   simpa using lower_all q hq t ht (Fin N) _ hcov
+
+/-! ### (L2) upper bound: transfer of `RangBruecke.exists_coveringArray` -/
+
+open Projectivization in
+open scoped LinearAlgebra.Projectivization in
+/-- **(L2)** proved. The rank-loss covering array of `RangBruecke.exists_coveringArray` (a finite
+set of words over the projective line `ℙ K (K²)`) is written as an array `Fin N → Fin (t + r) → Fin q`
+in the sense of `Challenge.lean`: the rows are enumerated by `Finset.equivFin`, the `q = s + 1`
+points of the line (`RangBruecke.card_lines`) by a bijection `ℙ K (K²) ≃ Fin q`. `N` is the number
+of words of the set; the inequality is the one of `exists_coveringArray` after `s = |K|`,
+`q = s + 1`. -/
+theorem upperBound : UpperBound.{u} := by
+  intro K _ _ s q t r hs hq hr
+  classical
+  obtain ⟨A, hA, hcard⟩ := Can464.RangBruecke.exists_coveringArray (K := K) t r hr
+  let _ : Fintype (ℙ K (Fin 2 → K)) := Fintype.ofFinite _
+  have hQ : Fintype.card (ℙ K (Fin 2 → K)) = q := by
+    rw [← Nat.card_eq_fintype_card, Can464.RangBruecke.card_lines, hs, hq]
+  let e : ℙ K (Fin 2 → K) ≃ Fin q := Fintype.equivFinOfCardEq hQ
+  let g : Fin A.card ≃ A := A.equivFin.symm
+  refine ⟨A.card, fun j c => e ((g j).1 c), ?_, ?_⟩
+  · intro T hT u
+    obtain ⟨a, ha, hau⟩ := hA T hT (fun c => e.symm (u c))
+    refine ⟨g.symm ⟨a, ha⟩, fun c => ?_⟩
+    simp [hau c]
+  · subst hs hq
+    exact hcard
 
 end Can464.R3Order
