@@ -1,0 +1,30 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [9047/9062] Built Can464.R3OrderChallenge (5.6s)
+✔ [9048/9062] Built Can464.Lemmas (9.7s)
+⚠ [9049/9062] Built Can464.B3Count (10s)
+✔ [9050/9062] Built Can464.RangAllgemein (11s)
+✔ [9051/9062] Built Can464.B3Challenge (7.9s)
+⚠ [9052/9062] Built Can464.Challenge (5.2s)
+warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+✔ [9053/9062] Built Can464.LemmaChecks (4.7s)
+✔ [9054/9062] Built Can464.RangBruecke (5.4s)
+✔ [9055/9062] Built Can464.DefinitionChecks (3.0s)
+✔ [9056/9062] Built Can464.B2Chain (15s)
+✔ [9057/9062] Built Can464.B2Checks (5.5s)
+✔ [9058/9062] Built Can464.Solution (6.1s)
+✔ [9059/9062] Built Can464.R3OrderChain (13s)
+ℹ [9060/9062] Built Can464.R3OrderChecks (3.5s)
+info: Can464/R3OrderChecks.lean:25:0: 'Can464.R3Order.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Can464/R3OrderChecks.lean:26:0: 'Can464.R3Order.upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Can464/R3OrderChecks.lean:27:0: 'Can464.R3Order.upperBoundExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9061/9062] Built Can464.B3Chain (24s)
+19:warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+20:warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+21:warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+22:warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+sorry in Challenge.lean: 4
+OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound
+OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
