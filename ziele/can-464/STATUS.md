@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-R3-ORDNUNG); davor 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-RL-RG); davor 06.12.2026 (LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -40,6 +40,10 @@ Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-R3-ORDNUNG); davor 01.12.20
   Runden, kein Statuswechsel): `lean/Can464/R3OrderChallenge.lean` mit (L1) Untergrenze, (L2) Obergrenze, (L3) explizite
   Obergrenze für `k = t + r`; Beweise in `R3OrderChain.lean` ohne `sorry`, Axiome nur Standard, Lauf 25 grün
   (runs/47662487279). Kein Prüfer. Bericht `versuche/lean-r3-ordnung.md`.
+- **Auftrag LEAN-RL-RG** (06.12.2026, Auftrag aus covering-arrays-theory, von Justus übergeben; außerhalb der Runden,
+  kein Statuswechsel): `lean/Can464/RankLabelChallenge.lean` mit (RL1) Überdeckung und (RL2) Größe des Rang-Arrays mit
+  Labels, (RG) Klassengrenze `|A_T| ≥ q^t + (q − 1) q^(t−2)`; Beweise in `RankLabelChain.lean` ohne `sorry`, Axiome nur
+  Standard, Lauf 26 grün (runs/47670114320). Kein Prüfer. Bericht `versuche/lean-rl-rg.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`

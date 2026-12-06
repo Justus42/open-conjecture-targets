@@ -1,0 +1,19 @@
+Excerpt of Actions run 26 (https://github.com/Justus42/open-conjecture-targets/actions/runs/47670114320), commit 8a660cf, all steps green.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [9047/9065] Built Can464.RankLabelChallenge (4.6s)
+warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+✔ [9057/9065] Built Can464.RankLabelChain (5.6s)
+ℹ [9058/9065] Built Can464.RankLabelChecks (4.5s)
+info: Can464/RankLabelChecks.lean:31:0: 'Can464.RankLabel.labelCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Can464/RankLabelChecks.lean:32:0: 'Can464.RankLabel.labelSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Can464/RankLabelChecks.lean:33:0: 'Can464.RankLabel.classBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+20:warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+21:warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+22:warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+23:warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+sorry in Challenge.lean: 4
+OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound
+OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
