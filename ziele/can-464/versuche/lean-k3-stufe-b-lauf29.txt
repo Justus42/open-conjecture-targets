@@ -1,0 +1,50 @@
+Excerpt of GitHub Actions run 29 (can-464 Lean build), commit 3d4d3e4, branch claude/keen-fermat-9xgk23
+https://github.com/Justus42/open-conjecture-targets/actions/runs/47689507529
+Job log fetched via the GitHub API on 06.12.2026; lines selected with grep (versions, K3Fin build lines, sorry check, step results).
+
+2026-12-06T19:08:13.0646338Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-06T19:08:13.1109133Z Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+2026-12-06T19:09:35.1176953Z ✔ [9049/9073] Built Can464.K3FinChallenge (4.5s)
+2026-12-06T19:09:42.6406459Z warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T19:09:42.6436140Z warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T19:09:42.6466028Z warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T19:09:42.6495901Z warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T19:09:47.2477125Z ✔ [9058/9073] Built Can464.K3FinTriangle (5.9s)
+2026-12-06T19:10:18.0222377Z ✔ [9068/9073] Built Can464.K3FinChain (22s)
+2026-12-06T19:10:23.9313451Z ℹ [9070/9073] Built Can464.K3FinChecks (5.9s)
+2026-12-06T19:10:23.9314472Z info: Can464/K3FinChecks.lean:108:0: 'Can464.K3Fin.weightedTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9316058Z info: Can464/K3FinChecks.lean:109:0: 'Can464.K3Fin.triangleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9317199Z info: Can464/K3FinChecks.lean:110:0: 'Can464.K3Fin.splitIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9318474Z info: Can464/K3FinChecks.lean:111:0: 'Can464.K3Fin.smallBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9319590Z info: Can464/K3FinChecks.lean:112:0: 'Can464.K3Fin.largeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9320683Z info: Can464/K3FinChecks.lean:113:0: 'Can464.K3Fin.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9321794Z info: Can464/K3FinChecks.lean:114:0: 'Can464.K3Fin.k3FinBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:23.9322956Z info: Can464/K3FinChecks.lean:115:0: 'Can464.K3Fin.Checks.no_index_one_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:10:27.9398824Z Build completed successfully (9073 jobs).
+2026-12-06T19:10:27.9664050Z # "declaration uses `sorry`"; only the prefix is matched.
+2026-12-06T19:10:27.9667037Z echo "sorry in Challenge.lean: $(grep -c 'Can464/Challenge.lean:.*declaration uses' build.txt || true)"
+2026-12-06T19:10:27.9732535Z 22:warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T19:10:27.9733230Z 23:warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T19:10:27.9733746Z 24:warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T19:10:27.9734407Z 25:warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T19:10:27.9759541Z sorry in Challenge.lean: 4
+2026-12-06T19:10:27.9800811Z echo "OK: $want statements bound by rfl, axioms only propext, Classical.choice, Quot.sound"
+2026-12-06T19:10:31.7606597Z OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound
+2026-12-06T19:10:38.7482429Z echo "OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound"
+2026-12-06T19:10:42.2418747Z OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
+
+Step results:
+  Set up job: success
+  Fresh checkout: success
+  Install elan (toolchain from lean-toolchain): success
+  Show versions: success
+  Forbid native_decide: success
+  Get Mathlib cache: success
+  Build: success
+  Fail on sorry outside the statement file: success
+  Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms: success
+  Print statements and definitions (as elaborated by Lean): success
+  Print axioms of the controls (information only): success
+  B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements: success
+  Post Fresh checkout: success
+  Complete job: success
