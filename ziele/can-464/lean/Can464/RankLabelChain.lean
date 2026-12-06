@@ -92,4 +92,26 @@ theorem labelCover : LabelCover.{u} := by
   intro K _ _ s q t r rep _ _ hr hrep hsurj T N A hA
   exact isCoveringArray_of_range rep hrep hsurj t r hr T N A hA
 
+/-- A listing of a set of words by `Fin (Nat.card _)` without repetitions: the labelled rank array
+has listings, so (RL1) is not vacuous. -/
+theorem exists_listing {α : Type*} [Finite α] (P : α → Prop) :
+    ∃ A : Fin (Nat.card {a // P a}) → α, Function.Injective A ∧ Set.range A = {a | P a} := by
+  let e : {a // P a} ≃ Fin (Nat.card {a // P a}) := Finite.equivFin _
+  refine ⟨fun j => (e.symm j).1, fun j j' h => e.symm.injective (Subtype.ext h), ?_⟩
+  ext a
+  refine ⟨?_, fun ha => ⟨e ⟨a, ha⟩, by simp⟩⟩
+  rintro ⟨j, rfl⟩
+  exact (e.symm j).2
+
+/-- **(RL2)** proved. `RangAllgemein.ra2_general` with the label type `Q = Fin q` gives a family
+`T` whose labelled rank array satisfies the size bound; a listing of it without repetitions
+(`exists_listing`, `N = |A_T|`) is a covering array by (RL1). -/
+theorem labelSize : LabelSize.{u} := by
+  intro K _ _ s q t r rep hs _ hr hrep hsurj
+  obtain ⟨T, hT⟩ := ra2_general (K := K) (t + r) (t + 2 * r - 1) (by omega) rep hrep
+  obtain ⟨A, -, hA⟩ := exists_listing (α := Fin (t + r) → Fin q)
+    (fun a => ¬ LinearIndependent K (fun i => T i (rep (a i))))
+  refine ⟨_, A, isCoveringArray_of_range rep hrep hsurj t r hr T _ A hA, ?_⟩
+  simpa [hs] using hT
+
 end Can464.RankLabel
