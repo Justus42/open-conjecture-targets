@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K4); davor 06.12.2026 (LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 06.12.2026 (Auftrag LEAN-AXIOM-GATE); davor 06.12.2026 (LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -66,6 +66,14 @@ Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K4); davor 06.12.2026 (LEAN
   je Zeile und K4-fin `q³ < 9(N − q³)²` für ungerades `q ≥ 101`; Beweise in `K4Row.lean`, `K4Chain.lean` nach
   R1_EXPONENT_32 §5.1–§5.3 (wurzelfrei, `b = 2q/3`), ohne `sorry`, Axiome nur Standard, Lauf 32 grün
   (runs/47694030363). Grenzwertform (§5.4) nicht gebaut (optional). Kein Prüfer. Bericht `versuche/lean-k4.md`.
+- **Auftrag LEAN-AXIOM-GATE** (06.12.2026, Auftrag aus covering-arrays-theory, Workflow-Änderung von Justus freigegeben;
+  kein Beweis geändert, kein Statuswechsel): Workflow-Schritt direkt nach „Build“ lässt den Lauf scheitern, wenn eine
+  `#print axioms`-Liste in `build.txt` etwas anderes als `propext`, `Classical.choice`, `Quot.sound` nennt oder 0 Zeilen
+  gelesen werden; `build.txt` wird als Artefakt hochgeladen. `B2Checks`, `DefinitionChecks`, `LemmaChecks` drucken ihre
+  Axiome jetzt selbst. Lauf 33 grün, 48 Zeilen (runs/47695255250); Negativkontrolle Lauf 34 rot bei eigenem Axiom und
+  `sorryAx` (runs/47695273575). Ab jetzt je Lean-Auftrag volles `build.txt` als `versuche/<auftrag>-lauf<N>-build.txt.gz`
+  mit SHA-256. Artefakt-Download hier gesperrt (Blob-Host), `build.txt` von Lauf 33 aus dem Job-Log rekonstruiert.
+  Wegwerf-Zweig auf GitHub nicht löschbar (Justus). Kein Prüfer. Bericht `versuche/lean-axiom-gate.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
