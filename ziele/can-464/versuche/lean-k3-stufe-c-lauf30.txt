@@ -1,0 +1,43 @@
+Excerpt of GitHub Actions run 30 (can-464 Lean build), commit 0ec4172, branch claude/keen-fermat-9xgk23
+https://github.com/Justus42/open-conjecture-targets/actions/runs/47691251245
+Job log fetched via the GitHub API on 06.12.2026; lines selected with grep (versions, K3Limit build lines, sorry check, step results).
+
+2026-12-06T19:24:47.3777011Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-06T19:24:47.4239975Z Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+2026-12-06T19:26:30.7532196Z warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T19:26:30.7612950Z warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T19:26:30.7631751Z warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T19:26:30.7632400Z warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T19:26:32.2542493Z ✔ [9056/9076] Built Can464.K3LimitChallenge (4.4s)
+2026-12-06T19:27:35.3112321Z ✔ [9074/9076] Built Can464.K3LimitChain (27s)
+2026-12-06T19:27:38.4145016Z ℹ [9075/9076] Built Can464.K3LimitChecks (2.9s)
+2026-12-06T19:27:38.4145560Z info: Can464/K3LimitChecks.lean:61:0: 'Can464.K3Limit.k3Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:27:38.4146240Z info: Can464/K3LimitChecks.lean:62:0: 'Can464.K3Limit.Checks.no_index_one_array_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T19:27:38.4220885Z Build completed successfully (9076 jobs).
+2026-12-06T19:27:38.4618840Z # "declaration uses `sorry`"; only the prefix is matched.
+2026-12-06T19:27:38.4620435Z echo "sorry in Challenge.lean: $(grep -c 'Can464/Challenge.lean:.*declaration uses' build.txt || true)"
+2026-12-06T19:27:38.4718021Z 22:warning: Can464/Challenge.lean:72:8: declaration uses `sorry`
+2026-12-06T19:27:38.4718610Z 23:warning: Can464/Challenge.lean:79:8: declaration uses `sorry`
+2026-12-06T19:27:38.4719134Z 24:warning: Can464/Challenge.lean:84:8: declaration uses `sorry`
+2026-12-06T19:27:38.4719610Z 25:warning: Can464/Challenge.lean:89:8: declaration uses `sorry`
+2026-12-06T19:27:38.4750382Z sorry in Challenge.lean: 4
+2026-12-06T19:27:38.4804368Z echo "OK: $want statements bound by rfl, axioms only propext, Classical.choice, Quot.sound"
+2026-12-06T19:27:43.8924372Z OK: 6 statements bound by rfl, axioms only propext, Classical.choice, Quot.sound
+2026-12-06T19:27:53.8544314Z echo "OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound"
+2026-12-06T19:27:58.7238188Z OK: 5 B3 statements bound, axioms only propext, Classical.choice, Quot.sound
+
+Step results:
+  Set up job: success
+  Fresh checkout: success
+  Install elan (toolchain from lean-toolchain): success
+  Show versions: success
+  Forbid native_decide: success
+  Get Mathlib cache: success
+  Build: success
+  Fail on sorry outside the statement file: success
+  Bind every statement of Challenge.lean to Solution.lean (rfl) and check axioms: success
+  Print statements and definitions (as elaborated by Lean): success
+  Print axioms of the controls (information only): success
+  B3 (round 16) - bind the propositions of B3Challenge.lean, check axioms, print statements: success
+  Post Fresh checkout: success
+  Complete job: success

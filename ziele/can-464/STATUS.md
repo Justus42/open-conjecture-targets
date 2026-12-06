@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K3-B); davor 06.12.2026 (LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K3-C); davor 06.12.2026 (LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -56,6 +56,11 @@ Zuletzt geändert: 06.12.2026 (Lauf zum Auftrag LEAN-K3-B); davor 06.12.2026 (LE
   `K3FinTriangle.lean`, `K3FinChain.lean` ohne `sorry`, Axiome nur Standard, Lauf 29 grün (runs/47689507529).
   Positivkontrolle in Lean: kein `OA(q³; 3, q+2, q)` für ungerades `q ≥ 3` folgt aus K3-fin. Herleitung von
   Fassung (b) aus der Prosa ungeprüft. Kein Prüfer. Bericht `versuche/lean-k3-stufe-b.md`.
+- **Auftrag LEAN-K3-C** (06.12.2026, Auftrag aus covering-arrays-theory, von Justus übergeben; außerhalb der
+  Runden, kein Statuswechsel; Runde 1 von höchstens 2): `lean/Can464/K3LimitChallenge.lean` mit K3 in Fassung (c)
+  `∀ c < 9/4, ∃ q₀, ∀ q ≥ q₀ ungerade, ∀ CA(N; 3, q+2, q): c·q⁷ ≤ (N − q³)⁵`; Beweis in `K3LimitChain.lean` aus
+  `K3FinBound` nach K3_POLYNOM §3, ohne `sorry`, Axiome nur Standard, Lauf 30 grün (runs/47691251245). `liminf`-Form
+  nicht gebaut (optional). Kein Prüfer. Bericht `versuche/lean-k3-stufe-c.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
