@@ -33,7 +33,12 @@ open Finset Can464.K3Fin
 
 /-- **(M7)** (statement `RowLargeBound`). -/
 theorem rowLargeBound : RowLargeBound := by
-  intro q N hq A hA b hb r
+  intro q N A hA b hb r
+  have hq : 1 ≤ q := by
+    rcases Nat.eq_zero_or_pos q with h0 | h0
+    · subst h0
+      exact (A r 0).elim0
+    · exact h0
   exact rowLargeBound_row hq hA b hb r
 
 /-! ### `d > 0` -/

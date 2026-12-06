@@ -83,10 +83,10 @@ def hLarge (A : Fin N → Fin k → Fin q) (b : ℚ) (r : Fin N) : ℚ :=
 
 end Rows
 
-/-- **(M7)** (§5.1): for every `CA(N; 3, q + 2, q)`, `q ≥ 1`, every threshold `b ≥ 0` and every row
-`r`: `3 H_groß(r) ≤ S(r) h_b(r)`. -/
+/-- **(M7)** (§5.1): for every `CA(N; 3, q + 2, q)`, every threshold `b ≥ 0` and every row `r`:
+`3 H_groß(r) ≤ S(r) h_b(r)`. -/
 def RowLargeBound : Prop :=
-  ∀ (q N : ℕ), 1 ≤ q →
+  ∀ (q N : ℕ),
     ∀ A : Fin N → Fin (q + 2) → Fin q, IsCoveringArray N 3 (q + 2) q A →
       ∀ (b : ℚ), 0 ≤ b → ∀ r : Fin N,
         3 * hLarge A b r ≤ ((rowS A r : ℤ) : ℚ) * (rowHb A b r : ℚ)
