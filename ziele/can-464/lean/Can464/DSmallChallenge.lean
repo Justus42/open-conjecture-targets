@@ -78,11 +78,11 @@ def transversalTriples {P ι : Type} [Fintype ι] [DecidableEq P] (B : ι → Fi
 
 /-- **Lemma `triples`** (`lem:triples`). In a family of blocks of size `q + 1` on `q² + q + 1`
 points covering every pair of distinct points exactly once (a projective plane of order `q`),
-`q` odd, every set `X` of `q + 2` points has `T(X) ≥ ⌈q/4⌉`. -/
+`q ≥ 3` odd, every set `X` of `q + 2` points has `T(X) ≥ ⌈q/4⌉`. -/
 def TriplesLemma : Prop :=
   ∀ (P ι : Type) [Fintype P] [DecidableEq P] [Fintype ι] (q : ℕ) (B : ι → Finset P)
     (X : Finset P),
-    Odd q → Fintype.card P = q ^ 2 + q + 1 → (∀ b, (B b).card = q + 1) →
+    Odd q → 3 ≤ q → Fintype.card P = q ^ 2 + q + 1 → (∀ b, (B b).card = q + 1) →
     (∀ p p' : P, p ≠ p' → ∃! b, p ∈ B b ∧ p' ∈ B b) → X.card = q + 2 →
       tripleL q ≤ transversalTriples B X
 
