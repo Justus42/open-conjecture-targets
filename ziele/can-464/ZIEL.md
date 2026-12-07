@@ -105,6 +105,18 @@ Positivkontrollen.
    Ab Runde 8 (Umstellung auf B2): Vergleich mit Glied 0, Satz B2 und Gliedern 12, 13 von B2.
    Ab Runde 17 (B3): Vergleich von `lean/Can464/B3Challenge.lean` mit Glied 0, Satz B3 und Glied 10 von B3.
    Entscheidung Justus 01.12.2026.
+   Ab PALOMAR-R1 (Entscheidung Justus 07.12.2026, Punkt 8): Ein eigener Prüfer, der an Stufe 0 und 1 nicht
+   beteiligt war, vergleicht im Repo `Justus42/combinatorics-lean`, Ordner `bush-excess/`,
+   (a) jedes Theorem und jede Definition von `ChallengeA.lean` und `ChallengeD.lean` Zeile für Zeile mit
+   Lemma „Parity and coupling“, Theorem A (endlich und `eq:limit`), Corollary B, Lemma „Gardiner“
+   (`lem:triples`) und Theorem D samt Zusatz im Manuskript `docs/manuskript/r1_manuskript.tex` von
+   `covering-arrays-theory` (Commit nennen) und benennt jede Formabweichung;
+   (b) dieselben Aussagen mit den Quell-Definitionen in `lean/Can464` (`main @ 4538cc3`), unterstützt durch
+   `tools/compare_statements.py`, aber mit eigenem Lesen;
+   (c) dass `comparator-a.json` und `comparator-d.json` genau diese Theoreme nennen und die beiden
+   Aussage-Dateien nur Mathlib importieren.
+   Für PALOMAR-R1 gelten Punkte 1, 2 und 4 von 5.1 mit CI-Lauf auf `main` des neuen Repos aus frischem
+   Checkout.
    Punkte 1, 2 und 4 von 5.1 gelten unverändert.
 8. **Lean:** kein `native_decide`. Abschluss erst ohne `sorry`, `#print axioms` nur mit `propext`,
    `Classical.choice`, `Quot.sound`, Build in GitHub Actions. Builds über 10 Minuten nach Actions.
