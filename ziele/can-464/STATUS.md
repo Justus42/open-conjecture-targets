@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 06.12.2026 (Auftrag LEAN-K4-REST); davor 06.12.2026 (LEAN-AXIOM-GATE, LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 07.12.2026 (Auftrag LEAN-SATZ-D, Stufe 1); davor 06.12.2026 (LEAN-K4-REST, LEAN-AXIOM-GATE, LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -81,6 +81,13 @@ Zuletzt geändert: 06.12.2026 (Auftrag LEAN-K4-REST); davor 06.12.2026 (LEAN-AXI
   ohne `sorry`, Axiome nur Standard, Lauf 35 grün, Gate 60 Zeilen (runs/47714264538); `build.txt` aus Job-Log
   rekonstruiert (`versuche/lean-k4-rest-lauf35-build.txt.gz`). ℝ-Fassung nicht gebaut. Kein Prüfer. Bericht
   `versuche/lean-k4-rest-bericht.md`.
+- **Auftrag LEAN-SATZ-D, Stufe 1** (07.12.2026, Auftrag aus covering-arrays-theory, von Justus übergeben; außerhalb der
+  Runden, kein Statuswechsel): `lean/Can464/DSmallChallenge.lean` mit Satz D `q³ + D(q) ≤ N` (ungerades `q ≥ 3`), Zusatz
+  `q³ + 2q ≤ N` ohne Ebene der Ordnung `q ≥ 2`, beide mit Füredi als Annahme `FurediOutstanding q`, Füredi-frei
+  `q³ + q ≤ N`, Lemma `triples`; Beweise in `DSmall{Triples,Cut,Count,Plane}.lean` ohne `sorry`, Axiome nur Standard,
+  Lauf 36 grün, Gate 74 Zeilen (runs/47772019679); `build.txt` rekonstruiert (`versuche/lean-satz-d-lauf36-build.txt.gz`).
+  Füredi ungelesen, Stufe 2 geparkt. Kein Prüfer. Bauplan `versuche/lean-satz-d-bauplan.md`, Bericht
+  `versuche/lean-satz-d-bericht.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
