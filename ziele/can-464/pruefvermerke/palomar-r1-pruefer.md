@@ -302,7 +302,7 @@ bei `92bb182` und `85daee8`: alle acht textgleich, einziges neues Theorem `tripl
 
 - **Wörtlich:** eigenes Skript (nicht das des Projekts): jeder der 19 Blöcke mit Marke
   `-- Source: <Datei> (lines a-b)` stimmt Zeile für Zeile mit `renidrag/covering @ 5f6e50d`, `lean/<Datei>`,
-  Zeilen a bis b überein (insgesamt 9 Quelldateien, 356 Zeilen). Einzige Textänderung in Blöcken:
+  Zeilen a bis b überein (insgesamt 9 Quelldateien, 361 Zeilen). Einzige Textänderung in Blöcken:
   Parity.lean Zeile 6 `open Finset Internal` → `open Internal`, in der Marke erklärt. Außerhalb der
   Blöcke stehen nur `namespace`/`section`/`end`/`open Finset` sowie eingefügte Leerzeilen zwischen
   Teilbereichen; kein anderer Code. Unterräume `Multicover`, `ExactDesign`, `Internal` wie in der Quelle;
