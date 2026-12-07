@@ -117,6 +117,12 @@ Positivkontrollen.
    Aussage-Dateien nur Mathlib importieren.
    Für PALOMAR-R1 gelten Punkte 1, 2 und 4 von 5.1 mit CI-Lauf auf `main` des neuen Repos aus frischem
    Checkout.
+   Der Ersatz gilt auch für PALOMAR-R1 (`Justus42/combinatorics-lean`, Ordner `bush-excess/`,
+   Einträge A und D): Ein eigener Prüfer vergleicht `ChallengeA.lean` und `ChallengeD.lean`
+   Zeile für Zeile mit dem Manuskript (`Justus42/covering-arrays-theory`,
+   `docs/manuskript/r1_manuskript.tex`) und mit den Aussagen in `can-464` (`lean/Can464/`);
+   `triples_parity_bound` hat keine Quelle in `can-464` und wird nur mit dem Manuskript verglichen.
+   Entscheidung Justus 07.12.2026.
    Punkte 1, 2 und 4 von 5.1 gelten unverändert.
 8. **Lean:** kein `native_decide`. Abschluss erst ohne `sorry`, `#print axioms` nur mit `propext`,
    `Classical.choice`, `Quot.sound`, Build in GitHub Actions. Builds über 10 Minuten nach Actions.
