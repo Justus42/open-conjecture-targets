@@ -61,7 +61,8 @@ theorem existsUnique_iff_card {α : Type} [Fintype α] (p : α → Prop) [Decida
 
 /-- In `fanoPlus`, `7` is the only block whose removal leaves every pair in exactly one block. -/
 theorem fanoPlus_b0_unique (b₀ : Fin 8)
-    (h : ∀ p p' : Fin 7, p ≠ p' → ∃! b : Fin 8, b ≠ b₀ ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b) :
+    (h : ∀ p p' : Fin 7, p ≠ p' →
+      ∃! b : Fin 8, b ≠ b₀ ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b) :
     b₀ = 7 := by
   simp only [existsUnique_iff_card] at h
   revert h
@@ -70,13 +71,15 @@ theorem fanoPlus_b0_unique (b₀ : Fin 8)
 
 /-- Negative control: with `b₀ = 0` the conclusion fails. -/
 theorem fanoPlus_b0_zero_fails :
-    ¬ ∀ p p' : Fin 7, p ≠ p' → ∃! b : Fin 8, b ≠ 0 ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b := by
+    ¬ ∀ p p' : Fin 7, p ≠ p' →
+      ∃! b : Fin 8, b ≠ 0 ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b := by
   simp only [existsUnique_iff_card]
   decide
 
 /-- Positive control: the proved Füredi theorem, applied to `fanoPlus`, yields `b₀ = 7`. -/
 theorem furediOutstanding_fanoPlus : ∃ b₀ : Fin 8, b₀ = 7 ∧
-    ∀ p p' : Fin 7, p ≠ p' → ∃! b : Fin 8, b ≠ b₀ ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b := by
+    ∀ p p' : Fin 7, p ≠ p' →
+      ∃! b : Fin 8, b ≠ b₀ ∧ p ∈ fanoPlus b ∧ p' ∈ fanoPlus b := by
   obtain ⟨h7, h8, hB, hinj, hcov, -⟩ := furedi_two_nonvacuous
   obtain ⟨b₀, hb₀⟩ := furediOutstanding 2 le_rfl (Fin 7) (Fin 8) fanoPlus h7 h8 hB hinj hcov
   exact ⟨b₀, fanoPlus_b0_unique b₀ hb₀, hb₀⟩

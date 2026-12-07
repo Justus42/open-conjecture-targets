@@ -127,7 +127,8 @@ namespace Internal
 universe u v
 variable {α : Type u} {ι : Type v} [DecidableEq α] [Fintype ι]
 
--- Source: CoveringDesigns/ProjectiveLinkBounds/Incidence.lean (selected declarations)
+-- Source: CoveringDesigns/ProjectiveLinkBounds/Incidence.lean
+-- (lines 23-34, 52-62, 72-97, 99, 101-142, 153-166)
 theorem multiplicity_ge_two (B : ι → Finset α) {T : Finset α}
     {i j : ι} (hij : i ≠ j) (hi : T ⊆ B i) (hj : T ⊆ B j) :
     2 ≤ indexedSubsetDegree B T := by
@@ -242,7 +243,8 @@ theorem pair_cover_exact {B : ι → Finset α} {q : ℕ} (hq : 1 ≤ q)
 
 end Internal
 
--- Source: CoveringDesigns/ProjectiveLinkBounds/Deletion.lean (lines 7-381, complete; line 7 reduced to `open Internal` because `Finset` is already open)
+-- Source: CoveringDesigns/ProjectiveLinkBounds/Deletion.lean (lines 7-381, complete;
+-- line 7 `open Finset Internal` reduced to `open Internal`, `Finset` is already open)
 open Internal
 universe u v
 variable {α : Type u} {ι : Type v} [Fintype α] [DecidableEq α] [Fintype ι]

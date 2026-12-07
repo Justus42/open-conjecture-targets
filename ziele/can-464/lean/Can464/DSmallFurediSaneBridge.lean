@@ -22,8 +22,8 @@ namespace Can464.DSmall
 open Finset FurediSane
 
 /-- A family that covers every pair is a `Multicover.IsCover … 2 1` in Gardiner's sense. -/
-theorem isCover_of_pairs {P ι : Type} [Fintype P] [DecidableEq P] [Fintype ι] {B : ι → Finset P}
-    {q : ℕ} (hB : ∀ b, (B b).card = q + 1)
+theorem isCover_of_pairs {P ι : Type} [Fintype P] [DecidableEq P] [Fintype ι]
+    {B : ι → Finset P} {q : ℕ} (hB : ∀ b, (B b).card = q + 1)
     (hcov : ∀ p p' : P, p ≠ p' → ∃ b, p ∈ B b ∧ p' ∈ B b) :
     Multicover.IsCover B (q + 1) 2 1 := by
   refine ⟨hB, ?_⟩
@@ -55,7 +55,8 @@ theorem furediOutstanding (q : ℕ) (hq : 2 ≤ q) : FurediOutstanding q := by
   refine ⟨b₀, fun p p' hpp' => ?_⟩
   have h1 := hD.2 {p, p'} (card_pair hpp')
   obtain ⟨j, hj⟩ := card_eq_one.mp h1
-  have hjm : j ∈ univ.filter (fun i : J => ({p, p'} : Finset P) ⊆ B i.val) := hj ▸ mem_singleton_self j
+  have hjm : j ∈ univ.filter (fun i : J => ({p, p'} : Finset P) ⊆ B i.val) :=
+    hj ▸ mem_singleton_self j
   have hjs : ({p, p'} : Finset P) ⊆ B j.val := (mem_filter.mp hjm).2
   refine ⟨j.val, ⟨(hmem j.val).mp j.property, hjs (by simp), hjs (by simp)⟩, ?_⟩
   rintro b ⟨hb, hpb, hp'b⟩
@@ -64,7 +65,8 @@ theorem furediOutstanding (q : ℕ) (hq : 2 ≤ q) : FurediOutstanding q := by
     rcases mem_insert.mp hx with rfl | hx
     · exact hpb
     · rw [mem_singleton.mp hx]; exact hp'b
-  have hbm : (⟨b, (hmem b).mpr hb⟩ : J) ∈ univ.filter (fun i : J => ({p, p'} : Finset P) ⊆ B i.val) :=
+  have hbm : (⟨b, (hmem b).mpr hb⟩ : J) ∈
+      univ.filter (fun i : J => ({p, p'} : Finset P) ⊆ B i.val) :=
     mem_filter.mpr ⟨mem_univ _, hbs⟩
   rw [hj] at hbm
   exact congrArg Subtype.val (mem_singleton.mp hbm)

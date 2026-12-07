@@ -29,6 +29,7 @@ def SatzDUnconditional : Prop :=
 `CA(N; 3, q + 2, q)` has `N ≥ q³ + 2q`. -/
 def SatzDNoPlaneUnconditional : Prop :=
   ∀ (q N : ℕ) (A : Fin N → Fin (q + 2) → Fin q),
-    2 ≤ q → ¬ HasProjectivePlaneOfOrder q → IsCoveringArray N 3 (q + 2) q A → q ^ 3 + 2 * q ≤ N
+    2 ≤ q → ¬ HasProjectivePlaneOfOrder q → IsCoveringArray N 3 (q + 2) q A →
+      q ^ 3 + 2 * q ≤ N
 
 end Can464.DSmall
