@@ -1,6 +1,6 @@
 # Status: `CAN(4, 6, 4)`
 
-Zuletzt geändert: 07.12.2026 (Auftrag LEAN-SATZ-D, Stufe 1); davor 06.12.2026 (LEAN-K4-REST, LEAN-AXIOM-GATE, LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
+Zuletzt geändert: 07.12.2026 (Auftrag LEAN-SATZ-D, Stufen 1 und 2); davor 06.12.2026 (LEAN-K4-REST, LEAN-AXIOM-GATE, LEAN-K4, LEAN-K3-C, LEAN-K3-B, LEAN-K3-A, LEAN-RL-RG, LEAN-R3-ORDNUNG), 01.12.2026 (nach Runde 17). Ältere Fassungen:
 `archiv/STATUS-nach-R1.md`, `archiv/STATUS-bis-R13.md` (Runden 1–13, Stand-Wachen, Korrekturen, Verbrauch im Einzelnen).
 
 - **Ziel ruht seit 01.12.2026 (Entscheidung Justus). LP-/Tripel-Linie geschlossen, 280 für (4,6,4) vermutet und geparkt.**
@@ -86,8 +86,14 @@ Zuletzt geändert: 07.12.2026 (Auftrag LEAN-SATZ-D, Stufe 1); davor 06.12.2026 (
   `q³ + 2q ≤ N` ohne Ebene der Ordnung `q ≥ 2`, beide mit Füredi als Annahme `FurediOutstanding q`, Füredi-frei
   `q³ + q ≤ N`, Lemma `triples`; Beweise in `DSmall{Triples,Cut,Count,Plane}.lean` ohne `sorry`, Axiome nur Standard,
   Lauf 36 grün, Gate 74 Zeilen (runs/47772019679); `build.txt` rekonstruiert (`versuche/lean-satz-d-lauf36-build.txt.gz`).
-  Füredi ungelesen, Stufe 2 geparkt. Kein Prüfer. Bauplan `versuche/lean-satz-d-bauplan.md`, Bericht
+  Füredi ungelesen. Kein Prüfer. Bauplan `versuche/lean-satz-d-bauplan.md`, Bericht
   `versuche/lean-satz-d-bericht.md`.
+- **Auftrag LEAN-SATZ-D, Stufe 2** (07.12.2026, Nachtrag E7; kein Statuswechsel): `FurediOutstanding q` für `q ≥ 2`
+  aus `furedi_sane_deletion` (Gardiner, `renidrag/covering` @ `5f6e50d`, MIT, übernommen nach
+  `DSmallFurediSane.lean`, 624 Zeilen, eine Beweiszeile angepasst); neue Aussagen `SatzDUnconditional`,
+  `SatzDNoPlaneUnconditional` ohne Annahme (`DSmallFurediSaneChallenge.lean`), Stufe-1-Aussagen unverändert;
+  Lauf 38 grün, Gate 83 Zeilen (runs/47795172680); `build.txt` rekonstruiert
+  (`versuche/lean-satz-d-stufe2-lauf38-build.txt.gz`). Kein Prüfer. Bericht `versuche/lean-satz-d-stufe2-bericht.md`.
 - **Nächster Schritt:** wartet auf Justus. Nichts nach außen; kein Wort zu Neuheit.
 - **Letzte Stand-Wache:** 01.12.2026, 05:16–05:18 UTC (`versuche/r17-01-stand-wache.md`): kein Fund. ca-tools `main @ cdd9d91`,
   `table/lower_bounds.csv` neu geschnitten („Lower bounds at every k“), Werte der Zellen `(2,5,3)` 11, `(4,7,5)` 626, `(6,9,7)`
