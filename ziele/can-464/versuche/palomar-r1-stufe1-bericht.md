@@ -17,7 +17,7 @@ Entscheidungen 1–8 von Justus im Chat vom 07.12.2026. Nichts eingereicht, nich
 4. Der Textvergleich der Aussagen gegen `can-464` ist bestanden: 8 von 8 gleich nach Leerzeichen-Normierung,
    Definitionen wörtlich, Comparator-Namen passend. Die Selbstprobe des Skripts hat alle 6 eingebauten
    Änderungen erkannt.
-5. Palomar-Vortest: @PREFLIGHT@
+5. Palomar-Vortest: Palomars eigener Verifier (`PalomarSubmission @ e54accd`, Modus `full`, Profil `palomar-standard-v1`) lief für beide Einträge grün (Abschnitt 5). Dazu gehören Metadaten mit ORCID-Abfrage, Toolchain, Build in der Sandbox, `lake comparator` und Herkunftsprüfung der Challenge. Den mechanischen Bericht selbst konnte ich nicht lesen, weil der Artefakt-Host gesperrt ist; „grün“ heißt hier: Der Gate-Schritt des Verifiers verlangt im Modus `full` den Status `pass`. Der Vortest ist nur eine Vorhersage und keine Einreichung.
 
 ## 1. Umsetzung der Entscheidungen
 
@@ -148,8 +148,8 @@ wurden leer gelesen. Ich habe ihn behoben, bevor das Skript eingesetzt wurde.
 |---|---|---|---|---|
 | 1 | Lean build | 47810861635 | `bd44c06` | grün: Quellregeln (29 `.lean`-Dateien), 22 Hashes, Textvergleich und Selbstprobe, kein `native_decide`, `lake build` („Build completed successfully (9082 jobs)“), Axiom-Gate 8/8, Sorry-Gate 5 + 3 |
 | 2 | Lean build, `negative_control=true` | 47810881452 | `bd44c06` | rot wie verlangt. Axiom-Gate: `FAIL NegativeControl.lean:14:0 … [negativeControlAxiom]` und „9 axiom lines, expected 8“. Sorry-Gate: `FAIL sorry outside a statement module: … NegativeControl.lean:11:8` |
-| 1 | Palomar preflight, `entry=a` | 47811450770 | `bd44c06` | @PFA@ |
-| 2 | Palomar preflight, `entry=d` | 47811466383 | `bd44c06` | @PFD@ |
+| 1 | Palomar preflight, `entry=a` | 47811450770 | `bd44c06` | grün (Job 146602700934, 11:34:44–11:41:15 UTC). Schritt „Run lake comparator and challenge provenance audit“ erfolgreich; Gate „Fail the run when verification did not pass“ erfolgreich, verlangt Berichtsstatus `pass` (`scripts/workflow_report.py`, `gate`). Bericht-Artefakt `mechanical-report-bushexcessa1` (7 962 Byte), nicht ladbar (Blob-Host 403) |
+| 2 | Palomar preflight, `entry=d` | 47811466383 | `bd44c06` | grün (Job 146602734775, 11:34:47–11:40:32 UTC), dieselben Schritte. Artefakt `mechanical-report-bushexcessd1` (8 380 Byte), nicht ladbar |
 
 Axiom-Zeilen aus Lauf 1 (alle acht gleich):
 `info: Checks.lean:25–32:0: 'BushExcess.<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`.
@@ -194,7 +194,7 @@ nicht erreichbar. Die Quellen stehen mit Zeitschrift, Band und Seiten drin.
 
 **Ergebnis.** `Justus42/combinatorics-lean` mit `bush-excess/` baut grün in Actions (Lauf 1). Die acht
 Theoreme der Einträge A und D hängen nur von den drei Standardaxiomen ab, und ihre Aussagen sind textgleich
-mit `can-464`. Die Negativkontrolle macht beide Gates rot. Palomar-Vortest: @PREFLIGHT_SHORT@
+mit `can-464`. Die Negativkontrolle macht beide Gates rot. Palomar-Vortest: Palomars Verifier ist für A und D grün. Gelesen habe ich dabei nur den Gate-Schritt; das Bericht-Artefakt war gesperrt.
 
 **Belege.**
 
@@ -227,6 +227,9 @@ mit `can-464`. Die Negativkontrolle macht beide Gates rot. Palomar-Vortest: @PRE
 - Die Punkte 1, 2 und 4 von §5.1 verlangen einen CI-Lauf auf `main`; dieser Lauf steht aus.
 - Die Warnungen in Gardiners Datei bleiben (Code unverändert übernommen, MIT).
 - Die DOIs von Bush und CKRS fehlen in den Metadaten.
+- Den Inhalt der beiden Palomar-Berichte (`mechanical-report-*.json`) habe ich nicht gelesen. Justus kann
+  sie auf der Run-Seite herunterladen.
+- Der Vortest lief auf `bd44c06` über den Zweig, nicht über `main`.
 
 **Empfehlung: weiter.** Justus legt `main` an. Danach CI und Vortest auf `main`, dann der Prüfer nach
 `ZIEL.md` Nr. 7. Eingereicht wird erst nach geprüftem Status und Entscheidung von Justus.
